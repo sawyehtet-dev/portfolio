@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import netlifyConfig from '../../netlify.toml?raw';
 import App from '../App';
@@ -12,6 +13,30 @@ describe('Front door', () => {
         render(<App />);
 
         expect(await screen.findByText(/PORTFOLIO · SINGAPORE/)).toBeInTheDocument();
+    });
+
+    it('supports mobile navigation toggle and interaction', async () => {
+        const user = userEvent.setup();
+        render(<App />);
+
+        const toggle = screen.getByRole('button', { name: /open navigation menu/i });
+        expect(toggle).toHaveAttribute('aria-expanded', 'false');
+
+        // Open menu
+        await user.click(toggle);
+        expect(screen.getByRole('dialog', { name: /mobile navigation/i })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /close navigation menu/i })).toHaveAttribute(
+            'aria-expanded',
+            'true'
+        );
+
+        // Close menu by clicking a mobile link
+        const mobileLinks = screen.getAllByRole('link', { name: /work/i });
+        const mobileWorkLink = mobileLinks[mobileLinks.length - 1];
+        await user.click(mobileWorkLink);
+        expect(
+            screen.queryByRole('dialog', { name: /mobile navigation/i })
+        ).not.toBeInTheDocument();
     });
 });
 
