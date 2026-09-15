@@ -614,6 +614,7 @@ body:has(.ed) {
     border-radius: 6px;
     overflow: hidden;
     padding: clamp(16px, 4vw, 32px);
+    scroll-margin-top: 80px;
     transition: border-color 0.2s ease;
 }
 .ed-case-study:hover {

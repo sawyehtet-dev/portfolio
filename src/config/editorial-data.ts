@@ -30,26 +30,35 @@ export const EDUCATION: EducationItem[] = [
 
 export const PROJECTS: Project[] = [
     {
-        id: 'tokey',
-        title: 'Tokey: Token & Cost Tracker for Claude Code',
-        role: 'Developer (Python)',
+        id: 'mood-palette',
+        title: 'Mood Palette: Ambient Music & Color Curator',
+        role: 'Full-Stack Developer',
         summary:
-            'Real-time per-prompt token and cost tracker for Claude Code, built to make LLM spend visible inside the terminal while the work is still running.',
-        context: 'Independent open-source CLI tool (2026)',
+            'Ambient web app that translates personal reflections into curated musical soundscapes and generative color palettes using Google Gemini, React 19, and multi-platform streaming playback.',
+        context: 'Independent full-stack web application (2026)',
         whatIBuilt:
-            'Built an asynchronous Python CLI that parses terminal event streams in real time to calculate live token usage and per-prompt cost, without scraping external transcripts or adding latency to the session. Developed test-first: every parser branch and pricing rule was specified as a failing test before it was written.',
-        tools: ['Python', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
+            'Architected a full-stack platform on React 19 and Express 5, with a Gemini pipeline that scores a written reflection across 12 moods and grounds the result before it reaches the user. The harder problem was music: rather than hold per-service API keys, I built a keyless resolver that cross-references the public iTunes and Deezer catalogues to find one track across Spotify, Apple Music, and YouTube Music.',
+        tools: [
+            'React',
+            'TypeScript',
+            'Node.js',
+            'Express',
+            'MongoDB',
+            'Google Gemini',
+            'Canvas API',
+            'Playwright',
+        ],
         outcome:
-            'Surfaces the running cost of a session as it happens, so an expensive agent run can be stopped mid-flight instead of discovered on the invoice. Open source, with a 293-test suite guarding the parsing and pricing paths.',
-        videoPreview: '/images/projects/tokey-preview.mp4',
+            'Live in production at moodpalette.app. Guests keep their history when they sign up, because saved sessions migrate from local state into MongoDB on first login, and a Playwright suite guards that flow end to end.',
+        videoPreview: '/images/projects/mood-palette-preview.mp4',
         links: [
             {
-                label: 'View on GitHub',
-                href: 'https://github.com/sawyehtet-dev/tokey',
+                label: 'Live App',
+                href: 'https://www.moodpalette.app',
             },
             {
                 label: 'LinkedIn Post',
-                href: 'https://www.linkedin.com/posts/sawyehtet_i-made-a-small-tool-for-claude-code-cli-called-ugcPost-7472600055208865792-RM7I/',
+                href: 'https://www.linkedin.com/posts/sawyehtet_webdevelopment-react-typescript-ugcPost-7505191576898285568-gIRr/',
             },
         ],
     },
@@ -105,12 +114,45 @@ export const PROJECTS: Project[] = [
             },
         ],
     },
+    {
+        id: 'tokey',
+        title: 'Tokey: Token & Cost Tracker for Claude Code',
+        role: 'Developer (Python)',
+        summary:
+            'Real-time per-prompt token and cost tracker for Claude Code, built to make LLM spend visible inside the terminal while the work is still running.',
+        context: 'Independent open-source CLI tool (2026)',
+        whatIBuilt:
+            'Built an asynchronous Python CLI that parses terminal event streams in real time to calculate live token usage and per-prompt cost, without scraping external transcripts or adding latency to the session. Developed test-first: every parser branch and pricing rule was specified as a failing test before it was written.',
+        tools: ['Python', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
+        outcome:
+            'Surfaces the running cost of a session as it happens, so an expensive agent run can be stopped mid-flight instead of discovered on the invoice. Open source, with a 293-test suite guarding the parsing and pricing paths.',
+        videoPreview: '/images/projects/tokey-preview.mp4',
+        links: [
+            {
+                label: 'View on GitHub',
+                href: 'https://github.com/sawyehtet-dev/tokey',
+            },
+            {
+                label: 'LinkedIn Post',
+                href: 'https://www.linkedin.com/posts/sawyehtet_i-made-a-small-tool-for-claude-code-cli-called-ugcPost-7472600055208865792-RM7I/',
+            },
+        ],
+    },
 ];
 
 export const SKILLS: SkillGroup[] = [
     {
         category: 'Full-Stack & Web',
-        tools: ['React', 'TypeScript', 'Node.js', 'REST APIs', 'SQL'],
+        tools: [
+            'React',
+            'TypeScript',
+            'Node.js',
+            'Express',
+            'MongoDB',
+            'REST APIs',
+            'SQL',
+            'LLM Integration (Gemini)',
+        ],
     },
     {
         category: 'Programming Languages',
@@ -118,7 +160,14 @@ export const SKILLS: SkillGroup[] = [
     },
     {
         category: 'Engineering & DevOps',
-        tools: ['Test-Driven Development (TDD)', 'Git & GitHub', 'Linux CLI', 'pytest'],
+        tools: [
+            'Test-Driven Development (TDD)',
+            'Git & GitHub',
+            'Docker',
+            'Linux CLI',
+            'Playwright',
+            'pytest',
+        ],
     },
     {
         category: 'Interactive & Systems',

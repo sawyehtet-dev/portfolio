@@ -16,7 +16,7 @@ export function Work() {
 
             <div className="ed-case-studies">
                 {PROJECTS.map((project, idx) => (
-                    <article className="ed-case-study" key={project.id}>
+                    <article className="ed-case-study" key={project.id} id={project.id}>
                         <header className="ed-case-header">
                             <div className="ed-case-header-top">
                                 <div className="ed-case-num">0{idx + 1}</div>
