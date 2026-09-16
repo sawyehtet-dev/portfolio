@@ -92,7 +92,7 @@ src/
     - `PROJECTS` (`Project[]`) - title, role, summary, context, whatIBuilt (key engineering narrative), tools, outcome, optional videoPreview, links.
     - `EXPERIENCE` (`ExperienceItem[]`) - org, role, period, bullets, stack.
     - `EDUCATION` (`EducationItem[]`) - institution, degree, period, location, bullets.
-    - `SKILLS` (`SkillGroup[]`) - categorized skill groups (Web & Backend, Game & XR Development, Languages, Engineering & Tools).
+    - `SKILLS` (`SkillGroup[]`) - categorized skill groups (Full-Stack & Web, Programming Languages, Engineering & DevOps, Interactive & Systems).
 - **`src/config/profile.ts`** - `PROFILE` (name, role, email, resume path, availability) and `SOCIAL_LINKS`. Education lives in `EDUCATION` (`editorial-data.ts`); do not duplicate it in other sections.
 
 ## Build & Deploy
@@ -115,7 +115,8 @@ npm run lint:fix
 npm run typecheck        # tsc --noEmit
 npm run test             # Vitest run (single pass)
 npm run test:watch
-npm run validate         # lint -> typecheck -> test (full CI gate)
+npm run validate         # audit -> lint -> typecheck -> test (full CI gate)
+npm run audit            # scripts/audit-ci.mjs security gate (runs in validate)
 npm run format           # Prettier write
 npm run format:check
 npm run build            # typecheck -> sitemap -> vite build -> build:ssr -> prerender -> dist/
@@ -131,6 +132,8 @@ npm run generate:sitemap # public/sitemap.xml (runs in build)
 - **`src/tests/front-door.test.tsx`** - asserts the portfolio hero renders, that the legacy 301s are still declared in `netlify.toml`, and that no SPA catch-all has been re-added.
 - **`src/tests/error-boundary.test.tsx`** - crash screen, error logging, and pass-through when nothing throws.
 - **`src/tests/contact-form.test.tsx`** - validation (empty, whitespace-only, bad email, short message), trimmed POST body, success/failure states, honeypot drop, and live character counter.
+- **`src/tests/csp-hash.test.ts`** - recomputes the sha256 of the inline theme-init script in `index.html` and asserts both CSP copies (`netlify.toml`, `vite.config.js`) still whitelist it.
+- **`src/tests/theme.test.ts`** - `getInitialTheme` precedence (attribute, then storage, then media query) and `applyTheme` persistence, including when `localStorage` throws.
 - **Setup** (`src/tests/setup.ts`): imports `@testing-library/jest-dom`.
 - **Environment:** jsdom with `vmForks` pool.
 
