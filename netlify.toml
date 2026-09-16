@@ -11,9 +11,15 @@
     # --- Content Security Policy ---
     # Allows: self, Plausible analytics, Formspree contact form,
     #         service worker, PWA manifest, and inline styles.
+    #
+    # The sha256 in script-src is the inline theme-init script in index.html,
+    # the one that sets data-theme before first paint. Without it 'self' blocks
+    # the script outright and dark-mode visitors get a light flash on every
+    # load. Edit that script and this hash must change with it - guarded by
+    # src/tests/csp-hash.test.ts, which recomputes it from index.html.
     Content-Security-Policy = """
       default-src 'self'; \
-      script-src 'self' https://plausible.io; \
+      script-src 'self' 'sha256-liXLF/11PCLfaLDLYvjyfDhTXsJzYX0yJPJ1/RCJDag=' https://plausible.io; \
       style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
       font-src 'self' https://fonts.gstatic.com; \
       img-src 'self' data:; \
@@ -39,6 +45,9 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
     # --- Permissions Policy (deny everything we don't use) ---
+    # Only features browsers actually recognize: an unknown token makes Chrome
+    # log "Unrecognized feature" on every page load and denies nothing extra.
+    # `bluetooth` and `ambient-light-sensor` were dropped for that reason.
     Permissions-Policy = """
       camera=(), \
       microphone=(), \
@@ -46,10 +55,8 @@
       interest-cohort=(), \
       payment=(), \
       usb=(), \
-      bluetooth=(), \
       serial=(), \
       hid=(), \
-      ambient-light-sensor=(), \
       gyroscope=(), \
       magnetometer=(), \
       accelerometer=()"""
@@ -58,15 +65,33 @@
     Cross-Origin-Opener-Policy = "same-origin"
     Cross-Origin-Resource-Policy = "same-origin"
 
-[[headers]]
-  for = "/fonts/*"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
-
+# Vite build output: content-hashed filenames, so a change is a new URL.
+# public/assets/ (the PWA + favicon PNGs) lands here too and is NOT hashed, so
+# those are referenced with a ?v= query - bump it when an icon is regenerated,
+# in index.html and public/manifest.json alike.
 [[headers]]
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Project posters and video previews: ~3 MB, unhashed, and almost never edited.
+# Without this they inherit Netlify's default (max-age=0, must-revalidate) and
+# every repeat visit pays a round trip per file. Not immutable, because the
+# filenames are stable - a week lets a re-encode reach returning visitors.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Link previews: the site-wide Cross-Origin-Resource-Policy is same-origin,
+# which stops any other site embedding this image directly. Major scrapers
+# fetch server-side and ignore CORP, but the OG image exists to be shown
+# elsewhere, so it opts out.
+[[headers]]
+  for = "/images/og-preview.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    Cross-Origin-Resource-Policy = "cross-origin"
 
 # Moved/legacy URLs.
 # 301 so old links and search results migrate cleanly.

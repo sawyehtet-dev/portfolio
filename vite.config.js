@@ -6,6 +6,9 @@ import path from 'path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const reactRefreshPreambleHash = "'sha256-Z2/iFzh9VMlVkEOar1f/oSHWwQk3ve1qk/C2WdsC4Xk='";
+// Inline theme-init script in index.html. Must match the hash in netlify.toml's
+// script-src; src/tests/csp-hash.test.ts recomputes both from index.html.
+const themeInitHash = "'sha256-liXLF/11PCLfaLDLYvjyfDhTXsJzYX0yJPJ1/RCJDag='";
 
 /**
  * Dev-only CSP meta tag - mirrors the production Netlify headers so CSP
@@ -17,7 +20,7 @@ const devCspPlugin = () => ({
         if (!ctx.server) return html; // production builds use Netlify headers
         const csp = [
             "default-src 'self'",
-            `script-src 'self' ${reactRefreshPreambleHash} https://plausible.io`,
+            `script-src 'self' ${reactRefreshPreambleHash} ${themeInitHash} https://plausible.io`,
             "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
             "font-src 'self' https://fonts.gstatic.com",
             "img-src 'self' data:",
