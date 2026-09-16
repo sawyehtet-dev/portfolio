@@ -12,6 +12,12 @@ interface LazyVideoProps {
  * Pauses when scrolled out of view to save battery on mobile.
  * Uses IntersectionObserver with 200px rootMargin to start loading
  * slightly before the user reaches the element.
+ *
+ * The poster is gated on visibility alongside the video. `poster` is a plain
+ * attribute, so leaving it set meant every project still fetched its ~30 kB
+ * still image up front - the off-screen ones cost more than the lazy video
+ * saved. The wrapper carries the aspect ratio and a background colour (see
+ * .ed-case-media), so an unresolved frame holds its space rather than shifting.
  */
 export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps) {
     const ref = useRef<HTMLVideoElement>(null);
@@ -27,6 +33,10 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
             return;
         }
 
+        // No isVisible dependency on purpose: it would tear down and rebuild the
+        // observer the moment the video became visible, and the fresh observer
+        // fires immediately, calling play() a second time. pause() on a video
+        // that never played is a no-op, so no guard is needed either.
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
@@ -34,7 +44,7 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
                     video.play().catch(() => {
                         /* autoplay blocked - that's fine */
                     });
-                } else if (isVisible) {
+                } else {
                     video.pause();
                 }
             },
@@ -43,7 +53,7 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
 
         observer.observe(video);
         return () => observer.disconnect();
-    }, [isVisible]);
+    }, []);
 
     return (
         <video
@@ -53,9 +63,8 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
             muted
             playsInline
             preload="none"
-            poster={poster}
             aria-label={ariaLabel}
-            {...(isVisible ? { src } : {})}
+            {...(isVisible ? { src, poster } : {})}
         />
     );
 }

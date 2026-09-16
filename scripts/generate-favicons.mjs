@@ -18,8 +18,20 @@ import { dirname, join } from 'path';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+// Full face, used only inside headless Chrome to rasterize the PNGs. Never ships.
 const FONT_PATH = join(__dirname, '../assets-src/fonts/Newsreader24pt-Bold.woff2');
 const fontBase64 = readFileSync(FONT_PATH).toString('base64');
+
+// Same face subset to the single glyph the icon draws, and the only font that
+// ships: public/favicon.svg embeds it as base64 and is fetched by every browser
+// that prefers SVG icons. Embedding the full 48 kB face made favicon.svg a
+// 64 kB request - larger than the site's CSS and app JS combined - to draw one
+// letter. Regenerate with (fontTools, dev machine only, not a build step):
+//   pyftsubset assets-src/fonts/Newsreader24pt-Bold.woff2 --text="S" \
+//     --flavor=woff2 --no-hinting --desubroutinize --layout-features='' \
+//     --output-file=assets-src/fonts/Newsreader24pt-Bold-S.woff2
+const SUBSET_FONT_PATH = join(__dirname, '../assets-src/fonts/Newsreader24pt-Bold-S.woff2');
+const subsetFontBase64 = readFileSync(SUBSET_FONT_PATH).toString('base64');
 
 const SIZES = [
     { name: 'favicon-16.png', size: 16, rx: 3, isTemp: true },
@@ -184,7 +196,7 @@ async function main() {
   <style>
     @font-face {
       font-family: 'Newsreader24';
-      src: url('data:font/woff2;charset=utf-8;base64,${fontBase64}') format('woff2');
+      src: url('data:font/woff2;charset=utf-8;base64,${subsetFontBase64}') format('woff2');
       font-weight: 700;
       font-style: normal;
     }
