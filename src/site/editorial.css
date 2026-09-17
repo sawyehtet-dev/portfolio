@@ -769,32 +769,6 @@ body:has(.ed) {
     overflow-wrap: break-word;
 }
 
-.ed-case-metric {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.ed-metric-value {
-    font-family: var(--mono);
-    font-size: clamp(1.15rem, 3.4vw, 1.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-    line-height: 1.1;
-    white-space: nowrap;
-}
-
-.ed-metric-label {
-    font-family: var(--serif);
-    font-size: clamp(0.92rem, 2vw, 0.98rem);
-    color: var(--ink-3);
-    line-height: 1.45;
-}
-
 /* Sits where the links would be, so a project with no public URL reads as
    deliberate rather than broken. */
 .ed-case-note {

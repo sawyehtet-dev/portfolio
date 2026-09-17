@@ -3,12 +3,6 @@ export interface ProjectLink {
     href: string;
 }
 
-/** The single number a skimmer should leave the card with. */
-export interface ProjectMetric {
-    value: string;
-    label: string;
-}
-
 export interface Project {
     id: string;
     title: string;
@@ -18,7 +12,6 @@ export interface Project {
     whatIBuilt: string;
     tools: string[];
     outcome: string;
-    metric?: ProjectMetric;
     videoPreview?: string;
     links: ProjectLink[];
     /** Shown in place of links when there is no public URL to give. */

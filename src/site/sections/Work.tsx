@@ -70,13 +70,6 @@ export function Work() {
                         <div className="ed-case-body">
                             <p className="ed-case-summary">{project.summary}</p>
 
-                            {project.metric && (
-                                <p className="ed-case-metric">
-                                    <span className="ed-metric-value">{project.metric.value}</span>
-                                    <span className="ed-metric-label">{project.metric.label}</span>
-                                </p>
-                            )}
-
                             <div className="ed-case-grid">
                                 <div className="ed-case-col">
                                     <h4 className="ed-field-label">Key Engineering</h4>
