@@ -20,6 +20,9 @@ export function Work() {
                         <header className="ed-case-header">
                             <div className="ed-case-header-top">
                                 <div className="ed-case-num">0{idx + 1}</div>
+                                {project.links.length === 0 && project.linkNote && (
+                                    <span className="ed-case-note">{project.linkNote}</span>
+                                )}
                                 {project.links.length > 0 && (
                                     <div className="ed-case-links">
                                         {project.links.map(link => (
@@ -66,6 +69,13 @@ export function Work() {
 
                         <div className="ed-case-body">
                             <p className="ed-case-summary">{project.summary}</p>
+
+                            {project.metric && (
+                                <p className="ed-case-metric">
+                                    <span className="ed-metric-value">{project.metric.value}</span>
+                                    <span className="ed-metric-label">{project.metric.label}</span>
+                                </p>
+                            )}
 
                             <div className="ed-case-grid">
                                 <div className="ed-case-col">

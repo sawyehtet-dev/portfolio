@@ -50,6 +50,10 @@ export const PROJECTS: Project[] = [
         ],
         outcome:
             'Live in production at moodpalette.app. Guests keep their history when they sign up, because saved sessions migrate from local state into MongoDB on first login, and a Playwright suite guards that flow end to end.',
+        metric: {
+            value: '3 platforms',
+            label: 'Spotify, Apple Music and YouTube Music resolved from one keyless lookup.',
+        },
         videoPreview: '/images/projects/mood-palette-preview.mp4',
         links: [
             {
@@ -82,8 +86,13 @@ export const PROJECTS: Project[] = [
         ],
         outcome:
             'Deployed in 12 structured lab sessions over 11 months, giving researchers consistent simulation data and staff documentation to run sessions independently.',
+        metric: {
+            value: '90 FPS',
+            label: 'held on standalone Quest hardware across 12 structured lab sessions.',
+        },
         videoPreview: '/images/projects/methanol-bunkering-preview.mp4',
         links: [],
+        linkNote: 'Enterprise research · no public link',
     },
     {
         id: 'jewelry-robbery-vr',
@@ -106,6 +115,10 @@ export const PROJECTS: Project[] = [
         ],
         outcome:
             'Haptic response lands in the same frame as the grab that caused it, holding a stable 72/90 FPS on-device so what the player feels never drifts from what they see.',
+        metric: {
+            value: 'Same frame',
+            label: 'haptic response lands with the grab that caused it, at a stable 72/90 FPS.',
+        },
         videoPreview: '/images/projects/jewelry-robbery-preview.mp4',
         links: [
             {
@@ -126,6 +139,10 @@ export const PROJECTS: Project[] = [
         tools: ['Python', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
         outcome:
             'Surfaces the running cost of a session as it happens, so an expensive agent run can be stopped mid-flight instead of discovered on the invoice. Open source, with a 293-test suite guarding the parsing and pricing paths.',
+        metric: {
+            value: '293 tests',
+            label: 'written test-first over every parser branch and pricing rule.',
+        },
         videoPreview: '/images/projects/tokey-preview.mp4',
         links: [
             {
@@ -143,16 +160,7 @@ export const PROJECTS: Project[] = [
 export const SKILLS: SkillGroup[] = [
     {
         category: 'Full-Stack & Web',
-        tools: [
-            'React',
-            'TypeScript',
-            'Node.js',
-            'Express',
-            'MongoDB',
-            'REST APIs',
-            'SQL',
-            'LLM Integration (Gemini)',
-        ],
+        tools: ['React', 'Node.js', 'Express', 'MongoDB', 'REST APIs', 'LLM Integration (Gemini)'],
     },
     {
         category: 'Programming Languages',

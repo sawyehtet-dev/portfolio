@@ -429,14 +429,13 @@ body:has(.ed) {
 
 .ed-hero-eyebrow {
     display: block;
-    font-family: var(--serif);
-    font-size: clamp(0.72rem, 2.1vw, 0.85rem);
+    font-family: var(--mono);
+    font-size: clamp(0.66rem, 1.9vw, 0.76rem);
     font-weight: 500;
-    letter-spacing: 0.08em;
-    line-height: 1.5;
+    letter-spacing: 0.06em;
+    line-height: 1.6;
     text-transform: uppercase;
     color: var(--ink-3);
-    font-variation-settings: 'opsz' 24;
     margin-bottom: 12px;
     overflow-wrap: break-word;
 }
@@ -572,13 +571,12 @@ body:has(.ed) {
 
 .ed-section-tag {
     display: block;
-    font-family: var(--serif);
-    font-size: clamp(0.78rem, 2vw, 0.85rem);
+    font-family: var(--mono);
+    font-size: clamp(0.7rem, 1.8vw, 0.78rem);
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-3);
-    font-variation-settings: 'opsz' 24;
     margin-bottom: 8px;
     overflow-wrap: break-word;
 }
@@ -591,12 +589,6 @@ body:has(.ed) {
     letter-spacing: -0.015em;
     color: var(--ink);
     overflow-wrap: break-word;
-}
-
-/* Work showcases wider than the reading column: breaks the single-column
-   monotony without new colors or components. */
-#work.ed-container {
-    max-width: 860px;
 }
 
 /* ============================================================
@@ -640,11 +632,11 @@ body:has(.ed) {
 }
 
 .ed-case-num {
-    font-family: var(--serif);
-    font-size: 0.92rem;
-    font-style: italic;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
     color: var(--ink-3);
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .ed-case-meta {
@@ -744,6 +736,24 @@ body:has(.ed) {
     display: block;
 }
 
+:root[data-theme='dark'] .ed-case-video,
+.ed[data-theme='dark'] .ed-case-video {
+    filter: brightness(0.78) contrast(1.03) saturate(0.95);
+    transition: filter 0.25s ease;
+}
+
+:root[data-theme='dark'] .ed-case-media:hover .ed-case-video,
+:root[data-theme='dark'] .ed-case-video:focus-visible,
+.ed[data-theme='dark'] .ed-case-media:hover .ed-case-video {
+    filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ed-case-video {
+        transition: none;
+    }
+}
+
 .ed-case-body {
     display: flex;
     flex-direction: column;
@@ -757,6 +767,46 @@ body:has(.ed) {
     color: var(--ink);
     font-weight: 400;
     overflow-wrap: break-word;
+}
+
+.ed-case-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.ed-metric-value {
+    font-family: var(--mono);
+    font-size: clamp(1.15rem, 3.4vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.ed-metric-label {
+    font-family: var(--serif);
+    font-size: clamp(0.92rem, 2vw, 0.98rem);
+    color: var(--ink-3);
+    line-height: 1.45;
+}
+
+/* Sits where the links would be, so a project with no public URL reads as
+   deliberate rather than broken. */
+.ed-case-note {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    background: var(--paper-subtle);
+    border: 1px dashed var(--line-dark);
+    border-radius: 4px;
+    padding: 3px 8px;
 }
 
 .ed-case-grid {
@@ -778,10 +828,10 @@ body:has(.ed) {
 }
 
 .ed-field-label {
-    font-family: var(--serif);
-    font-size: 0.78rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-3);
     margin-bottom: 2px;
@@ -805,9 +855,10 @@ body:has(.ed) {
 }
 
 .ed-tools-label {
-    font-family: var(--serif);
-    font-size: 0.88rem;
-    font-style: italic;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--ink-3);
 }
 
@@ -818,8 +869,8 @@ body:has(.ed) {
 }
 
 .ed-tool-tag {
-    font-family: var(--serif);
-    font-size: 0.86rem;
+    font-family: var(--mono);
+    font-size: 0.76rem;
     color: var(--ink-2);
     background: var(--paper-subtle);
     border: 1px solid var(--line);
@@ -894,9 +945,9 @@ body:has(.ed) {
 }
 
 .ed-exp-meta {
-    font-family: var(--serif);
-    font-size: 0.92rem;
-    font-style: italic;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
     color: var(--ink-3);
     display: flex;
     flex-direction: column;
@@ -993,9 +1044,9 @@ body:has(.ed) {
 }
 
 .ed-skill-count {
-    font-family: var(--serif);
-    font-size: 0.88rem;
-    font-style: italic;
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
     color: var(--ink-3);
 }
 
@@ -1008,8 +1059,8 @@ body:has(.ed) {
 .ed-skill-tag {
     display: inline-flex;
     align-items: center;
-    font-family: var(--serif);
-    font-size: clamp(0.85rem, 2vw, 0.92rem);
+    font-family: var(--mono);
+    font-size: clamp(0.74rem, 1.8vw, 0.8rem);
     color: var(--ink-2);
     background: var(--paper-subtle);
     border: 1px solid var(--line);
