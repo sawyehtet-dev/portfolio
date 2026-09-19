@@ -16,7 +16,7 @@ The site speaks one design language: big display type, strict grid, hairline str
 
 ## Tech stack
 
-- React 19 + TypeScript 5, built with Vite 8
+- React 19 + TypeScript 6, built with Vite 8
 - Vanilla CSS scoped under `.ed`; no CSS framework
 - No form library: the contact form is plain React state over native HTML constraints, posting to Formspree
 - Vitest + Testing Library; ESLint flat config + Prettier

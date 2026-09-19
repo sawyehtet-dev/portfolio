@@ -38,7 +38,7 @@ This site positions Saw Ye Htet as a **Software Engineer specializing in Full-St
 | Layer     | Technology                                   | Version | Notes                                                                                                     |
 | --------- | -------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
 | Framework | React                                        | 19      | StrictMode enabled                                                                                        |
-| Language  | TypeScript                                   | 5       | Strict, `noEmit`, bundler module resolution                                                               |
+| Language  | TypeScript                                   | 6       | Strict, `noEmit`, bundler module resolution                                                               |
 | Bundler   | Vite                                         | 8       | Dev on `:3000`, builds to `dist/`                                                                         |
 | Styling   | Vanilla CSS                                  | -       | `src/site/editorial.css`, scoped under `.ed`. No Tailwind, no CSS-in-JS                                   |
 | Routing   | None - single page                           | -       | One page at `/`, `#anchor` section links. Legacy 301s and the 404 are handled by Netlify (`netlify.toml`) |
