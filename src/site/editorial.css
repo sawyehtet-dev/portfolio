@@ -608,10 +608,15 @@ body:has(.ed) {
     overflow: hidden;
     padding: clamp(16px, 4vw, 32px);
     scroll-margin-top: 80px;
-    transition: border-color 0.2s ease;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 .ed-case-study:hover {
     border-color: var(--line-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--shadow-color);
 }
 
 .ed-case-header {
@@ -893,6 +898,15 @@ body:has(.ed) {
     border: 1px solid var(--line);
     border-radius: 6px;
     padding: clamp(16px, 3.5vw, 26px);
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+.ed-exp-card:hover {
+    border-color: var(--line-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
 }
 
 .ed-exp-header {
@@ -999,10 +1013,14 @@ body:has(.ed) {
     gap: 14px;
     transition:
         border-color 0.2s ease,
-        background-color 0.2s ease;
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
 }
 .ed-skill-card:hover {
     border-color: var(--line-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
 }
 
 .ed-skill-card-header {
