@@ -5,7 +5,7 @@ export const PROFILE = {
     role: 'Software Engineer',
     email: 'sawyehtet.dev@gmail.com',
     resumePath: '/resume/Saw_Ye_Htet_Software_Engineer_Resume.pdf',
-    availability: 'Open to Opportunities · Available Immediately',
+    availability: 'Open to Opportunities',
 };
 
 export const SOCIAL_LINKS = [
