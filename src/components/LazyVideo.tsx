@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { PlayIcon } from './Icons';
 
 interface LazyVideoProps {
     src: string;
@@ -8,44 +9,40 @@ interface LazyVideoProps {
 }
 
 /**
- * Lazy-loaded video that only starts loading when scrolled into view.
- * Pauses when scrolled out of view to save battery on mobile.
- * Uses IntersectionObserver with 200px rootMargin to start loading
- * slightly before the user reaches the element.
+ * Click-to-play case-study preview. The poster loads when the frame scrolls
+ * into view; the video file itself is only fetched once the visitor asks for
+ * it, and native `controls` appear with it.
  *
- * The poster is gated on visibility alongside the video. `poster` is a plain
- * attribute, so leaving it set meant every project still fetched its ~30 kB
- * still image up front - the off-screen ones cost more than the lazy video
- * saved. The wrapper carries the aspect ratio and a background colour (see
- * .ed-case-media), so an unresolved frame holds its space rather than shifting.
+ * Nothing plays on its own. The previews run 10-39 s on a loop and total
+ * ~1.7 MB: autoplaying them failed WCAG 2.2.2 (Pause, Stop, Hide), since CSS
+ * `prefers-reduced-motion` can silence a transition but not a <video>, and it
+ * spent the entire mobile data budget before anyone asked to see a demo.
+ *
+ * The poster stays gated on visibility because it is a plain attribute: left
+ * set, every project fetched its ~30 kB still up front. The wrapper carries the
+ * aspect ratio and a background colour (see .ed-case-media), so an unresolved
+ * frame holds its space rather than shifting.
  */
 export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps) {
     const ref = useRef<HTMLVideoElement>(null);
-    const [isVisible, setVisible] = useState(false);
+    const [isNear, setNear] = useState(false);
+    const [isStarted, setStarted] = useState(false);
 
     useEffect(() => {
         const video = ref.current;
         if (!video) return;
 
-        // jsdom and older browsers lack IntersectionObserver; fall back to eager load.
+        // jsdom and older browsers lack IntersectionObserver; show the poster eagerly.
         if (typeof IntersectionObserver === 'undefined') {
-            setVisible(true);
+            setNear(true);
             return;
         }
 
-        // No isVisible dependency on purpose: it would tear down and rebuild the
-        // observer the moment the video became visible, and the fresh observer
-        // fires immediately, calling play() a second time. pause() on a video
-        // that never played is a no-op, so no guard is needed either.
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
-                    setVisible(true);
-                    video.play().catch(() => {
-                        /* autoplay blocked - that's fine */
-                    });
-                } else {
-                    video.pause();
+                    setNear(true);
+                    observer.disconnect();
                 }
             },
             { rootMargin: '200px' }
@@ -55,16 +52,42 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
         return () => observer.disconnect();
     }, []);
 
+    // `src` only lands on the element in the same commit that sets isStarted, so
+    // play() has to wait for that commit rather than run inside the click.
+    useEffect(() => {
+        if (!isStarted) return;
+        // Wrapped: older Safari (and jsdom) return undefined from play() rather
+        // than a promise, so calling .catch() on it directly would throw.
+        Promise.resolve(ref.current?.play()).catch(() => {
+            /* playback blocked - the controls are visible, so it is still reachable */
+        });
+    }, [isStarted]);
+
     return (
-        <video
-            ref={ref}
-            className={className}
-            loop
-            muted
-            playsInline
-            preload="none"
-            aria-label={ariaLabel}
-            {...(isVisible ? { src, poster } : {})}
-        />
+        <>
+            <video
+                ref={ref}
+                className={className}
+                loop
+                muted
+                playsInline
+                preload="none"
+                aria-label={ariaLabel}
+                controls={isStarted}
+                {...(isNear && poster ? { poster } : {})}
+                {...(isStarted ? { src } : {})}
+            />
+            {!isStarted && (
+                <button
+                    type="button"
+                    className="ed-video-play"
+                    onClick={() => setStarted(true)}
+                    aria-label={ariaLabel ? `Play ${ariaLabel}` : 'Play preview'}
+                >
+                    <PlayIcon size={14} />
+                    <span>Play preview</span>
+                </button>
+            )}
+        </>
     );
 }
