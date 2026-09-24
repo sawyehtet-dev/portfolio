@@ -4,7 +4,7 @@ export const PROFILE = {
     name: 'Saw Ye Htet',
     role: 'Software Engineer',
     email: 'sawyehtet.dev@gmail.com',
-    resumePath: '/resume/Saw_Ye_Htet_Software_Engineer_Resume.pdf',
+    resumePath: '/resume/Saw_Ye_Htet_Resume.pdf',
     availability: 'Open to Opportunities',
 };
 

@@ -122,6 +122,12 @@
   to = "/"
   status = 301
 
+# Resume was renamed to a role-neutral file; links already sent to recruiters still resolve.
+[[redirects]]
+  from = "/resume/Saw_Ye_Htet_Software_Engineer_Resume.pdf"
+  to = "/resume/Saw_Ye_Htet_Resume.pdf"
+  status = 301
+
 # ponytail: no SPA catch-all on purpose. There are no client-side routes, so
 # Netlify serves 404.html (built from ./404.html) with a real 404 status for
 # anything unmatched - a catch-all would turn every typo into a soft 404 (200 +
