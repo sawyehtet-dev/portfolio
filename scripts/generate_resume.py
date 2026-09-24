@@ -190,11 +190,25 @@ def generate():
     p_jew.paragraph_format.space_after = Pt(1.0)
     p_jew.paragraph_format.tab_stops.add_tab_stop(Pt(525.6), WD_TAB_ALIGNMENT.RIGHT)
     add_hyperlink(p_jew, "https://www.sawyehtet.com/#jewelry-robbery-vr", "Jewelry Shop Robbery – Meta Quest VR Game", bold=True)
-    p_jew.add_run("  |  Unity, C#, Hand Tracking")
+    p_jew.add_run("  |  Unity, C#, Hand Tracking, bHaptics")
     r_tab = p_jew.add_run("\t")
     r_tab.italic = True
     r_date = p_jew.add_run("2025")
     r_date.italic = True
+
+    # The final build pairs Quest hand tracking with bHaptics gloves; the source
+    # bullet only mentioned bare hands and contradicted the site's case study.
+    for p in doc.paragraphs:
+        if p.text.startswith("Built a VR heist game using bare-hand tracking"):
+            p.runs[0].text = (
+                "Built a VR heist game pairing Quest bare-hand tracking for grab and interact "
+                "with bHaptics gloves for per-finger haptic feedback."
+            )
+            for r in p.runs[1:]:
+                r.text = ""
+            break
+    else:
+        raise RuntimeError("Could not find Jewelry Shop Robbery hand-tracking bullet")
 
     # 6. Update Tokey header with hyperlink
     p_tok = None

@@ -126,7 +126,7 @@ export const PROJECTS: Project[] = [
             'Built an asynchronous Python CLI that parses terminal event streams in real time to calculate live token usage and per-prompt cost, without scraping external transcripts or adding latency to the session. Developed test-first: every parser branch and pricing rule was specified as a failing test before it was written.',
         tools: ['Python', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
         outcome:
-            'Surfaces the running cost of a session as it happens, so an expensive agent run can be stopped mid-flight instead of discovered on the invoice. Open source, with a 332-test suite guarding the parsing and pricing paths.',
+            'Surfaces the running cost of a session as it happens, so an expensive agent run can be stopped mid-flight instead of discovered on the invoice. Open source, with 70+ unit tests guarding the parsing and pricing paths.',
         videoPreview: '/images/projects/tokey-preview.mp4',
         links: [
             {
