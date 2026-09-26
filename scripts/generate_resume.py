@@ -286,13 +286,16 @@ def generate():
         "scenario flow, tuning LOD and draw call batching to hold 90 FPS on standalone Meta Quest.",
     )
 
+    # 6a-ii. It was an internship; say so, matching the site and LinkedIn.
+    find(doc, "Unity VR Developer").runs[0].text = "Unity VR Developer Intern (Research Assistant)"
+
     # 6b. Certification becomes one line under Education.
     coursework = find(doc, "Relevant Coursework:")
     cert = copy.deepcopy(coursework._p)
     coursework._p.addnext(cert)
     rewrite(Paragraph(cert, coursework._parent), "Certification: AI Ethics & Governance (Associate).")
 
-    # 6c. EXPERIENCE (a real paid role) goes above PROJECTS.
+    # 6c. EXPERIENCE (a real internship) goes above PROJECTS.
     elements = [p._p for p in doc.paragraphs]
     start = elements.index(find(doc, "EXPERIENCE")._p)
     end = elements.index(find(doc, "Wrote setup guides")._p)

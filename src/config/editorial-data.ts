@@ -3,7 +3,7 @@ import type { Project, ExperienceItem, EducationItem, SkillGroup } from '../type
 export const EXPERIENCE: ExperienceItem[] = [
     {
         org: 'Centre of Excellence in Maritime Safety (CEMS)',
-        role: 'Software Developer (XR Systems), Research Assistant',
+        role: 'Unity VR Developer Intern (Research Assistant)',
         period: 'Apr 2025 – Feb 2026',
         location: 'Singapore',
         bullets: [
