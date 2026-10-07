@@ -1,42 +1,45 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import netlifyConfig from '../../netlify.toml?raw';
 import App from '../App';
+import { ROUTE_PATHS, matchRoute } from '../site/routes';
 
-// The app has no client router: / is the only page, and the legacy URLs are
-// redirected by Netlify before the bundle loads. So there are two things worth
-// guarding - that the front door still renders, and that those 301s still exist
-// in netlify.toml (deleting them would silently break every old inbound link).
-describe('Front door', () => {
-    it('renders the portfolio hero', async () => {
-        render(<App />);
+// Every page is its own prerendered HTML file and App reads the path once on
+// load. Worth guarding: each path in ROUTE_PATHS renders its page (the
+// prerender bakes exactly that list), project pages link back home, and the
+// legacy 301s still exist in netlify.toml (deleting them would silently break
+// every old inbound link).
+const visit = (path: string) => {
+    window.history.pushState({}, '', path);
+    return render(<App />);
+};
 
-        expect(await screen.findByText(/PORTFOLIO · SINGAPORE/)).toBeInTheDocument();
+afterEach(() => window.history.pushState({}, '', '/'));
+
+describe('Pages', () => {
+    it('renders the home index with the name as the h1 and links to each project', () => {
+        visit('/');
+
+        expect(screen.getByRole('heading', { level: 1, name: 'Saw Ye Htet' })).toBeInTheDocument();
+        // Linked twice: from the bio and from the Projects list.
+        for (const link of screen.getAllByRole('link', { name: 'Mood Palette' })) {
+            expect(link).toHaveAttribute('href', '/projects/mood-palette');
+        }
     });
 
-    it('supports mobile navigation toggle and interaction', async () => {
-        const user = userEvent.setup();
-        render(<App />);
+    it('renders a project page with its title as the h1 and a way home', () => {
+        visit('/projects/tokey/');
 
-        const toggle = screen.getByRole('button', { name: /open navigation menu/i });
-        expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.getByRole('heading', { level: 1, name: 'Tokey' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Saw Ye Htet' })).toHaveAttribute('href', '/');
+        expect(screen.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/');
+    });
 
-        // Open menu
-        await user.click(toggle);
-        expect(screen.getByRole('dialog', { name: /mobile navigation/i })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /close navigation menu/i })).toHaveAttribute(
-            'aria-expanded',
-            'true'
-        );
-
-        // Close menu by clicking a mobile link
-        const mobileLinks = screen.getAllByRole('link', { name: /work/i });
-        const mobileWorkLink = mobileLinks[mobileLinks.length - 1];
-        await user.click(mobileWorkLink);
-        expect(
-            screen.queryByRole('dialog', { name: /mobile navigation/i })
-        ).not.toBeInTheDocument();
+    it('maps every prerendered path to a real page', () => {
+        for (const path of ROUTE_PATHS) {
+            expect(matchRoute(path).page, path).not.toBe('not-found');
+        }
+        expect(matchRoute('/projects/nope').page).toBe('not-found');
     });
 });
 

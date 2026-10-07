@@ -4,8 +4,15 @@ export interface ProjectLink {
 }
 
 export interface Project {
+    /** URL slug: the project lives at /projects/<id>. */
     id: string;
+    /** Short name: the page h1 and the link text on the home index. */
     title: string;
+    /** One line under the title, set in italics like an essay dek. */
+    subtitle: string;
+    year: string;
+    /** 'software' projects lead the home page; 'vr' sits below as earlier work. */
+    kind: 'software' | 'vr';
     role: string;
     summary: string;
     context: string;

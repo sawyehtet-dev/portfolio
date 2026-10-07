@@ -1,6 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
-import { ArrowUpRight, CheckIcon, CopyIcon } from '../../components/Icons';
 
 const MESSAGE_MAX = 2000;
 const MESSAGE_MIN = 10;
@@ -37,6 +36,26 @@ function validate({ name, email, message }: Values): Errors {
     else if (trimmedMessage.length > MESSAGE_MAX) errors.message = 'Message is too long';
 
     return errors;
+}
+
+/**
+ * The social links as list items, in the darioamodei.com index format: the
+ * link, then the detail in brackets. Shared by the home page's Contact list and
+ * the contact page.
+ */
+export function SocialItems() {
+    return (
+        <>
+            {SOCIAL_LINKS.map(link => (
+                <li key={link.label}>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                    </a>{' '}
+                    ({link.handle})
+                </li>
+            ))}
+        </>
+    );
 }
 
 export function Contact() {
@@ -104,163 +123,133 @@ export function Contact() {
     };
 
     return (
-        <section className="ed-section ed-container" id="contact">
-            <div className="ed-section-head">
-                <span className="ed-section-tag">04 / GET IN TOUCH</span>
-                <h2 className="ed-section-title">Contact</h2>
+        <div className="ed-contact-grid">
+            <div>
+                <p className="ed-contact-lead">
+                    Email is the quickest way to reach me:{' '}
+                    <a className="ed-contact-email" href={`mailto:${PROFILE.email}`}>
+                        {PROFILE.email}
+                    </a>
+                    <button
+                        type="button"
+                        className="ed-copy-btn"
+                        onClick={copyEmail}
+                        aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
+                        title="Copy email address"
+                    >
+                        {copied ? 'Copied' : 'Copy'}
+                    </button>
+                </p>
+
+                <nav aria-label="Social links">
+                    <ul className="ed-list">
+                        <SocialItems />
+                    </ul>
+                </nav>
             </div>
 
-            <div className="ed-contact-grid">
-                <div>
-                    <p className="ed-contact-lead">Let&apos;s work together.</p>
-                    <div className="ed-contact-email-row">
-                        <a className="ed-contact-email" href={`mailto:${PROFILE.email}`}>
-                            {PROFILE.email}
-                        </a>
-                        <button
-                            type="button"
-                            className={`ed-copy-btn${copied ? ' is-copied' : ''}`}
-                            onClick={copyEmail}
-                            aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-                            title="Copy email address"
-                        >
-                            {copied ? (
-                                <>
-                                    <CheckIcon size={12} />
-                                    <span>Copied</span>
-                                </>
-                            ) : (
-                                <>
-                                    <CopyIcon size={12} />
-                                    <span>Copy</span>
-                                </>
-                            )}
-                        </button>
-                    </div>
+            <form className="ed-form" onSubmit={onSubmit} noValidate>
+                <input
+                    ref={honeypotRef}
+                    type="text"
+                    name="website_url"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="ed-honeypot"
+                />
 
-                    <nav className="ed-contact-socials" aria-label="Social links">
-                        {SOCIAL_LINKS.map(link => (
-                            <a
-                                key={link.label}
-                                className="ed-social-link"
-                                href={link.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <span className="label">{link.label}</span>
-                                <span className="handle">
-                                    <span>{link.handle}</span>
-                                    <ArrowUpRight className="ed-social-icon" size={13} />
-                                </span>
-                            </a>
-                        ))}
-                    </nav>
+                <div className={`ed-field${errors.name ? ' has-error' : ''}`}>
+                    <label htmlFor="ed-name">Name</label>
+                    <input
+                        id="ed-name"
+                        name="name"
+                        className="ed-input"
+                        type="text"
+                        placeholder="Your name"
+                        autoComplete="name"
+                        required
+                        maxLength={NAME_MAX}
+                        disabled={isSubmitting}
+                        value={values.name}
+                        onChange={set('name')}
+                        aria-invalid={errors.name ? 'true' : 'false'}
+                        aria-describedby={errors.name ? 'ed-name-error' : undefined}
+                    />
+                    {errors.name && (
+                        <span id="ed-name-error" className="ed-error" aria-live="polite">
+                            {errors.name}
+                        </span>
+                    )}
                 </div>
 
-                <form className="ed-form" onSubmit={onSubmit} noValidate>
+                <div className={`ed-field${errors.email ? ' has-error' : ''}`}>
+                    <label htmlFor="ed-email">Email</label>
                     <input
-                        ref={honeypotRef}
-                        type="text"
-                        name="website_url"
-                        tabIndex={-1}
-                        autoComplete="off"
-                        aria-hidden="true"
-                        className="ed-honeypot"
-                    />
-
-                    <div className={`ed-field${errors.name ? ' has-error' : ''}`}>
-                        <label htmlFor="ed-name">Name</label>
-                        <input
-                            id="ed-name"
-                            name="name"
-                            className="ed-input"
-                            type="text"
-                            placeholder="Your name"
-                            autoComplete="name"
-                            required
-                            maxLength={NAME_MAX}
-                            disabled={isSubmitting}
-                            value={values.name}
-                            onChange={set('name')}
-                            aria-invalid={errors.name ? 'true' : 'false'}
-                            aria-describedby={errors.name ? 'ed-name-error' : undefined}
-                        />
-                        {errors.name && (
-                            <span id="ed-name-error" className="ed-error" aria-live="polite">
-                                {errors.name}
-                            </span>
-                        )}
-                    </div>
-
-                    <div className={`ed-field${errors.email ? ' has-error' : ''}`}>
-                        <label htmlFor="ed-email">Email</label>
-                        <input
-                            id="ed-email"
-                            name="email"
-                            className="ed-input"
-                            type="email"
-                            placeholder="you@example.com"
-                            autoComplete="email"
-                            required
-                            disabled={isSubmitting}
-                            value={values.email}
-                            onChange={set('email')}
-                            aria-invalid={errors.email ? 'true' : 'false'}
-                            aria-describedby={errors.email ? 'ed-email-error' : undefined}
-                        />
-                        {errors.email && (
-                            <span id="ed-email-error" className="ed-error" aria-live="polite">
-                                {errors.email}
-                            </span>
-                        )}
-                    </div>
-
-                    <div className={`ed-field${errors.message ? ' has-error' : ''}`}>
-                        <div className="ed-field-top">
-                            <label htmlFor="ed-message">Message</label>
-                            <span className="ed-counter" aria-live="polite">
-                                {values.message.length} / {MESSAGE_MAX}
-                            </span>
-                        </div>
-                        <textarea
-                            id="ed-message"
-                            name="message"
-                            className="ed-textarea"
-                            rows={5}
-                            required
-                            minLength={MESSAGE_MIN}
-                            maxLength={MESSAGE_MAX}
-                            placeholder="Role, timeline, and what you'd like me to look at."
-                            disabled={isSubmitting}
-                            value={values.message}
-                            onChange={set('message')}
-                            aria-invalid={errors.message ? 'true' : 'false'}
-                            aria-describedby={errors.message ? 'ed-message-error' : undefined}
-                        />
-                        {errors.message && (
-                            <span id="ed-message-error" className="ed-error" aria-live="polite">
-                                {errors.message}
-                            </span>
-                        )}
-                    </div>
-
-                    {status && (
-                        <div className={`ed-form-status ${status.type}`} role="status">
-                            <span>{status.msg}</span>
-                        </div>
-                    )}
-
-                    <button
-                        type="submit"
-                        className="ed-btn ed-btn-primary"
+                        id="ed-email"
+                        name="email"
+                        className="ed-input"
+                        type="email"
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        required
                         disabled={isSubmitting}
-                        aria-busy={isSubmitting ? 'true' : 'false'}
-                    >
-                        {isSubmitting ? 'Sending…' : 'Send message'}
-                        {!isSubmitting && <ArrowUpRight className="ed-btn-icon" size={15} />}
-                    </button>
-                </form>
-            </div>
-        </section>
+                        value={values.email}
+                        onChange={set('email')}
+                        aria-invalid={errors.email ? 'true' : 'false'}
+                        aria-describedby={errors.email ? 'ed-email-error' : undefined}
+                    />
+                    {errors.email && (
+                        <span id="ed-email-error" className="ed-error" aria-live="polite">
+                            {errors.email}
+                        </span>
+                    )}
+                </div>
+
+                <div className={`ed-field${errors.message ? ' has-error' : ''}`}>
+                    <div className="ed-field-top">
+                        <label htmlFor="ed-message">Message</label>
+                        <span className="ed-counter" aria-live="polite">
+                            {values.message.length} / {MESSAGE_MAX}
+                        </span>
+                    </div>
+                    <textarea
+                        id="ed-message"
+                        name="message"
+                        className="ed-textarea"
+                        rows={5}
+                        required
+                        minLength={MESSAGE_MIN}
+                        maxLength={MESSAGE_MAX}
+                        placeholder="Role, timeline, and what you'd like me to look at."
+                        disabled={isSubmitting}
+                        value={values.message}
+                        onChange={set('message')}
+                        aria-invalid={errors.message ? 'true' : 'false'}
+                        aria-describedby={errors.message ? 'ed-message-error' : undefined}
+                    />
+                    {errors.message && (
+                        <span id="ed-message-error" className="ed-error" aria-live="polite">
+                            {errors.message}
+                        </span>
+                    )}
+                </div>
+
+                {status && (
+                    <div className={`ed-form-status ${status.type}`} role="status">
+                        <span>{status.msg}</span>
+                    </div>
+                )}
+
+                <button
+                    type="submit"
+                    className="ed-btn"
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting ? 'true' : 'false'}
+                >
+                    {isSubmitting ? 'Sending…' : 'Send message'}
+                </button>
+            </form>
+        </div>
     );
 }
