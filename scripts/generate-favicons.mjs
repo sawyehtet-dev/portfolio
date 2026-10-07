@@ -8,6 +8,7 @@
  * - public/assets/apple-touch-icon.png (180x180)
  * - public/assets/icon-192.png (192x192)
  * - public/assets/icon-512.png (512x512)
+ * - public/assets/icon-maskable-192.png, icon-maskable-512.png (Android adaptive icons)
  */
 
 import puppeteer from 'puppeteer';
@@ -40,6 +41,11 @@ const SIZES = [
     { name: 'apple-touch-icon.png', size: 180, rx: 34, isTemp: false },
     { name: 'icon-192.png', size: 192, rx: 36, isTemp: false },
     { name: 'icon-512.png', size: 512, rx: 96, isTemp: false },
+    // Android crops maskable icons to its own shape (circle, squircle...) and
+    // only promises the centre 80% survives. So: full-bleed square, no corner
+    // radius of our own, and a smaller letter that sits inside that safe zone.
+    { name: 'icon-maskable-192.png', size: 192, rx: 0, isTemp: false, maskable: true },
+    { name: 'icon-maskable-512.png', size: 512, rx: 0, isTemp: false, maskable: true },
 ];
 
 function createIco(pngBuffers) {
@@ -113,7 +119,9 @@ async function main() {
             return sizes.map(item => {
                 const size = item.size;
                 const radius = item.rx;
-                const ratioH = 0.68; // Bold visual presence matching Dario's D
+                // Bold visual presence matching Dario's D; maskable icons shrink
+                // the letter so its corners stay inside the 40%-radius safe circle.
+                const ratioH = item.maskable ? 0.56 : 0.68;
 
                 canvas.width = size;
                 canvas.height = size;
