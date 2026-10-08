@@ -1,8 +1,7 @@
-import { PROFILE } from '../../config/profile';
+import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
 import { PROJECTS, EXPERIENCE, EDUCATION } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { projectPath } from '../routes';
-import { SocialItems } from '../sections/Contact';
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
@@ -41,9 +40,11 @@ export function HomePage() {
                 <p>
                     Most recently I built{' '}
                     <a href={projectPath(byId('mood-palette'))}>Mood Palette</a>, a live web app
-                    that turns a written reflection into a color palette and a matching track, and{' '}
-                    <a href={projectPath(byId('tokey'))}>Tokey</a>, an open-source CLI that shows
-                    what a Claude Code session costs while it runs.
+                    that turns a written reflection into a color palette and a matching track,{' '}
+                    <a href={projectPath(byId('job-helper'))}>Job Helper for LinkedIn</a>, a
+                    published browser extension that tells job seekers in Singapore which jobs they
+                    can actually get, and <a href={projectPath(byId('tokey'))}>Tokey</a>, an
+                    open-source CLI that shows what a Claude Code session costs while it runs.
                 </p>
                 <p>
                     Earlier, I was a Unity VR developer intern at Singapore Polytechnic&apos;s
@@ -103,7 +104,14 @@ export function HomePage() {
                     <li>
                         <a href={`mailto:${PROFILE.email}`}>Email</a> ({PROFILE.email})
                     </li>
-                    <SocialItems />
+                    {SOCIAL_LINKS.map(link => (
+                        <li key={link.label}>
+                            <a href={link.href} target="_blank" rel="noopener noreferrer">
+                                {link.label}
+                            </a>{' '}
+                            ({link.handle})
+                        </li>
+                    ))}
                     <li>
                         <a href="/contact">Contact form</a>
                     </li>

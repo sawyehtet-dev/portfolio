@@ -7,11 +7,12 @@ export const EXPERIENCE: ExperienceItem[] = [
         period: 'Apr 2025 – Feb 2026',
         location: 'Singapore',
         bullets: [
-            "Designed, built, and maintained modular C# simulation systems used across the centre's maritime safety research programmes, running standalone on Meta Quest (Android XR) hardware.",
-            'Owned the delivery loop end to end: translated domain requirements into configurable state-machine scenario flows, shipped standalone builds, and ran iterative user testing with trainees.',
-            'Authored reproducible developer setup and troubleshooting guides that ensured codebase and lab continuity, enabling non-technical staff to run sessions independently.',
+            'Primary Unity VR developer for methanol bunkering and maritime emergency-response training: designed, built, and maintained scenarios deployed in 12 structured lab sessions over 11 months.',
+            'Implemented a modular C# state machine for locomotion, grab/interact, and multi-step scenario flow, tuning LOD and draw call batching to hold 90 FPS on standalone Meta Quest.',
+            'Integrated XR Interaction Toolkit and OpenXR-compatible input, keeping controller and headset behaviour stable across demo days.',
+            'Wrote setup guides and known-issue notes so centre staff could reproduce demos independently.',
         ],
-        stack: ['C#', 'Unity', 'Modular Architecture', 'Meta Quest', 'XR Interaction Toolkit'],
+        stack: ['C#', 'Unity', 'Meta Quest', 'XR Interaction Toolkit', 'OpenXR'],
     },
 ];
 
@@ -37,7 +38,7 @@ export const PROJECTS: Project[] = [
         kind: 'software',
         role: 'Full-Stack Developer',
         summary:
-            'Ambient web app that translates personal reflections into curated musical soundscapes and generative color palettes using Google Gemini, React 19, and multi-platform streaming playback.',
+            'Live web app where you write how you feel and get back a color palette and a matching track to play on Spotify, Apple Music, or YouTube Music.',
         context: 'Independent full-stack web application (2026)',
         whatIBuilt:
             'Architected a full-stack platform on React 19 and Express 5, with a Gemini pipeline that scores a written reflection across 12 moods and turns the scores into a matching color palette. The harder problem was music: rather than hold per-service API keys, I built a keyless resolver that cross-references the public iTunes and Deezer catalogues to find one track across Spotify, Apple Music, and YouTube Music.',
@@ -54,6 +55,7 @@ export const PROJECTS: Project[] = [
         outcome:
             'Live in production at moodpalette.app. Guests keep their history when they sign up, because saved sessions migrate from local state into MongoDB on first login, and a Playwright suite guards that flow end to end.',
         videoPreview: '/images/projects/mood-palette-preview.mp4',
+        videoAspect: '16 / 10',
         links: [
             {
                 label: 'Live App',
@@ -62,6 +64,38 @@ export const PROJECTS: Project[] = [
             {
                 label: 'LinkedIn Post',
                 href: 'https://www.linkedin.com/posts/sawyehtet_webdevelopment-react-typescript-ugcPost-7505191576898285568-gIRr/',
+            },
+        ],
+    },
+    {
+        id: 'job-helper',
+        title: 'Job Helper for LinkedIn',
+        subtitle: 'A browser extension that checks if a job in Singapore fits you',
+        year: '2026',
+        kind: 'software',
+        role: 'Developer (JavaScript)',
+        summary:
+            'Browser extension for job seekers in Singapore that reads each LinkedIn job post and answers one question before you apply: can I get this job? It checks your experience, education, and work pass against what the post asks for, and its pay against the MOM S Pass and Employment Pass minimums.',
+        context:
+            'Independent browser extension, published on the Chrome Web Store and Firefox Add-ons (2026)',
+        whatIBuilt:
+            'Wrote a Manifest V3 extension in plain JavaScript with no libraries and no build step, so the code Mozilla reviews is the code that runs. The core is a set of parsers that read job posts the way recruiters write them: salaries like $3,500/mo, 110K SGD/yr, or $25/hr turned into SGD a month, with other currencies skipped so they never pass an SGD minimum by accident; years of experience in digits or words, with "up to" and "preferred" read correctly; education from N Level to Degree; and the wording that rules out a work pass holder. To read a full post without touching your session, it fetches LinkedIn\'s public job page with cookies left off, one request every 1.5 seconds, and backs off for a minute when LinkedIn returns HTTP 429.',
+        tools: ['JavaScript', 'Manifest V3', 'DOM APIs', 'Playwright', 'Node.js', 'HTML', 'CSS'],
+        outcome:
+            "One Manifest V3 codebase, published on the Chrome Web Store and Firefox Add-ons and at version 1.3.0. Every job card gets one line (Fits you, Stretch, or Can't apply, with the reason), and the open job gets a fit report whose lines jump to the sentence they came from. 202 tests guard it: parser unit tests, Playwright runs of the page script and popup, and an upgrade test that checks a new version keeps everything you saved.",
+        videoPreview: '/images/projects/job-helper-preview.mp4',
+        links: [
+            {
+                label: 'Chrome Web Store',
+                href: 'https://chromewebstore.google.com/detail/job-helper-for-linkedin/kjkeehlnggdaeikfplhoganclmdacgbg',
+            },
+            {
+                label: 'Firefox Add-on',
+                href: 'https://addons.mozilla.org/en-US/firefox/addon/job-helper-for-linkedin/',
+            },
+            {
+                label: 'LinkedIn Post',
+                href: 'https://www.linkedin.com/posts/sawyehtet_singapore-jobsearch-sgjobs-ugcPost-7510214667223433216-j6v0/',
             },
         ],
     },
@@ -156,7 +190,15 @@ export const PROJECTS: Project[] = [
 export const SKILLS: SkillGroup[] = [
     {
         category: 'Full-Stack & Web',
-        tools: ['React', 'Node.js', 'Express', 'MongoDB', 'REST APIs', 'LLM Integration (Gemini)'],
+        tools: [
+            'React',
+            'Node.js',
+            'Express',
+            'MongoDB',
+            'REST APIs',
+            'LLM Integration (Gemini)',
+            'Browser Extensions (Manifest V3)',
+        ],
     },
     {
         category: 'Programming Languages',

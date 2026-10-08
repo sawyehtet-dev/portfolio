@@ -42,7 +42,12 @@ export function ProjectPage({ project }: { project: Project }) {
 
             {project.videoPreview && (
                 <figure className="ed-figure">
-                    <div className="ed-case-media">
+                    <div
+                        className="ed-case-media"
+                        style={
+                            project.videoAspect ? { aspectRatio: project.videoAspect } : undefined
+                        }
+                    >
                         <LazyVideo
                             className="ed-case-video"
                             src={project.videoPreview}

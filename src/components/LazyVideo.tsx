@@ -14,7 +14,7 @@ interface LazyVideoProps {
  * it, and native `controls` appear with it.
  *
  * Nothing plays on its own. The previews run 10-39 s on a loop and total
- * ~1.7 MB: autoplaying them failed WCAG 2.2.2 (Pause, Stop, Hide), since CSS
+ * ~2.6 MB: autoplaying them failed WCAG 2.2.2 (Pause, Stop, Hide), since CSS
  * `prefers-reduced-motion` can silence a transition but not a <video>, and it
  * spent the entire mobile data budget before anyone asked to see a demo.
  *
