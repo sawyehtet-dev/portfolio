@@ -19,7 +19,7 @@ in `src/site/`.
   subtitle, meta line, links, the demo video as a wide captioned figure, then How I built
   it / Outcome / Built with, and Next project / All projects at the foot.
 - **`/experience`** (work, education, skills) and **`/contact`** (email, socials, form).
-- The header is only the name (links to `/`; the h1 on home only) and the theme switch.
+- The header is only the name (links to `/`; the h1 on home only) and the theme switch. The footer is only the design credit.
 - No client router: every page is its own prerendered HTML file and links are full page loads.
 - Legacy routes (`/work`, `/writing`, `/writing/*`, `/blog`, `/blog/*`) 301-redirect to `/` at the CDN.
 - Unmatched paths get the static `404.html` (real 404 status), not a client-rendered page.
@@ -165,6 +165,6 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 6. **`google0e39a960e13ab711.html`** - Google Search Console verification. Do not delete.
 7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes each real page into `#root`.
 8. **Images are palette-quantized.**
-9. **`SOCIAL_LINKS` renders only in the home Contact list**, as list items, `Label (handle)`. `/contact` is the email line and the form; it does not repeat the links. The footer is one line: copyright and a `#top` link.
+9. **`SOCIAL_LINKS` renders only in the home Contact list**, as plain label links (no usernames). `/contact` is the email line and the form; it does not repeat the links. Keep the JSON-LD `sameAs` in `index.html` in sync. The footer is one line: the darioamodei.com design credit, with no copyright or back-to-top link.
 10. **CI security gate is `scripts/audit-ci.mjs`.**
 11. **Résumé** - the source is `~/Downloads/My Personal Stuff/Saw_Ye_Htet_Resume.docx`, edited by hand. `python3 scripts/generate_resume.py` exports it twice: a personal PDF next to the DOCX (phone included, for emailing) and `public/resume/Saw_Ye_Htet_Resume.pdf` with the phone number stripped. Never commit a public PDF that contains the phone number. Project links in the résumé point at `/projects/<id>` pages.

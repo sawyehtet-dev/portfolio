@@ -60,7 +60,7 @@ export function Nav({ isHome }: { isHome: boolean }) {
     const NameTag = isHome ? 'h1' : 'p';
 
     return (
-        <header className="ed-nav" id="top">
+        <header className="ed-nav">
             <div className="ed-nav-inner ed-container">
                 <NameTag className="ed-wordmark">
                     <a href="/">{PROFILE.name}</a>
