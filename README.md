@@ -1,18 +1,21 @@
 # sawyehtet.com
 
-Personal site of Saw Ye Htet: an editorial portfolio in a Swiss design layout.
+Personal site of Saw Ye Htet: a small portfolio set in the style of darioamodei.com.
 
 Live at [sawyehtet.com](https://sawyehtet.com), deployed on Netlify from `main`.
 
 ## What this is
 
-A single-page developer portfolio showcasing full-stack web applications, game & VR development, and developer tooling. Fresh Singapore Polytechnic IT graduate with hands-on research lab and engineering experience.
+A developer portfolio led by full-stack web applications and developer tooling, with earlier Unity VR work below. Fresh Singapore Polytechnic IT graduate.
 
-| Route | What you get                                                                                            |
-| ----- | ------------------------------------------------------------------------------------------------------- |
-| `/`   | The portfolio: a single-page Editorial / Swiss layout. Hero, Selected Work, Experience, Skills, Contact |
+| Route            | What you get                                                                  |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `/`              | The index: a short bio, then lists of projects, experience, and contact links |
+| `/projects/<id>` | One page per project: title, demo video, how it was built, outcome, tools     |
+| `/experience`    | Work experience, education, and skills                                        |
+| `/contact`       | Email, social links, and the contact form                                     |
 
-The site speaks one design language: big display type, strict grid, hairline structure, a single red accent, warm paper-light theme, and self-hosted Adwaita Sans/Mono fonts.
+One design language throughout: Newsreader at its 24pt optical size, a single 580px column of 20px text, ink on ivory (or ivory on slate in dark mode), and nothing else: no rules, cards, or shadows.
 
 ## Tech stack
 
@@ -28,15 +31,18 @@ The site speaks one design language: big display type, strict grid, hairline str
 portfolio/
 ├── src/
 │   ├── main.tsx                # createRoot + service-worker register/unregister
-│   ├── App.tsx                 # ErrorBoundary + WorkPage (no router)
+│   ├── App.tsx                 # ErrorBoundary + the page for the current path
+│   ├── entry-server.tsx        # Build-time render of each page for the prerender
 │   ├── site/                   # The portfolio site
-│   │   ├── WorkPage.tsx        # The front door at /
-│   │   ├── editorial.css       # The whole design system, scoped under .ed
-│   │   └── sections/           # Experience, Work, Skills, Contact, Footer
+│   │   ├── Site.tsx            # Layout and page switch
+│   │   ├── routes.ts           # The page list, path matching, per-page meta
+│   │   ├── pages/              # Home, Project, Experience, Contact
+│   │   ├── sections/           # Contact form, Footer
+│   │   └── editorial.css       # The whole design system, scoped under .ed
 │   ├── components/             # ErrorBoundary, LazyVideo
 │   ├── config/                 # editorial-data.ts, profile.ts
 │   └── tests/                  # Vitest suites
-├── scripts/                    # Build-time generators (sitemap, SSR prerender, OG image)
+├── scripts/                    # Build-time generators (SSR prerender + sitemap, OG image)
 ├── public/                     # Static assets, fonts, resume PDF, sw.js
 └── netlify.toml                # Headers, redirects, build config
 ```
@@ -48,13 +54,13 @@ npm install
 npm run dev        # Vite dev server on :3000
 ```
 
-`sitemap.xml` is generated into `public/` (and committed), so it serves in dev too; `npm run build` regenerates it during production builds.
+`npm run build` prerenders every page into `dist/<path>/index.html` and writes `dist/sitemap.xml` from the same route list (`src/site/routes.ts`).
 
 ## Validation
 
 ```bash
 npm run validate   # audit, lint, typecheck, tests
-npm run build      # typecheck, sitemap, production build, SSR prerender
+npm run build      # typecheck, production build, SSR prerender + sitemap
 ```
 
 CI runs the same chain (plus build) on every push and PR to `main`.
@@ -78,14 +84,21 @@ Netlify builds with `npm run build` and publishes `dist/`. Routing in `netlify.t
 
 Portfolio content lives in two config files:
 
-- **`src/config/profile.ts`**: name, role, taglines, email, resume path, availability, location, primary stack, social links.
+- **`src/config/profile.ts`**: name, role, email, résumé path, social links.
 - **`src/config/editorial-data.ts`**: `PROJECTS`, `EXPERIENCE`, `EDUCATION`, `SKILLS`.
 
 To add a project, append a `Project` object to the `PROJECTS` array in `editorial-data.ts`. After any content change run `npm run validate`.
 
 ## Design notes
 
-An opinionated Editorial / Swiss design: strict grid, aligned hairlines, one accent color (`#a8432b`), a warm paper background, no glassmorphism or dark-card defaults. The entire design system is `src/site/editorial.css`, scoped under `.ed` and self-contained (it declares its own subset `@font-face`).
+The entire design system is `src/site/editorial.css`, scoped under `.ed` and self-contained: it declares its own tokens and depends on no CSS framework. Newsreader loads from Google Fonts; there is no `@font-face` in the app.
+
+## Credits
+
+The visual design follows [darioamodei.com](https://www.darioamodei.com) closely, and the site footer says so.
+
+- **From darioamodei.com, measured from the live site:** Newsreader at its 24pt optical size for every element, the type scale (20/32 body, 28.8px name, 24px and 32px headings, 62px page titles), the 580px text column, the ivory and slate colour values, underlined ink links, the 40x20 theme switch, and the home page as a bio followed by plain lists of links.
+- **Built here:** all of the code (his site is not open source; nothing was copied from it), the per-project pages with captioned, click-to-play demo videos that run wider than the text, the experience and contact pages, the contact form, build-time prerendering of every page with its own title and social preview tags, the sitemap, and the dark-mode handling that avoids a flash on load.
 
 ## Security
 

@@ -1,7 +1,7 @@
 {
     "name": "Saw Ye Htet",
     "short_name": "Saw Ye Htet",
-    "description": "Personal portfolio of Saw Ye Htet: Software Engineer in Singapore building Unity training simulations, web applications, and developer tooling.",
+    "description": "Portfolio of Saw Ye Htet, Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#f0eee6",
@@ -15,7 +15,7 @@
             "purpose": "any"
         },
         {
-            "src": "/assets/icon-192.png?v=3",
+            "src": "/assets/icon-maskable-192.png?v=3",
             "sizes": "192x192",
             "type": "image/png",
             "purpose": "maskable"
@@ -27,7 +27,7 @@
             "purpose": "any"
         },
         {
-            "src": "/assets/icon-512.png?v=3",
+            "src": "/assets/icon-maskable-512.png?v=3",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"

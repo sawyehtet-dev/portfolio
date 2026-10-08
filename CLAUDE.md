@@ -4,15 +4,23 @@
 
 ## Current architecture (read first)
 
-This is a **single portfolio site** in the Editorial / Swiss style: big Newsreader serif
-display type, strict grid, hairline structure, an ink-on-paper palette with a warm ivory
-light theme and a matching slate dark theme (the "accent" is the ink color itself).
-Everything lives in `src/site/`.
+This is a **small multi-page portfolio** modelled on darioamodei.com, with values measured
+from the live site: Newsreader pinned to its 24pt optical size for every element, one
+580px column of 20/32 text in full ink, headings close to body size (name 28.8px in the
+header, index headings 24px, page titles 62px / 48px on phones, page section headings
+32px, weight 600-700), meta lines at 18px in slate light, links underlined in the text
+colour. No rules, cards, shadows, pills, monospace or nav bar: whitespace separates.
+Ivory light theme, slate dark theme, a 40x20 pill switch between them. Everything lives
+in `src/site/`.
 
-- **Front door (`/`) is the portfolio** (`src/site/WorkPage.tsx`), a single page:
-  Hero, Selected Work, Experience, Skills, Contact, and Footer. The résumé is a PDF
-  linked from the Hero, not a section.
-- There is no client router: `/` is the only page and section links are plain `#anchors`.
+- **Home (`/`)** is his index: a short bio with inline links, then plain bulleted lists:
+  Projects (full-stack and tooling), Earlier VR work, Experience, Contact.
+- **`/projects/<id>`** is one page per project, set like his essays: big title, italic
+  subtitle, meta line, links, the demo video as a wide captioned figure, then How I built
+  it / Outcome / Built with, and Next project / All projects at the foot.
+- **`/experience`** (work, education, skills) and **`/contact`** (email, socials, form).
+- The header is only the name (links to `/`; the h1 on home only) and the theme switch.
+- No client router: every page is its own prerendered HTML file and links are full page loads.
 - Legacy routes (`/work`, `/writing`, `/writing/*`, `/blog`, `/blog/*`) 301-redirect to `/` at the CDN.
 - Unmatched paths get the static `404.html` (real 404 status), not a client-rendered page.
 
@@ -24,85 +32,94 @@ declarations anywhere in the app. Portfolio content comes from
 
 ## Positioning (content rule - do not drift)
 
-This site positions Saw Ye Htet as a **Software Engineer specializing in Full-Stack Web Development, Unity Game/XR Systems, and Software Tooling**.
+This site positions Saw Ye Htet as a **Software Engineer focused on full-stack web development and developer tooling**. Unity/XR is real experience but secondary: it always appears below the full-stack work, never ahead of it (home lists it as "Earlier VR work"; `kind: 'vr'` projects sort after `kind: 'software'`).
 
-- **Primary positioning:** Software Engineer
-- **Core Narrative:** Software engineer based in Singapore building modern web applications, Unity games, and developer tooling. Works across full-stack web technologies and interactive real-time systems, combining clean frontend/backend architecture with robust test-driven engineering.
-- **Target Roles:** Software Engineer, Full-Stack / Backend / Java / Web Developer, Unity / XR Developer, Systems Developer.
+- **Primary positioning:** Software Engineer (full-stack)
+- **Core Narrative:** Full-stack software engineer based in Singapore building web applications end to end (React and TypeScript front ends, Node.js and Express APIs, MongoDB) and developer tooling, with test suites guarding the flows that matter. The Unity VR internship and VR projects are earlier experience.
+- **Target Roles:** Software Engineer, Full-Stack / Backend / Web / Java Developer. Unity / XR roles are a secondary fit, not a headline.
 - **Background:** Fresh graduate with one year of technical engineering experience at SP CEMS (Methanol Bunkering VR research). Singapore Polytechnic IT Diploma, 2026. S-Pass eligible.
 - **Typography Rule:** Never use em dashes (`—`) anywhere in code, markdown, comments, or documentation. Use standard hyphens (`-`), en dashes (`–`), colons (`:`), or pipes (`|`).
 - The OG image (`scripts/generate-og.mjs`) bakes this positioning too: keep it in sync and regenerate with `npm run generate:og` when the headline/role copy changes.
 
 ## Stack & Key Dependencies
 
-| Layer     | Technology                                   | Version | Notes                                                                                                     |
-| --------- | -------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| Framework | React                                        | 19      | StrictMode enabled                                                                                        |
-| Language  | TypeScript                                   | 6       | Strict, `noEmit`, bundler module resolution                                                               |
-| Bundler   | Vite                                         | 8       | Dev on `:3000`, builds to `dist/`                                                                         |
-| Styling   | Vanilla CSS                                  | -       | `src/site/editorial.css`, scoped under `.ed`. No Tailwind, no CSS-in-JS                                   |
-| Routing   | None - single page                           | -       | One page at `/`, `#anchor` section links. Legacy 301s and the 404 are handled by Netlify (`netlify.toml`) |
-| Forms     | None - plain React state                     | -       | The `/` Contact section validates in ~20 lines against HTML constraints. No heavy third-party libraries   |
-| Fonts     | Newsreader variable serif (Google Fonts CDN) | -       | Stylesheet in `index.html`; system serif/mono fallbacks. External request by design                       |
-| Testing   | Vitest + Testing Library + jsdom             | 4 / 16  | `vmForks` pool, globals enabled                                                                           |
-| Linting   | ESLint flat config + Prettier                | 9 / 3   | 4-space indent, single quotes, trailing comma es5                                                         |
-| Analytics | Plausible                                    | -       | Script tag in index.html, domain `sawyehtet.com`                                                          |
-| Deploy    | Netlify                                      | -       | Build: `npm run build`, publish: `dist/`; SPA rewrite + 301s; sitemap + SSR prerender at build            |
-| PWA       | Service worker (`public/sw.js`) + manifest   | -       | Per-build cache version (`__BUILD_HASH__`); registered in `main.tsx` (prod) / unregistered (dev)          |
+| Layer     | Technology                                   | Version | Notes                                                                                                    |
+| --------- | -------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
+| Framework | React                                        | 19      | StrictMode enabled                                                                                       |
+| Language  | TypeScript                                   | 6       | Strict, `noEmit`, bundler module resolution                                                              |
+| Bundler   | Vite                                         | 8       | Dev on `:3000`, builds to `dist/`                                                                        |
+| Styling   | Vanilla CSS                                  | -       | `src/site/editorial.css`, scoped under `.ed`. No Tailwind, no CSS-in-JS                                  |
+| Routing   | None - static pages                          | -       | `src/site/routes.ts` maps the path once on load; links are full page loads. 301s and 404 live in Netlify |
+| Forms     | None - plain React state                     | -       | The `/contact` form validates in ~20 lines against HTML constraints. No heavy third-party libraries      |
+| Fonts     | Newsreader variable serif (Google Fonts CDN) | -       | Stylesheet in `index.html`; system serif/mono fallbacks. External request by design                      |
+| Testing   | Vitest + Testing Library + jsdom             | 4 / 16  | `vmForks` pool, globals enabled                                                                          |
+| Linting   | ESLint flat config + Prettier                | 9 / 3   | 4-space indent, single quotes, trailing comma es5                                                        |
+| Analytics | Plausible                                    | -       | Script tag in index.html, domain `sawyehtet.com`                                                         |
+| Deploy    | Netlify                                      | -       | Build: `npm run build`, publish: `dist/`; 301s, no SPA catch-all; SSR prerender + sitemap at build       |
+| PWA       | Service worker (`public/sw.js`) + manifest   | -       | Per-build cache version (`__BUILD_HASH__`); registered in `main.tsx` (prod) / unregistered (dev)         |
 
 ## Entry Point & Routing
 
 ```
 index.html                       <- Vite HTML entry, loads /src/main.tsx
   └─ src/main.tsx                <- ReactDOM.createRoot; registers the service worker
-       └─ src/App.tsx            <- ErrorBoundary + WorkPage (no router)
-            └─ WorkPage          <- src/site/, the whole portfolio
+       └─ src/App.tsx            <- ErrorBoundary + Site(matchRoute(location.pathname))
+            └─ Site              <- src/site/Site.tsx: Nav + the page + Footer
+
+Pages (each prerendered to dist/<path>/index.html):
+  /                    HomePage
+  /projects/<id>       ProjectPage   (one per PROJECTS entry)
+  /experience          ExperiencePage
+  /contact             ContactPage
 
 Everything else is CDN-level (netlify.toml):
   /work, /writing, /writing/*, /blog, /blog/*  -> 301 -> /
   anything else                                -> 404.html (static, no JS)
 ```
 
-`WorkPage` is the only page and every section is eagerly imported, so the prerendered HTML carries the whole document. Smooth scrolling to `#anchors` comes from `html { scroll-behavior: smooth }` in `editorial.css`, not from JS.
+`ROUTE_PATHS` in `src/site/routes.ts` is the single list of pages: the prerender bakes exactly it and the sitemap lists exactly it. Adding a page means adding it there and to `matchRoute`. The dev server serves `index.html` for every path, so `Site` also has a small not-found page that production never reaches.
 
 ## Project Layout
 
 ```
 src/
   main.tsx               <- createRoot, SW register/unregister, axe in dev
-  App.tsx                <- ErrorBoundary + WorkPage (no router, no providers)
+  App.tsx                <- ErrorBoundary + Site for the current path (no router, no providers)
+  entry-server.tsx       <- render(path) + ROUTE_PATHS for the build-time prerender
   site/                  <- THE SITE
-    WorkPage.tsx         <- front-door portfolio (Hero defined inline here)
-    Nav.tsx
-    BackToTop.tsx        <- floating back-to-top button; hidden on mobile and while the footer's .ed-totop link is visible
+    Site.tsx             <- layout (Nav, main, Footer) and the page switch
+    routes.ts            <- ROUTE_PATHS, matchRoute, routeMeta (per-page title/description)
+    Nav.tsx              <- header: the name (h1 on home only) and the theme switch
+    pages/               <- HomePage, ProjectPage, ExperiencePage, ContactPage
+    sections/            <- Contact (form + SocialItems), Footer
     editorial.css        <- the entire design system, scoped .ed, self-contained
-    sections/            <- Experience, Work (projects), Skills, Contact, Footer
   config/
     editorial-data.ts    <- PROJECTS, EXPERIENCE, EDUCATION, SKILLS
     profile.ts           <- PROFILE (name, role, email, resume paths) + SOCIAL_LINKS
   types/index.ts         <- front-door content types (Project, ExperienceItem, EducationItem, SkillGroup, etc.)
   components/
-    ErrorBoundary.tsx    <- generic error boundary, wraps WorkPage in App
+    ErrorBoundary.tsx    <- generic error boundary, wraps Site in App
+    LazyVideo.tsx        <- click-to-play demo video; poster loads when near the viewport
   tests/                 <- Vitest test suites
 ```
 
 ## Data & Config
 
 - **`src/config/editorial-data.ts`** - the single source of truth for portfolio content:
-    - `PROJECTS` (`Project[]`) - title, role, summary, context, whatIBuilt (key engineering narrative), tools, outcome, optional videoPreview, links.
+    - `PROJECTS` (`Project[]`) - id (URL slug), title (short name), subtitle (italic dek), year, kind (`'software'` leads, `'vr'` is earlier work), role, summary, context, whatIBuilt, tools, outcome, optional videoPreview, links. Array order is page order (Next project follows it).
     - `EXPERIENCE` (`ExperienceItem[]`) - org, role, period, bullets, stack.
     - `EDUCATION` (`EducationItem[]`) - institution, degree, period, location, bullets.
     - `SKILLS` (`SkillGroup[]`) - categorized skill groups (Full-Stack & Web, Programming Languages, Engineering & DevOps, Interactive & Systems).
-- **`src/config/profile.ts`** - `PROFILE` (name, role, email, resume path, availability) and `SOCIAL_LINKS`. Education lives in `EDUCATION` (`editorial-data.ts`); do not duplicate it in other sections.
+- **`src/config/profile.ts`** - `PROFILE` (name, role, email, resume path) and `SOCIAL_LINKS`. Education lives in `EDUCATION` (`editorial-data.ts`); do not duplicate it in other sections.
 
 ## Build & Deploy
 
-- **Build:** `npm run build` -> typecheck -> `scripts/generate-sitemap.mjs` -> `vite build` -> `build:ssr` (`vite build --ssr src/entry-server.tsx` -> `dist-ssr/`) -> `scripts/prerender.mjs`.
+- **Build:** `npm run build` -> typecheck -> `vite build` -> `build:ssr` (`vite build --ssr src/entry-server.tsx` -> `dist-ssr/`) -> `scripts/prerender.mjs`.
 - **Manual chunks (eager vendors ONLY):**
     - `vendor-react` (react, react-dom, scheduler)
 - **Multi-page:** Vite builds `index.html`, `offline.html`, and `404.html` as entries.
-- **Sitemap:** `scripts/generate-sitemap.mjs` writes `public/sitemap.xml`.
-- **Homepage prerender:** `scripts/prerender.mjs` renders `WorkPage` to static markup via `src/entry-server.tsx` (compiled to `dist-ssr/` by `build:ssr`) and injects it into `dist/index.html`'s `#root`, so non-JS crawlers get the real front-door body.
+- **Prerender + sitemap:** `scripts/prerender.mjs` renders every path in `ROUTE_PATHS` via `src/entry-server.tsx` (compiled to `dist-ssr/` by `build:ssr`) into a copy of `dist/index.html` at `dist/<path>/index.html`, swaps in that page's title, description, canonical, and OG/Twitter URL and text (`routeMeta`; home keeps index.html's), and writes `dist/sitemap.xml` from the same list. There is no `public/sitemap.xml`.
+- **Absolute URLs in `index.html`:** it is copied to nested paths like `/projects/tokey/`, so every asset reference must start with `/` (a relative `manifest.json` 404s there).
 - **Netlify** (`netlify.toml`): publish `dist/`. `/work`, `/writing`, `/writing/*`, `/blog`, `/blog/*` are 301 redirects to `/`. There is deliberately **no** SPA catch-all, so unmatched paths serve `dist/404.html` with a real 404 status.
 - **PWA:** `main.tsx` registers `public/sw.js` in production and unregisters stale workers in dev.
 
@@ -119,17 +136,18 @@ npm run validate         # audit -> lint -> typecheck -> test (full CI gate)
 npm run audit            # scripts/audit-ci.mjs security gate (runs in validate)
 npm run format           # Prettier write
 npm run format:check
-npm run build            # typecheck -> sitemap -> vite build -> build:ssr -> prerender -> dist/
+npm run build            # typecheck -> vite build -> build:ssr -> prerender -> dist/
 npm run preview          # Serve dist/ locally
 npm run build:ssr        # Compile src/entry-server.tsx -> dist-ssr/ (runs in build)
-npm run prerender        # Inject prerendered homepage body into dist/index.html (runs in build)
+npm run prerender        # Bake every page into dist/<path>/index.html + dist/sitemap.xml (runs in build)
 npm run generate:og      # Puppeteer script to regenerate the OG preview image
-npm run generate:sitemap # public/sitemap.xml (runs in build)
+python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal and public PDFs
 ```
 
 ## Tests
 
-- **`src/tests/front-door.test.tsx`** - asserts the portfolio hero renders, that the legacy 301s are still declared in `netlify.toml`, and that no SPA catch-all has been re-added.
+- **`src/tests/front-door.test.tsx`** - home renders with the name as h1 and links to project pages, a project page renders with its title as h1 and links home, every `ROUTE_PATHS` entry maps to a real page, the legacy 301s are still declared in `netlify.toml`, and no SPA catch-all has been re-added.
+- **`src/tests/lazy-video.test.tsx`** - the demo video fetches nothing and never autoplays until play is pressed, then loads with native controls.
 - **`src/tests/error-boundary.test.tsx`** - crash screen, error logging, and pass-through when nothing throws.
 - **`src/tests/contact-form.test.tsx`** - validation (empty, whitespace-only, bad email, short message), trimmed POST body, success/failure states, honeypot drop, and live character counter.
 - **`src/tests/csp-hash.test.ts`** - recomputes the sha256 of the inline theme-init script in `index.html` and asserts both CSP copies (`netlify.toml`, `vite.config.js`) still whitelist it.
@@ -145,7 +163,8 @@ npm run generate:sitemap # public/sitemap.xml (runs in build)
 4. **Fonts** - Newsreader loads from Google Fonts; nothing is self-hosted. `assets-src/fonts/` holds full-weight fonts used ONLY by generation scripts (favicons use Newsreader24pt-Bold, OG image embeds Adwaita Sans/Mono as base64), with the Adwaita license file alongside.
 5. **One 404, and it is `404.html`** - static, JS-free, self-contained styles (same pattern as `offline.html`).
 6. **`google0e39a960e13ab711.html`** - Google Search Console verification. Do not delete.
-7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes the real homepage into `#root`.
+7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes each real page into `#root`.
 8. **Images are palette-quantized.**
-9. **`SOCIAL_LINKS` renders in the Contact section.** The footer links to `/#contact`.
+9. **`SOCIAL_LINKS` renders via `SocialItems`** (`sections/Contact.tsx`) as list items, `Label (handle)`, on both the home Contact list and `/contact`. The footer is one line: copyright and a `#top` link.
 10. **CI security gate is `scripts/audit-ci.mjs`.**
+11. **Résumé** - the source is `~/Downloads/My Personal Stuff/Saw_Ye_Htet_Resume.docx`, edited by hand. `python3 scripts/generate_resume.py` exports it twice: a personal PDF next to the DOCX (phone included, for emailing) and `public/resume/Saw_Ye_Htet_Resume.pdf` with the phone number stripped. Never commit a public PDF that contains the phone number. Project links in the résumé point at `/projects/<id>` pages.

@@ -1,41 +1,24 @@
 import { PROFILE } from '../../config/profile';
-import { ArrowRight, ArrowUp } from '../../components/Icons';
 
-// Email + socials live in Contact only; this points there rather than repeating
-// them. Plain #anchor, same as Nav's section links.
+// Two quiet lines: copyright and a way back up, then the design credit. The
+// typography and layout follow darioamodei.com closely, so the site says so.
 export function Footer() {
     const year = new Date().getFullYear();
 
     return (
         <footer className="ed-footer">
             <div className="ed-footer-inner ed-container">
-                <div>
-                    <p className="ed-footer-word">
-                        {PROFILE.name}
-                        <span className="dot">.</span>
-                    </p>
-                    <p className="ed-footer-tag">
-                        Software Engineer based in Singapore. Built with React &amp; TypeScript.
-                    </p>
-                </div>
-
-                <nav className="ed-footer-col" aria-label="Contact">
-                    <span className="ed-side-label">Get in touch</span>
-                    <a className="ed-footer-link" href="#contact">
-                        <span>Contact form &amp; socials</span>
-                        <ArrowRight className="ed-footer-icon" size={14} />
-                    </a>
-                </nav>
-            </div>
-
-            <div className="ed-footer-bar ed-container">
                 <span>
                     © {year} {PROFILE.name} · Singapore
                 </span>
-                <a className="ed-totop" href="#top">
-                    <span>Back to top</span>
-                    <ArrowUp className="ed-totop-icon" size={13} />
-                </a>
+                <a href="#top">Back to top</a>
+                <p className="ed-footer-credit">
+                    Typography and layout after{' '}
+                    <a href="https://www.darioamodei.com" target="_blank" rel="noopener noreferrer">
+                        darioamodei.com
+                    </a>
+                    . Built from scratch in React and TypeScript.
+                </p>
             </div>
         </footer>
     );

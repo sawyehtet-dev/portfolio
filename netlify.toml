@@ -95,8 +95,9 @@
 
 # Moved/legacy URLs.
 # 301 so old links and search results migrate cleanly.
-# These are the only redirects: the app is a single page with no client router,
-# so there is nothing to mirror in JS. Guarded by src/tests/front-door.test.tsx.
+# These are the only redirects: every page is a prerendered file (dist/<path>/
+# index.html) and there is no client router, so there is nothing to mirror in JS.
+# Guarded by src/tests/front-door.test.tsx.
 [[redirects]]
   from = "/work"
   to = "/"
@@ -128,9 +129,10 @@
   to = "/resume/Saw_Ye_Htet_Resume.pdf"
   status = 301
 
-# ponytail: no SPA catch-all on purpose. There are no client-side routes, so
-# Netlify serves 404.html (built from ./404.html) with a real 404 status for
-# anything unmatched - a catch-all would turn every typo into a soft 404 (200 +
-# homepage), which search engines index as a duplicate. Add one back only if a
-# real client-side route appears, and give it its own `from` rather than `/*`.
+# ponytail: no SPA catch-all on purpose. Every page, /projects/* included, is
+# its own prerendered file, so Netlify serves 404.html (built from ./404.html)
+# with a real 404 status for anything unmatched - a catch-all would turn every
+# typo into a soft 404 (200 + homepage), which search engines index as a
+# duplicate. Add one back only if a route appears that the prerender cannot
+# bake, and give it its own `from` rather than `/*`.
 
