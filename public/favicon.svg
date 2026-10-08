@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <style>
+    @font-face {
+      font-family: 'Newsreader24';
+      src: url('data:font/woff2;charset=utf-8;base64,d09GMgABAAAAAAKoAA4AAAAABRwAAAJWAAEAxQAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbIBwqBmAANBEICoEsgUgBNgIkAwgLBgAEIAWDWgcgGz0EIB6FceNTQlFol7hE2CZzrX3i4fv9fr/2eefi0TQxhCxNVJpOt0YmUyKRRCU0sZLhf7/z79/vBvnDEXxBz0HaxMk6O4iprVNa9/YP3UwLqMDbGHIiR61JWYCJjAWUYMJ7iTzaC77z6zbJw56IkS5jUotAAyD8HnU6aeMbGfMLA6IylCUAJVgfDv5y0meHRD5QLYRV59ybHhQUjXketyEjPbiOrzgg4cNYWAp0AyOWhRa7/36B2uakAAiorBR2gF6iSKigkYBAI0G9gCwLLJflYpV3AqSg38iABDICA4BDgN4BMXAVESkRPRITfqSu5UnV8/Pz6iU8VU9P2/eyFiMBrZm/vvX1NapfDF3bAxJAAPIPPA9Oyg6qVabQAq+7GfYKKSnkOZbBiUFW1r4p5mU8VxUX5Qb7/DjXptSensff0GDulHo8NbzOjlP/fBPErWJ65rcauya5u7lFotaNuk4q/6RdbIRpRXRx2cLHYX/yOBMACIRHDNv82Jex+xKtFzkB+PxcKgqn7t3xX32IuuFTI4Hgc636ngKoowAEvEuVH2m5zTQ+JEdEnBMVACVbZbUtAiKLAe6REqHbKpHUeCIqhjwQWX+oEoX2cDpXpS9iuIIhimGyZMhEoDBhdLgUYSQM/e4BIIVwGEiyNBAMRRAMLBskFYHCGYmQCYbBUXBkIhAQNgwZypCFkImUwkAqWB5DCAwsDSkVIQssH6EYAmIonofb0nc2YQZBcAHLlcaYASNGTNkKEiKQG9vnvOv6I4iIQZlKxKWGtx6jyIYh5QgAVxkOAAA=') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    .bg { fill: #f0efea; }
+    .letter {
+      font-family: 'Newsreader24', 'Times New Roman', Georgia, serif;
+      font-size: 506.41447959711604px;
+      font-weight: 700;
+      fill: #161410;
+    }
+  </style>
+  <rect width="512" height="512" rx="96" class="bg" />
+  <text x="113.26203155517578" y="421.2442321777344" class="letter">S</text>
+</svg>

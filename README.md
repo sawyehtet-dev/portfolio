@@ -1,0 +1,119 @@
+# sawyehtet.com
+
+Personal site of Saw Ye Htet: a small portfolio set in the style of darioamodei.com.
+
+Live at [sawyehtet.com](https://sawyehtet.com), deployed on Netlify from `main`.
+
+## What this is
+
+A developer portfolio led by full-stack web applications and developer tooling, with earlier Unity VR work below. Fresh Singapore Polytechnic IT graduate.
+
+| Route            | What you get                                                                  |
+| ---------------- | ----------------------------------------------------------------------------- |
+| `/`              | The index: a short bio, then lists of projects, experience, and contact links |
+| `/projects/<id>` | One page per project: title, demo video, how it was built, outcome, tools     |
+| `/experience`    | Work experience, education, and skills                                        |
+| `/contact`       | Email, social links, and the contact form                                     |
+
+One design language throughout: Newsreader at its 24pt optical size, a single 580px column of 20px text, ink on ivory (or ivory on slate in dark mode), and nothing else: no rules, cards, or shadows.
+
+## Tech stack
+
+- React 19 + TypeScript 6, built with Vite 8
+- Vanilla CSS scoped under `.ed`; no CSS framework
+- No form library: the contact form is plain React state over native HTML constraints, posting to Formspree
+- Vitest + Testing Library; ESLint flat config + Prettier
+- Netlify for hosting, GitHub Actions for CI, CodeQL + Dependabot for scanning
+
+## Project structure
+
+```text
+portfolio/
+├── src/
+│   ├── main.tsx                # createRoot + service-worker register/unregister
+│   ├── App.tsx                 # ErrorBoundary + the page for the current path
+│   ├── entry-server.tsx        # Build-time render of each page for the prerender
+│   ├── site/                   # The portfolio site
+│   │   ├── Site.tsx            # Layout and page switch
+│   │   ├── routes.ts           # The page list, path matching, per-page meta
+│   │   ├── pages/              # Home, Project, Experience, Contact
+│   │   ├── sections/           # Contact form, Footer
+│   │   └── editorial.css       # The whole design system, scoped under .ed
+│   ├── components/             # ErrorBoundary, LazyVideo
+│   ├── config/                 # editorial-data.ts, profile.ts
+│   └── tests/                  # Vitest suites
+├── scripts/                    # Build-time generators (SSR prerender + sitemap, OG image)
+├── public/                     # Static assets, fonts, resume PDF, sw.js
+└── netlify.toml                # Headers, redirects, build config
+```
+
+## Development
+
+```bash
+npm install
+npm run dev        # Vite dev server on :3000
+```
+
+`npm run build` prerenders every page into `dist/<path>/index.html` and writes `dist/sitemap.xml` from the same route list (`src/site/routes.ts`).
+
+## Validation
+
+```bash
+npm run validate   # audit, lint, typecheck, tests
+npm run build      # typecheck, production build, SSR prerender + sitemap
+```
+
+CI runs the same chain (plus build) on every push and PR to `main`.
+
+## Deployment
+
+Netlify builds with `npm run build` and publishes `dist/`. Routing in `netlify.toml`:
+
+- `/work`, `/writing`, `/writing/*`, `/blog`, and `/blog/*` 301-redirect to `/`
+- there is no SPA catch-all: unmatched paths serve the static `404.html` with a real 404 status
+
+### Post-deploy checklist
+
+1. Visit `/` and confirm the portfolio renders with no layout shifts.
+2. Test OG preview at [opengraph.xyz](https://www.opengraph.xyz/).
+3. Verify headers at [securityheaders.com](https://securityheaders.com/).
+4. Run Lighthouse (Performance, Accessibility, Best Practices).
+5. Submit the contact form with a real email to confirm Formspree delivery.
+
+## Updating profile and projects
+
+Portfolio content lives in two config files:
+
+- **`src/config/profile.ts`**: name, role, email, résumé path, social links.
+- **`src/config/editorial-data.ts`**: `PROJECTS`, `EXPERIENCE`, `EDUCATION`, `SKILLS`.
+
+To add a project, append a `Project` object to the `PROJECTS` array in `editorial-data.ts`. After any content change run `npm run validate`.
+
+## Design notes
+
+The entire design system is `src/site/editorial.css`, scoped under `.ed` and self-contained: it declares its own tokens and depends on no CSS framework. Newsreader loads from Google Fonts; there is no `@font-face` in the app.
+
+## Credits
+
+The visual design follows [darioamodei.com](https://www.darioamodei.com) closely, and the site footer says so.
+
+- **From darioamodei.com, measured from the live site:** Newsreader at its 24pt optical size for every element, the type scale (20/32 body, 28.8px name, 24px and 32px headings, 62px page titles), the 580px text column, the ivory and slate colour values, underlined ink links, the 40x20 theme switch, and the home page as a bio followed by plain lists of links.
+- **Built here:** all of the code (his site is not open source; nothing was copied from it), the per-project pages with captioned, click-to-play demo videos that run wider than the text, the experience and contact pages, the contact form, build-time prerendering of every page with its own title and social preview tags, the sitemap, and the dark-mode handling that avoids a flash on load.
+
+## Security
+
+- **Headers**: Netlify serves `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, two-year HSTS with preload, a deny-by-default `Permissions-Policy`, cross-origin isolation headers, and a strict Content Security Policy on every response.
+- **CSP `style-src 'unsafe-inline'`**: required by React inline `style` props. An accepted trade-off.
+- **Contact form**: an off-screen honeypot field plus client-side validation on the trimmed values, backed by the native HTML constraints on each input. Submissions go through Formspree.
+- **External links**: all `target="_blank"` links use `rel="noopener noreferrer"`.
+- **Dependencies**: Dependabot runs weekly for npm and GitHub Actions. CodeQL scans JavaScript/TypeScript on every push to `main`.
+
+## OG image
+
+The Open Graph preview image is generated by Puppeteer:
+
+```bash
+npm run generate:og    # outputs public/images/og-preview.png
+```
+
+The script palette-quantizes the screenshot to 256 colours itself (via ImageMagick, skipped with a note if it isn't installed), so there is no manual optimize step before committing.

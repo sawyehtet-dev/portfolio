@@ -1,0 +1,138 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # --- Transport Security ---
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+
+    # --- Content Security Policy ---
+    # Allows: self, Plausible analytics, Formspree contact form,
+    #         service worker, PWA manifest, and inline styles.
+    #
+    # The sha256 in script-src is the inline theme-init script in index.html,
+    # the one that sets data-theme before first paint. Without it 'self' blocks
+    # the script outright and dark-mode visitors get a light flash on every
+    # load. Edit that script and this hash must change with it - guarded by
+    # src/tests/csp-hash.test.ts, which recomputes it from index.html.
+    Content-Security-Policy = """
+      default-src 'self'; \
+      script-src 'self' 'sha256-liXLF/11PCLfaLDLYvjyfDhTXsJzYX0yJPJ1/RCJDag=' https://plausible.io; \
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
+      font-src 'self' https://fonts.gstatic.com; \
+      img-src 'self' data:; \
+      connect-src 'self' https://formspree.io https://plausible.io; \
+      worker-src 'self'; \
+      manifest-src 'self'; \
+      object-src 'none'; \
+      frame-ancestors 'none'; \
+      base-uri 'self'; \
+      form-action 'self' https://formspree.io; \
+      upgrade-insecure-requests"""
+
+    # --- Clickjacking / Framing ---
+    X-Frame-Options = "DENY"
+
+    # --- MIME-sniffing ---
+    X-Content-Type-Options = "nosniff"
+
+    # --- XSS filter (disabled - CSP supersedes it; "0" is safest) ---
+    X-XSS-Protection = "0"
+
+    # --- Referrer ---
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # --- Permissions Policy (deny everything we don't use) ---
+    # Only features browsers actually recognize: an unknown token makes Chrome
+    # log "Unrecognized feature" on every page load and denies nothing extra.
+    # `bluetooth` and `ambient-light-sensor` were dropped for that reason.
+    Permissions-Policy = """
+      camera=(), \
+      microphone=(), \
+      geolocation=(), \
+      interest-cohort=(), \
+      payment=(), \
+      usb=(), \
+      serial=(), \
+      hid=(), \
+      gyroscope=(), \
+      magnetometer=(), \
+      accelerometer=()"""
+
+    # --- Cross-Origin Isolation ---
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+
+# Vite build output: content-hashed filenames, so a change is a new URL.
+# public/assets/ (the PWA + favicon PNGs) lands here too and is NOT hashed, so
+# those are referenced with a ?v= query - bump it when an icon is regenerated,
+# in index.html and public/manifest.json alike.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Project posters and video previews: ~3 MB, unhashed, and almost never edited.
+# Without this they inherit Netlify's default (max-age=0, must-revalidate) and
+# every repeat visit pays a round trip per file. Not immutable, because the
+# filenames are stable - a week lets a re-encode reach returning visitors.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Link previews: the site-wide Cross-Origin-Resource-Policy is same-origin,
+# which stops any other site embedding this image directly. Major scrapers
+# fetch server-side and ignore CORP, but the OG image exists to be shown
+# elsewhere, so it opts out.
+[[headers]]
+  for = "/images/og-preview.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    Cross-Origin-Resource-Policy = "cross-origin"
+
+# Moved/legacy URLs.
+# 301 so old links and search results migrate cleanly.
+# These are the only redirects: every page is a prerendered file (dist/<path>/
+# index.html) and there is no client router, so there is nothing to mirror in JS.
+# Guarded by src/tests/front-door.test.tsx.
+[[redirects]]
+  from = "/work"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/writing"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/writing/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/"
+  status = 301
+
+# Resume was renamed to a role-neutral file; links already sent to recruiters still resolve.
+[[redirects]]
+  from = "/resume/Saw_Ye_Htet_Software_Engineer_Resume.pdf"
+  to = "/resume/Saw_Ye_Htet_Resume.pdf"
+  status = 301
+
+# ponytail: no SPA catch-all on purpose. Every page, /projects/* included, is
+# its own prerendered file, so Netlify serves 404.html (built from ./404.html)
+# with a real 404 status for anything unmatched - a catch-all would turn every
+# typo into a soft 404 (200 + homepage), which search engines index as a
+# duplicate. Add one back only if a route appears that the prerender cannot
+# bake, and give it its own `from` rather than `/*`.
+

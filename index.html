@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta
+            name="description"
+            content="Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems. Case studies, résumé, and contact."
+        />
+        <meta name="robots" content="index, follow" />
+        <meta name="application-name" content="Saw Ye Htet" />
+        <meta name="apple-mobile-web-app-title" content="Saw Ye Htet" />
+
+        <!-- Open Graph / facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://sawyehtet.com/" />
+        <meta property="og:title" content="Saw Ye Htet - Software Engineer, Singapore" />
+        <meta
+            property="og:description"
+            content="Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems. Case studies, résumé, and contact."
+        />
+        <meta property="og:image" content="https://sawyehtet.com/images/og-preview.png" />
+        <meta property="og:image:width" content="2400" />
+        <meta property="og:image:height" content="1260" />
+        <meta property="og:image:alt" content="Saw Ye Htet - Software Engineer portfolio" />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Saw Ye Htet - Software Engineer, Singapore" />
+        <meta
+            name="twitter:description"
+            content="Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems. Case studies, résumé, and contact."
+        />
+        <meta name="twitter:url" content="https://sawyehtet.com/" />
+        <meta name="twitter:image" content="https://sawyehtet.com/images/og-preview.png" />
+        <meta name="twitter:image:alt" content="Saw Ye Htet - Software Engineer portfolio" />
+
+        <meta name="author" content="Saw Ye Htet" />
+
+        <link rel="canonical" href="https://sawyehtet.com/" />
+        <title>Saw Ye Htet - Software Engineer, Singapore</title>
+        <!-- Google Fonts: Newsreader (Editorial Serif) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+        <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+        <link rel="icon" href="/assets/favicon-32.png?v=3" sizes="32x32" type="image/png" />
+        <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180" />
+        <link rel="manifest" href="/manifest.json" />
+        <!-- Theme Initialization (prevents flash on load) -->
+        <script>
+            (function () {
+                try {
+                    var theme = localStorage.getItem('theme');
+                    if (
+                        theme === 'dark' ||
+                        (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+                    ) {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'light');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+
+        <meta name="theme-color" content="#f0eee6" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#1a1918" media="(prefers-color-scheme: dark)" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+        <!-- Fonts: Newsreader loads from Google Fonts (stylesheet above).
+             No self-hosted font preloads: there is no @font-face for local files. -->
+
+        <!-- Skip-link styles -->
+        <style>
+            .skip-link {
+                position: absolute;
+                top: -100%;
+                left: 0;
+                z-index: 10000;
+                padding: 12px 24px;
+                background: #1f1e1d;
+                color: #f0eee6;
+                font-family: system-ui, sans-serif;
+                font-size: 14px;
+                font-weight: 700;
+                text-decoration: none;
+                border-radius: 0 0 2px 0;
+                transition: top 0.2s ease;
+            }
+            .skip-link:focus {
+                top: 0;
+            }
+        </style>
+
+        <!-- Structured Data (JSON-LD).
+                     Keep knowsAbout in sync with SKILLS (src/config/editorial-data.ts)
+                     and sameAs in sync with SOCIAL_LINKS (src/config/profile.ts). -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Person",
+                "name": "Saw Ye Htet",
+                "givenName": "Saw Ye",
+                "familyName": "Htet",
+                "url": "https://sawyehtet.com",
+                "image": "https://sawyehtet.com/images/profile-picture.webp",
+                "email": "sawyehtet.dev@gmail.com",
+                "jobTitle": "Software Engineer",
+                "description": "Singapore Polytechnic IT graduate (2026) and Full-Stack Software Engineer specializing in modern web applications, developer tooling, and modular interactive systems, with a focus on architecture and test-driven engineering.",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressCountry": "SG"
+                },
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "Singapore Polytechnic",
+                    "url": "https://www.sp.edu.sg/"
+                },
+                "hasCredential": {
+                    "@type": "EducationalOccupationalCredential",
+                    "credentialCategory": "Diploma",
+                    "name": "Diploma in Information Technology",
+                    "recognizedBy": {
+                        "@type": "EducationalOrganization",
+                        "name": "Singapore Polytechnic"
+                    }
+                },
+                "knowsAbout": [
+                    "Full-Stack Development",
+                    "Web Development",
+                    "React",
+                    "TypeScript",
+                    "JavaScript",
+                    "Node.js",
+                    "Express",
+                    "MongoDB",
+                    "REST APIs",
+                    "LLM Integration (Gemini)",
+                    "Java",
+                    "Python",
+                    "C#",
+                    "SQL",
+                    "Test-Driven Development (TDD)",
+                    "Playwright",
+                    "pytest",
+                    "Docker",
+                    "Linux CLI",
+                    "Unity 3D",
+                    "Meta Quest / OpenXR",
+                    "Interactive Systems",
+                    "Performance Optimization"
+                ],
+                "sameAs": [
+                    "https://github.com/sawyehtet-dev",
+                    "https://www.linkedin.com/in/sawyehtet/",
+                    "https://t.me/saulyehtet",
+                    "https://x.com/saulyehtet_"
+                ]
+            }
+        </script>
+    </head>
+
+    <body>
+        <a href="#main-content" class="skip-link">Skip to content</a>
+
+        <!-- No pre-React splash here: scripts/prerender.mjs bakes the real
+             homepage into #root at build time, so the first paint is already
+             the page. An overlay would only hide it. -->
+        <div id="root"></div>
+
+        <script type="module" src="/src/main.tsx"></script>
+
+        <!-- Plausible Analytics -->
+        <script defer data-domain="sawyehtet.com" src="https://plausible.io/js/script.js"></script>
+
+        <!-- Fallback for routes the prerender does not cover (only / is baked).
+             Deliberately a plain div: on / the prerendered body already owns the
+             main landmark, and a second one would be invalid. -->
+        <noscript>
+            <div
+                style="
+                    font-family: system-ui, sans-serif;
+                    max-width: 600px;
+                    margin: 4rem auto;
+                    padding: 0 20px;
+                    color: #1f1e1d;
+                    background: #f0eee6;
+                "
+            >
+                <h1 style="font-size: 26px; margin: 0 0 4px; font-weight: 700">Saw Ye Htet</h1>
+                <p style="margin: 0 0 16px; font-size: 17px; opacity: 0.85; font-weight: 600">
+                    Software Engineer · Web, Tooling &amp; Interactive Systems
+                </p>
+                <p style="margin: 0 0 24px; font-size: 14px; opacity: 0.7; line-height: 1.6">
+                    Singapore Polytechnic IT graduate (2026) and Full-Stack Software Engineer
+                    building responsive web applications, developer tooling, and modular interactive
+                    systems.
+                </p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px">
+                    <a
+                        href="mailto:sawyehtet.dev@gmail.com"
+                        style="
+                            padding: 10px 20px;
+                            background: #1f1e1d;
+                            color: #f0eee6;
+                            text-decoration: none;
+                            border-radius: 6px;
+                            font-weight: 700;
+                            font-size: 14px;
+                        "
+                    >
+                        Email
+                    </a>
+                    <a
+                        href="/resume/Saw_Ye_Htet_Resume.pdf"
+                        style="
+                            padding: 10px 20px;
+                            background: transparent;
+                            border: 1px solid #b0aea5;
+                            color: #1f1e1d;
+                            text-decoration: none;
+                            border-radius: 6px;
+                            font-weight: 700;
+                            font-size: 14px;
+                        "
+                    >
+                        Resume PDF
+                    </a>
+                    <a
+                        href="https://github.com/sawyehtet-dev"
+                        rel="noopener noreferrer"
+                        style="
+                            padding: 10px 20px;
+                            background: transparent;
+                            border: 1px solid #b0aea5;
+                            color: #1f1e1d;
+                            text-decoration: none;
+                            border-radius: 6px;
+                            font-weight: 700;
+                            font-size: 14px;
+                        "
+                    >
+                        GitHub
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/in/sawyehtet/"
+                        rel="noopener noreferrer"
+                        style="
+                            padding: 10px 20px;
+                            background: transparent;
+                            border: 1px solid #b0aea5;
+                            color: #1f1e1d;
+                            text-decoration: none;
+                            border-radius: 6px;
+                            font-weight: 700;
+                            font-size: 14px;
+                        "
+                    >
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </noscript>
+    </body>
+</html>

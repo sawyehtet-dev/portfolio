@@ -1,0 +1,62 @@
+{
+    "name": "sawyehtet-com",
+    "version": "3.0.0",
+    "description": "Personal site of Saw Ye Htet: an editorial portfolio built with React, TypeScript, and Vite.",
+    "type": "module",
+    "main": "index.html",
+    "scripts": {
+        "dev": "vite",
+        "build": "npm run typecheck && vite build && npm run build:ssr && npm run prerender",
+        "build:ssr": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+        "prerender": "node scripts/prerender.mjs",
+        "preview": "vite preview",
+        "lint": "eslint \"src/**/*.{ts,tsx}\"",
+        "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run --config vitest.config.js",
+        "test:watch": "vitest --config vitest.config.js",
+        "validate": "npm run audit && npm run lint && npm run typecheck && npm run test",
+        "audit": "node scripts/audit-ci.mjs",
+        "generate:og": "node scripts/generate-og.mjs",
+        "generate:favicons": "node scripts/generate-favicons.mjs"
+    },
+    "author": "Saw Ye Htet <sawyehtet.dev@gmail.com>",
+    "license": "MIT",
+    "devDependencies": {
+        "@axe-core/react": "^4.13.0",
+        "@eslint/js": "^10.0.1",
+        "@testing-library/jest-dom": "^7.0.1",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.7",
+        "@types/react": "^19.3.0",
+        "@types/react-dom": "^19.3.0",
+        "@typescript-eslint/eslint-plugin": "^8.70.0",
+        "@typescript-eslint/parser": "^8.70.0",
+        "@vitejs/plugin-react": "^6.1.1",
+        "eslint": "^10.10.0",
+        "eslint-plugin-security": "^4.0.1",
+        "jsdom": "^30.0.1",
+        "prettier": "^3.9.6",
+        "puppeteer": "^25.11.0",
+        "typescript": "^6.0.3",
+        "vite": "^8.3.0",
+        "vitest": "^5.0.1"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/sawyehtet-dev/portfolio.git"
+    },
+    "homepage": "https://sawyehtet.com",
+    "bugs": {
+        "url": "https://github.com/sawyehtet-dev/portfolio/issues"
+    },
+    "engines": {
+        "node": "^20.19.0 || >=22.12.0"
+    },
+    "dependencies": {
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0"
+    }
+}
