@@ -56,7 +56,7 @@ export function routeMeta(route: Route): RouteMeta | null {
         case 'contact':
             return {
                 title: 'Contact - Saw Ye Htet',
-                description: 'Email, social links, and a contact form for Saw Ye Htet.',
+                description: 'Email address and a contact form for Saw Ye Htet.',
             };
         default:
             return null;

@@ -39,7 +39,7 @@ This site positions Saw Ye Htet as a **Software Engineer focused on full-stack w
 - **Target Roles:** Software Engineer, Full-Stack / Backend / Web / Java Developer. Unity / XR roles are a secondary fit, not a headline.
 - **Background:** Fresh graduate with one year of technical engineering experience at SP CEMS (Methanol Bunkering VR research). Singapore Polytechnic IT Diploma, 2026. S-Pass eligible.
 - **Typography Rule:** Never use em dashes (`—`) anywhere in code, markdown, comments, or documentation. Use standard hyphens (`-`), en dashes (`–`), colons (`:`), or pipes (`|`).
-- The OG image (`scripts/generate-og.mjs`) bakes this positioning too: keep it in sync and regenerate with `npm run generate:og` when the headline/role copy changes.
+- The OG image (`scripts/generate-og.mjs`) bakes this positioning too, set like a page head on the site (bold name, italic subtitle, slate meta line, ivory paper, Newsreader): keep it in sync and regenerate with `npm run generate:og` when the headline/role copy changes.
 
 ## Stack & Key Dependencies
 
@@ -106,7 +106,7 @@ src/
 ## Data & Config
 
 - **`src/config/editorial-data.ts`** - the single source of truth for portfolio content:
-    - `PROJECTS` (`Project[]`) - id (URL slug), title (short name), subtitle (italic dek), year, kind (`'software'` leads, `'vr'` is earlier work), role, summary, context, whatIBuilt, tools, outcome, optional videoPreview, links. Array order is page order (Next project follows it).
+    - `PROJECTS` (`Project[]`) - id (URL slug), title (short name), subtitle (italic dek), year, kind (`'software'` leads, `'vr'` is earlier work), role, summary, context, whatIBuilt, tools, outcome, optional videoPreview + videoCaption (one line on what the clip shows), links. Array order is page order (Next project follows it).
     - `EXPERIENCE` (`ExperienceItem[]`) - org, role, period, bullets, stack.
     - `EDUCATION` (`EducationItem[]`) - institution, degree, period, location, bullets.
     - `SKILLS` (`SkillGroup[]`) - categorized skill groups (Full-Stack & Web, Programming Languages, Engineering & DevOps, Interactive & Systems).
@@ -149,7 +149,7 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 - **`src/tests/front-door.test.tsx`** - home renders with the name as h1 and links to project pages, a project page renders with its title as h1 and links home, every `ROUTE_PATHS` entry maps to a real page, the legacy 301s are still declared in `netlify.toml`, and no SPA catch-all has been re-added.
 - **`src/tests/lazy-video.test.tsx`** - the demo video fetches nothing and never autoplays until play is pressed, then loads with native controls.
 - **`src/tests/error-boundary.test.tsx`** - crash screen, error logging, and pass-through when nothing throws.
-- **`src/tests/contact-form.test.tsx`** - validation (empty, whitespace-only, bad email, short message), trimmed POST body, success/failure states, honeypot drop, and live character counter.
+- **`src/tests/contact-form.test.tsx`** - validation (empty, whitespace-only, bad email, short message), trimmed POST body, success/failure states, and honeypot drop.
 - **`src/tests/csp-hash.test.ts`** - recomputes the sha256 of the inline theme-init script in `index.html` and asserts both CSP copies (`netlify.toml`, `vite.config.js`) still whitelist it.
 - **`src/tests/theme.test.ts`** - `getInitialTheme` precedence (attribute, then storage, then media query) and `applyTheme` persistence, including when `localStorage` throws.
 - **Setup** (`src/tests/setup.ts`): imports `@testing-library/jest-dom`.
@@ -160,8 +160,8 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 1. **No em dashes anywhere** in the project - use a standard hyphen, en dash, colon, or pipe.
 2. **`editorial.css` is the whole design system** - scoped `.ed`, self-contained, declares its own tokens; no `@font-face`.
 3. **Contact form** - plain `useState` plus a ~20-line `validate()`, POSTing to Formspree via native `fetch()`. Includes an off-screen honeypot (`website_url`).
-4. **Fonts** - Newsreader loads from Google Fonts; nothing is self-hosted. `assets-src/fonts/` holds full-weight fonts used ONLY by generation scripts (favicons use Newsreader24pt-Bold, OG image embeds Adwaita Sans/Mono as base64), with the Adwaita license file alongside.
-5. **One 404, and it is `404.html`** - static, JS-free, self-contained styles (same pattern as `offline.html`).
+4. **Fonts** - Newsreader loads from Google Fonts; nothing is self-hosted. The URL asks for exactly what `editorial.css` uses (`opsz` 24, weights 400-700): widening it to the full axis ranges doubles the download for the same rendering. `assets-src/fonts/` holds fonts used ONLY by generation scripts (favicons use Newsreader24pt-Bold, the OG image embeds the Newsreader24pt-Variable roman and italic files as base64), with the Newsreader OFL licence alongside.
+5. **One 404, and it is `404.html`** - static, JS-free, self-contained styles (same pattern as `offline.html`). Both copy the site's tokens and layout (name header, page title, body text) rather than having a look of their own.
 6. **`google0e39a960e13ab711.html`** - Google Search Console verification. Do not delete.
 7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes each real page into `#root`.
 8. **Images are palette-quantized.**

@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
         role: 'Full-Stack Developer',
         summary:
             'Live web app where you write how you feel and get back a color palette and a matching track to play on Spotify, Apple Music, or YouTube Music.',
-        context: 'Independent full-stack web application (2026)',
+        context: 'Independent project (2026)',
         whatIBuilt:
             'Architected a full-stack platform on React 19 and Express 5, with a Gemini pipeline that scores a written reflection across 12 moods and turns the scores into a matching color palette. The harder problem was music: rather than hold per-service API keys, I built a keyless resolver that cross-references the public iTunes and Deezer catalogues to find one track across Spotify, Apple Music, and YouTube Music.',
         tools: [
@@ -55,6 +55,8 @@ export const PROJECTS: Project[] = [
         outcome:
             'Live in production at moodpalette.app. Guests keep their history when they sign up, because saved sessions migrate from local state into MongoDB on first login, and a Playwright suite guards that flow end to end.',
         videoPreview: '/images/projects/mood-palette-preview.mp4',
+        videoCaption:
+            'Typing how I feel, getting back a palette and a matching track, then playing it.',
         videoAspect: '16 / 10',
         links: [
             {
@@ -84,6 +86,8 @@ export const PROJECTS: Project[] = [
         outcome:
             "One Manifest V3 codebase, published on the Chrome Web Store and Firefox Add-ons and at version 1.3.0. Every job card gets one line (Fits you, Stretch, or Can't apply, with the reason), and the open job gets a fit report whose lines jump to the sentence they came from. 202 tests guard it: parser unit tests, Playwright runs of the page script and popup, and an upgrade test that checks a new version keeps everything you saved.",
         videoPreview: '/images/projects/job-helper-preview.mp4',
+        videoCaption:
+            'A LinkedIn job search with a verdict on every card and a fit report on the open job.',
         links: [
             {
                 label: 'Chrome Web Store',
@@ -115,6 +119,8 @@ export const PROJECTS: Project[] = [
         outcome:
             'Surfaces the running cost of a session as it happens, so an expensive agent run can be stopped mid-flight instead of discovered on the invoice. Open source, with 70+ unit tests guarding the parsing and pricing paths.',
         videoPreview: '/images/projects/tokey-preview.mp4',
+        videoCaption:
+            "Two Claude Code sessions start, and Tokey shows each one's tokens and cost as it runs.",
         links: [
             {
                 label: 'View on GitHub',
@@ -150,6 +156,8 @@ export const PROJECTS: Project[] = [
         outcome:
             'Deployed in 12 structured lab sessions over 11 months, giving researchers consistent simulation data and staff documentation to run sessions independently.',
         videoPreview: '/images/projects/methanol-bunkering-preview.mp4',
+        videoCaption:
+            "Connecting the bunkering hose on deck, with the trainer's scenario panel on the left.",
         links: [],
         linkNote: 'Enterprise research · no public link',
     },
@@ -162,7 +170,7 @@ export const PROJECTS: Project[] = [
         role: 'Software Developer (C# / Unity)',
         summary:
             'Immersive VR heist game built for Meta Quest featuring bHaptics haptic feedback gloves and hand tracking mechanics.',
-        context: 'Independent VR project focused on haptic feedback & hand tracking (2025)',
+        context: 'Independent VR project (2025)',
         whatIBuilt:
             'Integrated bHaptics haptic gloves SDK and Meta Interaction SDK over OpenXR in C#, calibrating per-finger actuation profiles and velocity thresholds to differentiate delicate object grasping from high-impact physical interactions.',
         tools: [
@@ -178,6 +186,8 @@ export const PROJECTS: Project[] = [
         outcome:
             'Runs at a stable 72/90 FPS on-device with hand tracking and haptic gloves active together, so a grab feels responsive rather than laggy.',
         videoPreview: '/images/projects/jewelry-robbery-preview.mp4',
+        videoCaption:
+            'Moving around the shop and its display counters with hand-tracking gestures.',
         links: [
             {
                 label: 'View on GitHub',

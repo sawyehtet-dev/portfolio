@@ -511,17 +511,6 @@ body:has(.ed) {
     font-weight: 500;
 }
 
-.ed-field-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-}
-
-.ed-counter {
-    font-size: 0.9em;
-    color: var(--ink-3);
-}
-
 .ed-input,
 .ed-textarea {
     width: 100%;

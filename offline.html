@@ -4,20 +4,29 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="noindex, nofollow" />
-        <title>Saw Ye Htet</title>
+        <title>Offline - Saw Ye Htet</title>
         <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
         <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
         <link rel="icon" href="/assets/favicon-32.png?v=3" sizes="32x32" type="image/png" />
         <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180" />
+        <!-- No web font: this page is shown when the network is down, so it
+             falls back to the system serifs in --serif. Tokens copied from
+             editorial.css, as in 404.html. -->
         <style>
             :root {
+                color-scheme: light dark;
                 --paper: #f0eee6;
                 --ink: #1f1e1d;
-                --ink-2: #3d3d3a;
                 --ink-3: #5e5d59;
-                --line: #d1cfc5;
                 --serif:
                     'Newsreader', Charter, 'Iowan Old Style', 'Times New Roman', Georgia, serif;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --paper: #1f1e1d;
+                    --ink: #f0eee6;
+                    --ink-3: #b0aea5;
+                }
             }
             * {
                 margin: 0;
@@ -25,71 +34,66 @@
                 box-sizing: border-box;
             }
             body {
-                font-family: var(--serif);
+                min-height: 100dvh;
                 background: var(--paper);
                 color: var(--ink);
-                min-height: 100dvh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 24px;
+                font-family: var(--serif);
                 font-size: 1.25rem;
                 line-height: 1.6;
                 -webkit-font-smoothing: antialiased;
             }
-            .offline {
-                width: 100%;
-                max-width: 480px;
+            .wrap {
+                max-width: 620px;
+                margin: 0 auto;
+                padding: 0 20px;
             }
-            .offline-eyebrow {
-                font-family: var(--serif);
-                font-size: 0.85rem;
+            header {
+                padding: 30px 0 35px;
+            }
+            .name {
+                font-size: 1.44em;
                 font-weight: 600;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: var(--ink-3);
+                line-height: 1;
+                text-decoration: none;
             }
             h1 {
-                margin: 8px 0 0;
-                font-size: clamp(2.4rem, 7vw, 3.2rem);
+                margin: 1.5rem 0 2.5rem;
+                font-size: 3.1em;
                 font-weight: 700;
-                letter-spacing: -0.025em;
                 line-height: 1.1;
             }
-            p {
-                max-width: 42ch;
-                margin-top: 20px;
-                padding-top: 20px;
-                border-top: 1px solid var(--line);
-                font-size: 1.15rem;
-                line-height: 1.65;
-                color: var(--ink-2);
+            @media (max-width: 767px) {
+                h1 {
+                    font-size: 2.4em;
+                }
             }
-            .retry {
-                display: inline-block;
-                margin-top: 28px;
-                font-family: var(--serif);
-                font-size: 1.05rem;
+            a {
                 color: var(--ink);
                 text-decoration: underline;
-                text-underline-offset: 3px;
-                text-decoration-color: var(--line);
-                padding-bottom: 2px;
+                text-decoration-thickness: 1px;
+                text-underline-offset: 2px;
             }
-            .retry:hover {
-                text-decoration-color: var(--ink);
+            a:hover {
+                color: var(--ink-3);
+            }
+            a:focus-visible {
+                outline: 2px solid var(--ink);
+                outline-offset: 2px;
             }
         </style>
     </head>
     <body>
-        <main class="offline">
-            <span class="offline-eyebrow">No connection</span>
-            <h1>Offline</h1>
-            <p>
-                This page will reconnect when your network is back. The résumé, projects, and
-                contact details are all on the main site once you are online again.
-            </p>
-            <a class="retry" href="/">Try again &rarr;</a>
-        </main>
+        <div class="wrap">
+            <header>
+                <a class="name" href="/">Saw Ye Htet</a>
+            </header>
+            <main>
+                <h1>You&rsquo;re offline</h1>
+                <p>
+                    This page needs a connection. Once you&rsquo;re back online,
+                    <a href="">try again</a>.
+                </p>
+            </main>
+        </div>
     </body>
 </html>

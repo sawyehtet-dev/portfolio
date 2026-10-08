@@ -22,6 +22,8 @@ export interface Project {
     videoPreview?: string;
     /** Box shape for a recording that is not 16:9, as CSS aspect-ratio (e.g. '16 / 10'). */
     videoAspect?: string;
+    /** One line under the video saying what the clip shows. */
+    videoCaption?: string;
     links: ProjectLink[];
     /** Shown in place of links when there is no public URL to give. */
     linkNote?: string;
