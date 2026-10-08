@@ -91,7 +91,7 @@ src/
     routes.ts            <- ROUTE_PATHS, matchRoute, routeMeta (per-page title/description)
     Nav.tsx              <- header: the name (h1 on home only) and the theme switch
     pages/               <- HomePage, ProjectPage, ExperiencePage, ContactPage
-    sections/            <- Contact (form + SocialItems), Footer
+    sections/            <- Contact (email line + form), Footer
     editorial.css        <- the entire design system, scoped .ed, self-contained
   config/
     editorial-data.ts    <- PROJECTS, EXPERIENCE, EDUCATION, SKILLS
@@ -165,6 +165,6 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 6. **`google0e39a960e13ab711.html`** - Google Search Console verification. Do not delete.
 7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes each real page into `#root`.
 8. **Images are palette-quantized.**
-9. **`SOCIAL_LINKS` renders via `SocialItems`** (`sections/Contact.tsx`) as list items, `Label (handle)`, on both the home Contact list and `/contact`. The footer is one line: copyright and a `#top` link.
+9. **`SOCIAL_LINKS` renders only in the home Contact list**, as list items, `Label (handle)`. `/contact` is the email line and the form; it does not repeat the links. The footer is one line: copyright and a `#top` link.
 10. **CI security gate is `scripts/audit-ci.mjs`.**
 11. **Résumé** - the source is `~/Downloads/My Personal Stuff/Saw_Ye_Htet_Resume.docx`, edited by hand. `python3 scripts/generate_resume.py` exports it twice: a personal PDF next to the DOCX (phone included, for emailing) and `public/resume/Saw_Ye_Htet_Resume.pdf` with the phone number stripped. Never commit a public PDF that contains the phone number. Project links in the résumé point at `/projects/<id>` pages.

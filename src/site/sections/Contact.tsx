@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
+import { PROFILE } from '../../config/profile';
 
 const MESSAGE_MAX = 2000;
 const MESSAGE_MIN = 10;
@@ -36,26 +36,6 @@ function validate({ name, email, message }: Values): Errors {
     else if (trimmedMessage.length > MESSAGE_MAX) errors.message = 'Message is too long';
 
     return errors;
-}
-
-/**
- * The social links as list items, in the darioamodei.com index format: the
- * link, then the detail in brackets. Shared by the home page's Contact list and
- * the contact page.
- */
-export function SocialItems() {
-    return (
-        <>
-            {SOCIAL_LINKS.map(link => (
-                <li key={link.label}>
-                    <a href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                    </a>{' '}
-                    ({link.handle})
-                </li>
-            ))}
-        </>
-    );
 }
 
 export function Contact() {
@@ -140,12 +120,6 @@ export function Contact() {
                         {copied ? 'Copied' : 'Copy'}
                     </button>
                 </p>
-
-                <nav aria-label="Social links">
-                    <ul className="ed-list">
-                        <SocialItems />
-                    </ul>
-                </nav>
             </div>
 
             <form className="ed-form" onSubmit={onSubmit} noValidate>

@@ -19,13 +19,13 @@ export const SOCIAL_LINKS = [
         handle: 'Saw Ye Htet',
     },
     {
-        href: 'https://t.me/saulyehtet',
+        href: 'https://t.me/saw_y_h',
         label: 'Telegram',
-        handle: '@saulyehtet',
+        handle: '@saw_y_h',
     },
     {
-        href: 'https://x.com/saulyehtet_',
+        href: 'https://x.com/sawyehtet_',
         label: 'X',
-        handle: '@saulyehtet_',
+        handle: '@sawyehtet_',
     },
 ] as const;
