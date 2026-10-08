@@ -47,11 +47,6 @@ export function HomePage() {
                     open-source CLI that shows what a Claude Code session costs while it runs.
                 </p>
                 <p>
-                    Earlier, I was a Unity VR developer intern at Singapore Polytechnic&apos;s
-                    Centre of Excellence in Maritime Safety. I graduated from Singapore Polytechnic
-                    in 2026 with a Diploma in Information Technology.
-                </p>
-                <p>
                     I&apos;m open to software engineering roles. You can{' '}
                     <a href={`mailto:${PROFILE.email}`}>email me</a> or read my{' '}
                     <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer">
@@ -108,8 +103,7 @@ export function HomePage() {
                         <li key={link.label}>
                             <a href={link.href} target="_blank" rel="noopener noreferrer">
                                 {link.label}
-                            </a>{' '}
-                            ({link.handle})
+                            </a>
                         </li>
                     ))}
                     <li>

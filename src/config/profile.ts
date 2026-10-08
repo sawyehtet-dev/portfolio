@@ -11,21 +11,13 @@ export const SOCIAL_LINKS = [
     {
         href: 'https://github.com/sawyehtet-dev',
         label: 'GitHub',
-        handle: '@sawyehtet-dev',
     },
     {
         href: 'https://www.linkedin.com/in/sawyehtet/',
         label: 'LinkedIn',
-        handle: 'Saw Ye Htet',
-    },
-    {
-        href: 'https://t.me/saw_y_h',
-        label: 'Telegram',
-        handle: '@saw_y_h',
     },
     {
         href: 'https://x.com/sawyehtet_',
         label: 'X',
-        handle: '@sawyehtet_',
     },
 ] as const;

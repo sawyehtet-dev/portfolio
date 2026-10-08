@@ -181,12 +181,7 @@ export function Contact() {
                 </div>
 
                 <div className={`ed-field${errors.message ? ' has-error' : ''}`}>
-                    <div className="ed-field-top">
-                        <label htmlFor="ed-message">Message</label>
-                        <span className="ed-counter" aria-live="polite">
-                            {values.message.length} / {MESSAGE_MAX}
-                        </span>
-                    </div>
+                    <label htmlFor="ed-message">Message</label>
                     <textarea
                         id="ed-message"
                         name="message"

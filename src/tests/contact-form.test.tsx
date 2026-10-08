@@ -181,13 +181,4 @@ describe('Contact form', () => {
         expect(fetchMock).not.toHaveBeenCalled();
         expect(screen.queryByRole('status')).not.toBeInTheDocument();
     });
-
-    it('counts message characters as you type', async () => {
-        const user = userEvent.setup();
-        render(<Contact />);
-
-        expect(screen.getByText('0 / 2000')).toBeInTheDocument();
-        await user.type(screen.getByLabelText('Message'), 'hello');
-        expect(screen.getByText('5 / 2000')).toBeInTheDocument();
-    });
 });

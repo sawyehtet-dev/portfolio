@@ -511,17 +511,6 @@ body:has(.ed) {
     font-weight: 500;
 }
 
-.ed-field-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-}
-
-.ed-counter {
-    font-size: 0.9em;
-    color: var(--ink-3);
-}
-
 .ed-input,
 .ed-textarea {
     width: 100%;
@@ -627,7 +616,7 @@ body:has(.ed) {
 }
 
 /* ============================================================
-   FOOTER: copyright, back to top, design credit
+   FOOTER: the design credit, one line in slate
    ============================================================ */
 .ed-footer {
     padding-top: 5rem;
@@ -635,10 +624,7 @@ body:has(.ed) {
 }
 
 .ed-footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
+    margin: 0 auto;
     font-size: 0.9em;
     color: var(--ink-3);
 }
@@ -647,9 +633,6 @@ body:has(.ed) {
     color: var(--ink-3);
 }
 
-.ed-footer-credit {
-    flex-basis: 100%;
-}
 .ed .ed-footer a:hover {
     color: var(--ink);
 }
@@ -661,7 +644,6 @@ body:has(.ed) {
     .ed-post-links a,
     .ed-copy-btn,
     .ed-video-play,
-    .ed-footer-inner > a,
     .ed-wordmark a {
         display: inline-flex;
         align-items: center;

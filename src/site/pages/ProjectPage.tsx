@@ -55,7 +55,7 @@ export function ProjectPage({ project }: { project: Project }) {
                             ariaLabel={`Demo video for ${project.title}`}
                         />
                     </div>
-                    <figcaption>A short, muted recording of {project.title} in use.</figcaption>
+                    {project.videoCaption && <figcaption>{project.videoCaption}</figcaption>}
                 </figure>
             )}
 

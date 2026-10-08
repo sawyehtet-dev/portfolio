@@ -1,0 +1,25 @@
+name: PR text
+
+# The repo's typography rule (CLAUDE.md) bans em dashes everywhere, and that
+# includes PR titles and descriptions, which are often generated. This fails
+# the PR until they are gone; editing the description re-runs it.
+on:
+    pull_request:
+        types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+    no-em-dash:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Reject em dashes in the PR title and description
+              env:
+                  TITLE: ${{ github.event.pull_request.title }}
+                  BODY: ${{ github.event.pull_request.body }}
+              run: |
+                  EM_DASH=$'\xe2\x80\x94'
+                  if printf '%s\n%s\n' "$TITLE" "$BODY" | grep -nF "$EM_DASH"; then
+                      echo "::error::The PR title or description contains an em dash (U+2014). Use a hyphen, en dash, colon or pipe instead (CLAUDE.md typography rule)."
+                      exit 1
+                  fi

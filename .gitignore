@@ -58,3 +58,5 @@ coverage/
 # Personal notes (add your own)
 TODO.md
 NOTES.md
+# Python bytecode
+__pycache__/
