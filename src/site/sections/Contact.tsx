@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { PROFILE } from '../../config/profile';
+import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
 
 const MESSAGE_MAX = 2000;
 const MESSAGE_MIN = 10;
@@ -44,6 +44,7 @@ export function Contact() {
     const [status, setStatus] = useState<{ type: 'ok' | 'err'; msg: string } | null>(null);
     const [isSubmitting, setSubmitting] = useState(false);
     const [copied, setCopied] = useState(false);
+    const [copyFailed, setCopyFailed] = useState(false);
     const honeypotRef = useRef<HTMLInputElement>(null);
 
     const set = (field: Field) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -94,31 +95,61 @@ export function Contact() {
 
     const copyEmail = async () => {
         try {
+            if (!navigator?.clipboard?.writeText) {
+                throw new Error('Clipboard API unavailable');
+            }
             await navigator.clipboard.writeText(PROFILE.email);
             setCopied(true);
+            setCopyFailed(false);
             window.setTimeout(() => setCopied(false), 1800);
         } catch {
-            /* clipboard unavailable */
+            setCopyFailed(true);
+            setCopied(false);
+            window.setTimeout(() => setCopyFailed(false), 2000);
         }
     };
 
+    const copyLabel = copied
+        ? 'Email copied to clipboard'
+        : copyFailed
+          ? 'Failed to copy email'
+          : 'Copy email address';
+    const copyText = copied ? 'Copied' : copyFailed ? 'Failed' : 'Copy';
+
     return (
         <div className="ed-contact-grid">
-            <div>
+            <div className="ed-contact-info">
                 <p className="ed-contact-lead">
-                    Email is the quickest way to reach me:{' '}
-                    <a className="ed-contact-email" href={`mailto:${PROFILE.email}`}>
-                        {PROFILE.email}
-                    </a>
-                    <button
-                        type="button"
-                        className="ed-copy-btn"
-                        onClick={copyEmail}
-                        aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
-                        title="Copy email address"
-                    >
-                        {copied ? 'Copied' : 'Copy'}
-                    </button>
+                    Email is the best way to reach me:{' '}
+                    <span className="ed-contact-target">
+                        <a className="ed-contact-email" href={`mailto:${PROFILE.email}`}>
+                            {PROFILE.email}
+                        </a>
+                        <button
+                            type="button"
+                            className={`ed-copy-btn${copied ? ' is-copied' : ''}`}
+                            onClick={copyEmail}
+                            aria-label={copyLabel}
+                            title={copyLabel}
+                        >
+                            {copyText}
+                        </button>
+                    </span>
+                </p>
+                <p className="ed-contact-socials">
+                    You can also find me on{' '}
+                    {SOCIAL_LINKS.map((link, idx) => (
+                        <span key={link.label}>
+                            <a href={link.href} target="_blank" rel="noopener noreferrer">
+                                {link.label}
+                            </a>
+                            {idx < SOCIAL_LINKS.length - 2
+                                ? ', '
+                                : idx === SOCIAL_LINKS.length - 2
+                                  ? ', and '
+                                  : '.'}
+                        </span>
+                    ))}
                 </p>
             </div>
 

@@ -23,23 +23,55 @@ describe('Pages', () => {
         expect(screen.getByRole('heading', { level: 1, name: 'Saw Ye Htet' })).toBeInTheDocument();
         // Linked twice: from the bio and from the Projects list.
         for (const link of screen.getAllByRole('link', { name: 'Mood Palette' })) {
-            expect(link).toHaveAttribute('href', '/projects/mood-palette');
+            expect(link).toHaveAttribute('href', '/projects/mood-palette/');
         }
+        // Footer design credit is shown on home
+        expect(screen.getByRole('link', { name: 'darioamodei.com' })).toBeInTheDocument();
     });
 
-    it('renders a project page with its title as the h1 and a way home', () => {
+    it('renders a project page with its title as the h1 and a way home without the footer', () => {
         visit('/projects/tokey/');
 
         expect(screen.getByRole('heading', { level: 1, name: 'Tokey' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Saw Ye Htet' })).toHaveAttribute('href', '/');
         expect(screen.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/');
+        expect(screen.queryByRole('link', { name: 'darioamodei.com' })).not.toBeInTheDocument();
     });
 
     it('maps every prerendered path to a real page', () => {
         for (const path of ROUTE_PATHS) {
             expect(matchRoute(path).page, path).not.toBe('not-found');
         }
+        expect(matchRoute('/projects/tokey').page).toBe('project');
         expect(matchRoute('/projects/nope').page).toBe('not-found');
+    });
+
+    // Netlify 301s /projects/x to /projects/x/, so a bare path in a link, the
+    // canonical tag or the sitemap is a redirect on every visit.
+    it('links to every page by its trailing-slash URL', () => {
+        for (const path of ROUTE_PATHS) {
+            expect(path).toMatch(/\/$/);
+            const { container, unmount } = visit(path);
+            for (const link of container.querySelectorAll('a[href^="/"]')) {
+                const href = link.getAttribute('href')!;
+                if (/\.\w+$/.test(href)) continue; // files, like the résumé PDF
+                expect(href, `${path} links to ${href}`).toMatch(/\/$/);
+            }
+            unmount();
+        }
+    });
+
+    it('renders the streamlined contact section linking to the contact page', () => {
+        visit('/');
+
+        expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
+            'href',
+            'mailto:sawyehtet.dev@gmail.com'
+        );
+        expect(screen.getByRole('link', { name: 'Contact form and socials' })).toHaveAttribute(
+            'href',
+            '/contact/'
+        );
     });
 });
 

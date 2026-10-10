@@ -23,8 +23,8 @@ export const EDUCATION: EducationItem[] = [
         period: '2023 – 2026',
         location: 'Singapore',
         bullets: [
-            'Graduated with a GPA of 3.55/4, building a solid foundation in full-stack software development, data structures, and computer networking.',
-            'Focused coursework and projects on full-stack web applications, REST APIs, relational databases, and interactive C# simulation engines.',
+            'Graduated with a GPA of 3.55/4. Coursework focused on core computer science: data structures, computer networking, relational databases, and software design.',
+            'Completed hands-on capstone projects in full-stack web engineering (React, Node.js, Express) and interactive C# simulation engines.',
         ],
     },
 ];
@@ -33,7 +33,7 @@ export const PROJECTS: Project[] = [
     {
         id: 'mood-palette',
         title: 'Mood Palette',
-        subtitle: 'An ambient music and color curator',
+        subtitle: 'Ambient music and color palettes from written reflections',
         year: '2026',
         kind: 'software',
         role: 'Full-Stack Developer',
@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
             'Live web app where you write how you feel and get back a color palette and a matching track to play on Spotify, Apple Music, or YouTube Music.',
         context: 'Independent project (2026)',
         whatIBuilt:
-            'Architected a full-stack platform on React 19 and Express 5, with a Gemini pipeline that scores a written reflection across 12 moods and turns the scores into a matching color palette. The harder problem was music: rather than hold per-service API keys, I built a keyless resolver that cross-references the public iTunes and Deezer catalogues to find one track across Spotify, Apple Music, and YouTube Music.',
+            'I built the app on React 19 and Express 5, using Gemini to evaluate written reflections across 12 moods and generate matching color palettes. The harder problem was music: rather than manage per-service API keys, I built a keyless resolver that cross-references public iTunes and Deezer catalogues to find a single matching track across Spotify, Apple Music, and YouTube Music.',
         tools: [
             'React',
             'TypeScript',
@@ -79,12 +79,12 @@ export const PROJECTS: Project[] = [
         summary:
             'Browser extension for job seekers in Singapore that reads each LinkedIn job post and answers one question before you apply: can I get this job? It checks your experience, education, and work pass against what the post asks for, and its pay against the MOM S Pass and Employment Pass minimums.',
         context:
-            'Independent browser extension, published on the Chrome Web Store and Firefox Add-ons (2026)',
+            'Independent browser extension, published on the Chrome Web Store and Firefox Add-\u2060ons (2026)',
         whatIBuilt:
             'Wrote a Manifest V3 extension in plain JavaScript with no libraries and no build step, so the code Mozilla reviews is the code that runs. The core is a set of parsers that read job posts the way recruiters write them: salaries like $3,500/mo, 110K SGD/yr, or $25/hr turned into SGD a month, with other currencies skipped so they never pass an SGD minimum by accident; years of experience in digits or words, with "up to" and "preferred" read correctly; education from N Level to Degree; and the wording that rules out a work pass holder. To read a full post without touching your session, it fetches LinkedIn\'s public job page with cookies left off, one request every 1.5 seconds, and backs off for a minute when LinkedIn returns HTTP 429.',
         tools: ['JavaScript', 'Manifest V3', 'DOM APIs', 'Playwright', 'Node.js', 'HTML', 'CSS'],
         outcome:
-            "One Manifest V3 codebase, published on the Chrome Web Store and Firefox Add-ons and at version 1.3.0. Every job card gets one line (Fits you, Stretch, or Can't apply, with the reason), and the open job gets a fit report whose lines jump to the sentence they came from. 202 tests guard it: parser unit tests, Playwright runs of the page script and popup, and an upgrade test that checks a new version keeps everything you saved.",
+            "One Manifest V3 codebase, published on the Chrome Web Store and Firefox Add-\u2060ons and at version 1.3.0. Every job card gets one line (Fits you, Stretch, or Can't apply, with the reason), and the open job gets a fit report whose lines jump to the sentence they came from. 202 tests guard it: parser unit tests, Playwright runs of the page script and popup, and an upgrade test that checks a new version keeps everything you saved.",
         videoPreview: '/images/projects/job-helper-preview.mp4',
         videoCaption:
             'A LinkedIn job search with a verdict on every card and a fit report on the open job.',
@@ -114,10 +114,10 @@ export const PROJECTS: Project[] = [
             'Real-time per-prompt token and cost tracker for Claude Code, built to make LLM spend visible inside the terminal while the work is still running.',
         context: 'Independent open-source CLI tool (2026)',
         whatIBuilt:
-            'Built an asynchronous Python CLI that parses terminal event streams in real time to calculate live token usage and per-prompt cost, without scraping external transcripts or adding latency to the session. Developed test-first: every parser branch and pricing rule was specified as a failing test before it was written.',
+            'I built an asynchronous Python CLI that parses terminal event streams in real time. It calculates live token counts and per-prompt cost directly from the stream without reading saved transcripts or slowing down the Claude Code session. I wrote it test-first, specifying each parser state and model pricing rule before writing the implementation.',
         tools: ['Python', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
         outcome:
-            'Surfaces the running cost of a session as it happens, so an expensive agent run can be stopped mid-flight instead of discovered on the invoice. Open source, with 70+ unit tests guarding the parsing and pricing paths.',
+            'It shows the running cost of each prompt as it happens, so a runaway agent loop can be stopped mid-flight rather than discovered on an invoice. It is open source, with 70+ unit tests covering the parsing and pricing logic.',
         videoPreview: '/images/projects/tokey-preview.mp4',
         videoCaption:
             "Two Claude Code sessions start, and Tokey shows each one's tokens and cost as it runs.",
@@ -144,17 +144,10 @@ export const PROJECTS: Project[] = [
         context:
             'Centre of Excellence in Maritime Safety (CEMS), Singapore Polytechnic (Apr 2025 – Feb 2026)',
         whatIBuilt:
-            'Designed a modular C# state-machine architecture with explicit step preconditions for configurable training scenarios, integrating OculusXR and XR Interaction Toolkit for reliable operator-facing interactions on Quest controllers. Tuned dynamic LOD and draw call batching to hold a 90 FPS frame budget on standalone Android XR hardware, with no PC tether.',
-        tools: [
-            'C#',
-            'Unity 3D',
-            'Modular Architecture',
-            'XR Interaction Toolkit',
-            'OculusXR',
-            'Meta Quest',
-        ],
+            "I designed a modular C# state machine so maritime safety trainers could set up multi-step emergency drills with strict step prerequisites. I built controller interactions using Unity's XR Interaction Toolkit and OculusXR, and optimized LODs and draw-call batching to maintain a steady 90 FPS directly on Meta Quest headsets without a PC tether.",
+        tools: ['C#', 'Unity 3D', 'XR Interaction Toolkit', 'OculusXR', 'Meta Quest', 'OpenXR'],
         outcome:
-            'Deployed in 12 structured lab sessions over 11 months, giving researchers consistent simulation data and staff documentation to run sessions independently.',
+            'The simulation was used across 12 lab sessions over 11 months at CEMS. I also wrote setup guides and troubleshooting notes so research staff could run sessions independently without an engineer on call.',
         videoPreview: '/images/projects/methanol-bunkering-preview.mp4',
         videoCaption:
             "Connecting the bunkering hose on deck, with the trainer's scenario panel on the left.",
@@ -169,10 +162,10 @@ export const PROJECTS: Project[] = [
         kind: 'vr',
         role: 'Software Developer (C# / Unity)',
         summary:
-            'Immersive VR heist game built for Meta Quest featuring bHaptics haptic feedback gloves and hand tracking mechanics.',
+            'A VR heist game for Meta Quest where you crack displays and pick up jewels using bare-hand tracking and bHaptics gloves instead of physical controllers.',
         context: 'Independent VR project (2025)',
         whatIBuilt:
-            'Integrated bHaptics haptic gloves SDK and Meta Interaction SDK over OpenXR in C#, calibrating per-finger actuation profiles and velocity thresholds to differentiate delicate object grasping from high-impact physical interactions.',
+            'I integrated the bHaptics SDK and Meta Interaction SDK over OpenXR in C#. I calibrated vibration profiles and movement thresholds so picking up small rings and jewels felt distinctly lighter than smashing display glass or grabbing heavy tools.',
         tools: [
             'C#',
             'Unity 3D',
@@ -184,7 +177,7 @@ export const PROJECTS: Project[] = [
             'Haptic Feedback',
         ],
         outcome:
-            'Runs at a stable 72/90 FPS on-device with hand tracking and haptic gloves active together, so a grab feels responsive rather than laggy.',
+            'Holds a steady 72 FPS on-device with hand tracking and bluetooth haptics running simultaneously, keeping hand interactions responsive and free of input lag.',
         videoPreview: '/images/projects/jewelry-robbery-preview.mp4',
         videoCaption:
             'Moving around the shop and its display counters with hand-tracking gestures.',
@@ -229,9 +222,11 @@ export const SKILLS: SkillGroup[] = [
         category: 'Interactive & Systems',
         tools: [
             'Unity 3D (C#)',
-            'Modular Architecture',
-            'Performance Optimization',
-            'Meta Quest / OpenXR',
+            'XR Interaction Toolkit',
+            'OpenXR',
+            'Meta Quest SDK',
+            'bHaptics SDK',
+            'Draw Call & Frame Profiling',
         ],
     },
 ];

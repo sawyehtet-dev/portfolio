@@ -7,9 +7,9 @@
  * `npm run build:ssr`) into a copy of dist/index.html:
  *
  *   /                 -> dist/index.html
- *   /projects/tokey   -> dist/projects/tokey/index.html
+ *   /projects/tokey/  -> dist/projects/tokey/index.html
  *
- * Netlify serves dist/<path>/index.html for /<path>, so every page is a real URL
+ * Netlify serves dist/<path>/index.html for /<path>/, so every page is a real URL
  * with a 200, and anything else still gets the static 404.html (there is no SPA
  * catch-all). Each page also gets its own title, description, canonical, and
  * Open Graph / Twitter URL and text; the home page keeps the ones written in

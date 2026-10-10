@@ -9,48 +9,25 @@ interface LazyVideoProps {
 }
 
 /**
- * Click-to-play case-study preview. The poster loads when the frame scrolls
- * into view; the video file itself is only fetched once the visitor asks for
- * it, and native `controls` appear with it.
+ * Click-to-play case-study preview. The poster loads with the page; the video
+ * file itself is only fetched once the visitor asks for it, and native
+ * `controls` appear with it.
  *
  * Nothing plays on its own. The previews run 10-39 s on a loop and total
  * ~2.6 MB: autoplaying them failed WCAG 2.2.2 (Pause, Stop, Hide), since CSS
  * `prefers-reduced-motion` can silence a transition but not a <video>, and it
  * spent the entire mobile data budget before anyone asked to see a demo.
  *
- * The poster stays gated on visibility because it is a plain attribute: left
- * set, every project fetched its ~30 kB still up front. The wrapper carries the
- * aspect ratio and a background colour (see .ed-case-media), so an unresolved
- * frame holds its space rather than shifting.
+ * The poster is a plain attribute, so it ships in the prerendered HTML where
+ * the browser finds it at once. It is the largest thing on a project page, and
+ * each page has one video near the top: holding it back until a scroll watcher
+ * fired only delayed it (mobile LCP 3.4 s). The wrapper carries the aspect
+ * ratio and a background colour (see .ed-case-media), so an unresolved frame
+ * holds its space rather than shifting.
  */
 export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps) {
     const ref = useRef<HTMLVideoElement>(null);
-    const [isNear, setNear] = useState(false);
     const [isStarted, setStarted] = useState(false);
-
-    useEffect(() => {
-        const video = ref.current;
-        if (!video) return;
-
-        // jsdom and older browsers lack IntersectionObserver; show the poster eagerly.
-        if (typeof IntersectionObserver === 'undefined') {
-            setNear(true);
-            return;
-        }
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setNear(true);
-                    observer.disconnect();
-                }
-            },
-            { rootMargin: '200px' }
-        );
-
-        observer.observe(video);
-        return () => observer.disconnect();
-    }, []);
 
     // `src` only lands on the element in the same commit that sets isStarted, so
     // play() has to wait for that commit rather than run inside the click.
@@ -74,16 +51,13 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
                 preload="none"
                 aria-label={ariaLabel}
                 controls={isStarted}
-                {...(isNear && poster ? { poster } : {})}
+                poster={poster}
                 {...(isStarted ? { src } : {})}
             />
+            {/* No aria-label: the visible text is the name, so "click Play
+                preview" works for voice control users (WCAG 2.5.3). */}
             {!isStarted && (
-                <button
-                    type="button"
-                    className="ed-video-play"
-                    onClick={() => setStarted(true)}
-                    aria-label={ariaLabel ? `Play ${ariaLabel}` : 'Play preview'}
-                >
+                <button type="button" className="ed-video-play" onClick={() => setStarted(true)}>
                     <PlayIcon size={14} />
                     <span>Play preview</span>
                 </button>

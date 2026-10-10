@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage';
 import { ProjectPage } from './pages/ProjectPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ContactPage } from './pages/ContactPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 function Page({ route }: { route: Route }) {
     switch (route.page) {
@@ -17,10 +18,9 @@ function Page({ route }: { route: Route }) {
             return <ExperiencePage />;
         case 'contact':
             return <ContactPage />;
+        case 'privacy-policy':
+            return <PrivacyPolicyPage />;
         case 'not-found':
-            // Production never gets here: Netlify answers unknown paths with the
-            // static 404.html before any JS loads. This covers the dev server,
-            // which serves index.html for every path.
             return (
                 <div className="ed-container ed-post">
                     <h1 className="ed-post-title">Page not found</h1>
@@ -33,13 +33,23 @@ function Page({ route }: { route: Route }) {
 }
 
 export function Site({ route }: { route: Route }) {
+    const isHome = route.page === 'home';
+
     return (
         <div className="ed">
-            <Nav isHome={route.page === 'home'} />
+            <Nav isHome={isHome} />
             <main id="main-content">
                 <Page route={route} />
             </main>
-            <Footer />
+            {isHome ? (
+                <Footer />
+            ) : (
+                <footer className="ed-footer ed-footer-center">
+                    <p>
+                        <a href="/privacy-policy/">Privacy policy</a>
+                    </p>
+                </footer>
+            )}
         </div>
     );
 }

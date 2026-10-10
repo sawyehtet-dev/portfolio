@@ -19,7 +19,7 @@ html:has(.ed) {
     --ink: #1f1e1d; /* slate dark: all text */
     --ink-3: #5e5d59; /* slate light: dates, meta, link hover */
     --line: #d1cfc5; /* cloud light */
-    --line-dark: #b0aea5; /* cloud medium */
+    --line-dark: #87867f; /* form field edges: 3:1 on paper and paper-card (WCAG 1.4.11) */
     --selection-bg: rgba(31, 30, 29, 0.15);
     color-scheme: light;
 }
@@ -33,7 +33,7 @@ html:has(.ed) {
     --ink: #f0eee6;
     --ink-3: #b0aea5;
     --line: #3d3d3a;
-    --line-dark: #5e5d59;
+    --line-dark: #7a7973; /* 3:1 on paper and paper-card */
     --selection-bg: rgba(240, 238, 230, 0.25);
     color-scheme: dark;
 }
@@ -82,7 +82,7 @@ body:has(.ed) {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition:
         background-color 0.2s ease,
         color 0.2s ease;
@@ -105,6 +105,11 @@ body:has(.ed) {
     line-height: 1.2;
     text-wrap: balance;
     color: var(--ink);
+}
+
+/* No one-word last lines in prose. Browsers without support wrap as before. */
+.ed :where(p, li, figcaption) {
+    text-wrap: pretty;
 }
 
 /* Form controls do not inherit type by default; without this they would fall
@@ -164,15 +169,29 @@ body:has(.ed) {
 }
 
 /* ============================================================
-   HEADER: name on the left, theme switch on the right
+   HEADER: top bar with name and theme switch.
+   Following darioamodei.com: relative on desktop (scrolls away
+   to keep the reading canvas completely undisturbed), sticky
+   on mobile and tablet (<= 991px) so navigation remains one tap away.
    ============================================================ */
 .ed-nav {
     position: relative;
     z-index: 50;
+    background: var(--paper);
     /* Installed on iOS, the black-translucent status bar overlays the page;
        the inset keeps the header below it. 0 in a normal browser tab. */
-    padding-top: calc(30px + env(safe-area-inset-top, 0px));
-    padding-bottom: 35px;
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-bottom: 16px;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+@media (max-width: 991px) {
+    .ed-nav {
+        position: sticky;
+        top: 0;
+    }
 }
 
 .ed-nav-inner {
@@ -193,6 +212,15 @@ body:has(.ed) {
 }
 .ed-wordmark a:hover {
     color: var(--ink);
+}
+
+@media (max-width: 480px) {
+    .ed-nav-inner {
+        gap: 8px;
+    }
+    .ed-wordmark {
+        font-size: 1.2em;
+    }
 }
 
 /* Dario's 40x20 pill switch, drawn on a 44px button so the tap target stays
@@ -264,14 +292,14 @@ body:has(.ed) {
     padding-left: 20px;
 }
 .ed-list li + li {
-    margin-top: 16px;
+    margin-top: 20px;
 }
 
 /* ============================================================
    PAGES: projects, experience, contact, set like his essays
    ============================================================ */
 .ed-post {
-    --wide: 880px;
+    padding-bottom: 0;
 }
 
 .ed-post > p,
@@ -332,28 +360,19 @@ body:has(.ed) {
     }
 }
 
-/* The demo. His essays have no media, so this is the one addition: a figure
-   with a caption under it, like the figures in his rich text, that widens
-   past the 580px column to --wide once the screen has room. Negative margins
-   on an auto-width block stretch it to exactly 100% + 2 x overhang. */
+/* The demo video figure and caption, aligned with the 580px text column. */
 .ed-figure {
     margin-top: 0;
     margin-bottom: 2.5rem;
 }
 .ed-figure figcaption {
-    width: min(100%, 580px);
-    margin: 12px auto 0;
+    margin-top: 12px;
     font-size: 0.9em;
     color: var(--ink-3);
 }
-@media (min-width: 960px) {
-    .ed-figure {
-        margin-inline: calc((100% - var(--wide)) / 2);
-    }
-}
 
 .ed-post-foot {
-    margin-top: 4rem;
+    margin-top: 3rem;
 }
 .ed-post-foot p + p {
     margin-top: 8px;
@@ -409,7 +428,8 @@ body:has(.ed) {
     padding: 6px 16px;
     border: 1px solid var(--ink);
     border-radius: 2rem;
-    background: var(--paper);
+    /* paper-card, not paper: on paper the pill reads as a hole in the poster */
+    background: var(--paper-card);
     color: var(--ink);
     font-size: 0.9em;
     cursor: pointer;
@@ -432,12 +452,14 @@ body:has(.ed) {
 
 :root[data-theme='dark'] .ed-case-video,
 .ed[data-theme='dark'] .ed-case-video {
-    filter: brightness(0.78) contrast(1.03) saturate(0.95);
+    filter: brightness(0.9) contrast(1.03) saturate(0.95);
     transition: filter 0.25s ease;
 }
 
+/* Undimmed on hover, on focus, and once playing (controls appear with play). */
 :root[data-theme='dark'] .ed-case-media:hover .ed-case-video,
 :root[data-theme='dark'] .ed-case-video:focus-visible,
+:root[data-theme='dark'] .ed-case-video[controls],
 .ed[data-theme='dark'] .ed-case-media:hover .ed-case-video {
     filter: none;
 }
@@ -463,7 +485,17 @@ body:has(.ed) {
 }
 
 .ed-contact-lead {
-    margin-bottom: 20px;
+    margin-bottom: 8px;
+}
+
+.ed-contact-socials {
+    margin: 0;
+}
+
+.ed-contact-target {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
 }
 
 .ed-contact-email {
@@ -471,6 +503,10 @@ body:has(.ed) {
 }
 
 .ed-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.5rem;
     margin-left: 6px;
     padding: 0 2px;
     background: none;
@@ -481,8 +517,12 @@ body:has(.ed) {
     text-decoration-thickness: 1px;
     text-underline-offset: 2px;
     cursor: pointer;
+    transition: color 0.15s ease;
 }
 .ed-copy-btn:hover {
+    color: var(--ink);
+}
+.ed-copy-btn.is-copied {
     color: var(--ink);
 }
 
@@ -619,8 +659,8 @@ body:has(.ed) {
    FOOTER: the design credit, one line in slate
    ============================================================ */
 .ed-footer {
-    padding-top: 5rem;
-    padding-bottom: max(40px, env(safe-area-inset-bottom, 0px) + 16px);
+    padding-top: 2.5rem;
+    padding-bottom: max(32px, env(safe-area-inset-bottom, 0px) + 16px);
 }
 
 .ed-footer-inner {
@@ -637,17 +677,61 @@ body:has(.ed) {
     color: var(--ink);
 }
 
-/* Touch screens: lift the small standalone controls to the 44px minimum tap
-   target. Links inside running prose are left alone; their 32px line pitch
-   already clears the 24px WCAG 2.2 minimum. */
+.ed-footer-center {
+    text-align: center;
+    font-size: 0.9em; /* same size as Back to top above it */
+    padding-top: 20px;
+    padding-bottom: max(32px, env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.ed-footer-center p {
+    margin: 0;
+}
+
+/* ============================================================
+   BACK TO TOP: centered link on case study pages
+   ============================================================ */
+.ed-back-to-top {
+    text-align: center;
+    margin-top: 32px;
+    margin-bottom: 0;
+}
+
+.ed-back-to-top a {
+    font-size: 0.9em;
+    color: var(--ink-3);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+}
+
+.ed-back-to-top a:hover {
+    color: var(--ink);
+}
+
+/* Touch screens: lift standalone controls to the 44px minimum tap target */
 @media (pointer: coarse) {
     .ed-post-links a,
     .ed-copy-btn,
     .ed-video-play,
-    .ed-wordmark a {
+    .ed-wordmark a,
+    .ed-back-to-top a,
+    .ed-footer-center a {
         display: inline-flex;
         align-items: center;
         min-height: 44px;
+    }
+}
+
+/* ============================================================
+   VIEW TRANSITIONS
+   Cross-document view transitions enable smooth page crossfades
+   on multi-page navigations in supporting browsers.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
     }
 }
 

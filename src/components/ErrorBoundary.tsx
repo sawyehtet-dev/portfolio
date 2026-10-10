@@ -10,12 +10,36 @@ interface State {
 
 // Editorial palette (mirrors src/site/editorial.css), inlined so the boundary
 // has no stylesheet dependency and renders correctly even if CSS failed to load.
-const PAPER = '#f0eee6';
-const INK = '#1f1e1d';
-const INK_2 = '#3d3d3a';
-const LINE = '#d1cfc5';
-const ACCENT = '#1f1e1d';
-const SERIF = "'Newsreader', Charter, 'Iowan Old Style', 'Times New Roman', Georgia, serif";
+const LIGHT_PALETTE = {
+    paper: '#f0eee6',
+    ink: '#1f1e1d',
+    ink3: '#5e5d59',
+};
+
+const DARK_PALETTE = {
+    paper: '#1f1e1d',
+    ink: '#f0eee6',
+    ink3: '#b0aea5',
+};
+
+const SERIF =
+    "'Newsreader', 'Newsreader 24 Pt', Charter, 'Iowan Old Style', 'Times New Roman', Georgia, serif";
+
+function isDarkMode(): boolean {
+    if (typeof document !== 'undefined') {
+        const attr = document.documentElement.getAttribute('data-theme');
+        if (attr === 'dark') return true;
+        if (attr === 'light') return false;
+    }
+    if (
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches
+    ) {
+        return true;
+    }
+    return false;
+}
 
 // Wraps the whole router, so anything it catches has taken the page down and a
 // reload is the only honest recovery. Don't add a Retry button - it re-throws.
@@ -33,68 +57,94 @@ export class ErrorBoundary extends Component<Props, State> {
     render() {
         if (!this.state.hasError) return this.props.children;
 
+        const dark = isDarkMode();
+        const palette = dark ? DARK_PALETTE : LIGHT_PALETTE;
+
         return (
             <div
                 style={{
                     position: 'fixed',
                     inset: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: PAPER,
-                    color: INK,
+                    overflowY: 'auto',
+                    background: palette.paper,
+                    color: palette.ink,
                     fontFamily: SERIF,
+                    fontSize: '1.25rem',
+                    lineHeight: 1.6,
+                    padding: '0 20px',
+                    boxSizing: 'border-box',
                 }}
             >
                 <div
                     style={{
-                        textAlign: 'center',
-                        maxWidth: 400,
-                        background: '#fff',
-                        border: `1px solid ${LINE}`,
-                        borderRadius: 4,
-                        padding: '48px 36px',
-                        boxShadow: '0 24px 60px rgba(22, 20, 16, 0.08)',
+                        maxWidth: 620,
+                        margin: '0 auto',
+                        paddingTop: 30,
+                        paddingBottom: 40,
                     }}
                 >
-                    <div
-                        style={{
-                            width: 56,
-                            height: 56,
-                            borderRadius: '50%',
-                            background: ACCENT,
-                            color: '#fff',
-                            fontSize: 28,
-                            fontWeight: 800,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            margin: '0 auto 20px',
-                        }}
-                    >
-                        !
-                    </div>
-                    <h1 style={{ fontSize: 20, fontWeight: 700, margin: '0 0 8px' }}>
-                        Something went wrong
-                    </h1>
-                    <p style={{ fontSize: 14, color: INK_2, margin: '0 0 24px', lineHeight: 1.5 }}>
-                        The application encountered an unexpected error.
-                    </p>
-                    <button
-                        onClick={() => window.location.reload()}
-                        style={{
-                            padding: '10px 32px',
-                            borderRadius: 8,
-                            background: ACCENT,
-                            color: '#fff',
-                            border: 'none',
-                            fontSize: 14,
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                        }}
-                    >
-                        Reload
-                    </button>
+                    <header style={{ padding: '30px 0 35px' }}>
+                        <a
+                            href="/"
+                            style={{
+                                fontSize: '1.44em',
+                                fontWeight: 600,
+                                lineHeight: 1,
+                                textDecoration: 'none',
+                                color: palette.ink,
+                            }}
+                        >
+                            Saw Ye Htet
+                        </a>
+                    </header>
+                    <main>
+                        <h1
+                            style={{
+                                fontSize: '3.1em',
+                                fontWeight: 700,
+                                lineHeight: 1.1,
+                                margin: '1.5rem 0 1.5rem',
+                            }}
+                        >
+                            Something went wrong
+                        </h1>
+                        <p style={{ margin: '0 0 24px' }}>
+                            The application encountered an unexpected error.
+                        </p>
+                        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+                            <button
+                                type="button"
+                                onClick={() => window.location.reload()}
+                                style={{
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    padding: '8px 24px',
+                                    minHeight: 44,
+                                    background: palette.ink,
+                                    color: palette.paper,
+                                    border: `1px solid ${palette.ink}`,
+                                    borderRadius: 4,
+                                    cursor: 'pointer',
+                                    fontFamily: 'inherit',
+                                    fontSize: '1rem',
+                                }}
+                            >
+                                Reload
+                            </button>
+                            <a
+                                href="/"
+                                style={{
+                                    color: palette.ink3,
+                                    textDecoration: 'underline',
+                                    textUnderlineOffset: 2,
+                                    fontSize: '1rem',
+                                }}
+                            >
+                                Back to home
+                            </a>
+                        </div>
+                    </main>
                 </div>
             </div>
         );

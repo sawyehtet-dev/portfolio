@@ -1,4 +1,3 @@
-import { PROFILE } from '../../config/profile';
 import { EXPERIENCE, EDUCATION, SKILLS } from '../../config/editorial-data';
 
 const meta = (period: string, location?: string) => (location ? `${period} · ${location}` : period);
@@ -9,14 +8,11 @@ export function ExperiencePage() {
             <header className="ed-post-head">
                 <h1 className="ed-post-title">Experience</h1>
                 <p className="ed-post-subtitle">Work, education, and skills</p>
-                <p className="ed-post-links">
-                    <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer">
-                        Résumé (PDF)
-                    </a>
-                </p>
             </header>
 
-            <h2 className="ed-post-h2">Work</h2>
+            <h2 id="work" className="ed-post-h2">
+                Work
+            </h2>
             {EXPERIENCE.map(item => (
                 <section className="ed-entry" key={`${item.org}-${item.period}`}>
                     <h3 className="ed-entry-title">{item.org}</h3>
@@ -35,7 +31,9 @@ export function ExperiencePage() {
                 </section>
             ))}
 
-            <h2 className="ed-post-h2">Education</h2>
+            <h2 id="education" className="ed-post-h2">
+                Education
+            </h2>
             {EDUCATION.map(item => (
                 <section className="ed-entry" key={`${item.institution}-${item.period}`}>
                     <h3 className="ed-entry-title">{item.institution}</h3>
@@ -49,7 +47,9 @@ export function ExperiencePage() {
                 </section>
             ))}
 
-            <h2 className="ed-post-h2">Skills</h2>
+            <h2 id="skills" className="ed-post-h2">
+                Skills
+            </h2>
             {SKILLS.map(group => (
                 <section className="ed-entry" key={group.category}>
                     <h3 className="ed-entry-title">{group.category}</h3>

@@ -1,5 +1,4 @@
-// One quiet line: the design credit. The typography and layout follow
-// darioamodei.com closely, so the site says so. No copyright, no back-to-top.
+// One quiet line: the design credit. Like darioamodei.com, home carries no privacy link.
 export function Footer() {
     return (
         <footer className="ed-footer">

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { LazyVideo } from '../components/LazyVideo';
 
 // jsdom does not implement playback; the component only needs the call to be
@@ -23,12 +24,21 @@ describe('LazyVideo', () => {
         expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled();
     });
 
+    it('puts the poster in the first render, so the prerendered HTML carries it', () => {
+        // The poster is a project page's largest paint. Gating it behind an
+        // effect kept it out of the prerendered HTML, so the browser found it late.
+        const html = renderToStaticMarkup(
+            <LazyVideo src="/clip.mp4" poster="/clip.jpg" ariaLabel="Demo video for Tokey" />
+        );
+        expect(html).toContain('poster="/clip.jpg"');
+    });
+
     it('loads the clip with native controls once play is pressed', async () => {
         const { container } = render(
             <LazyVideo src="/clip.mp4" poster="/clip.jpg" ariaLabel="Demo video for Tokey" />
         );
 
-        await userEvent.click(screen.getByRole('button', { name: 'Play Demo video for Tokey' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Play preview' }));
 
         const video = container.querySelector('video')!;
         expect(video).toHaveAttribute('src', '/clip.mp4');

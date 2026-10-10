@@ -26,10 +26,17 @@ export function getInitialTheme(): Theme {
     return 'light';
 }
 
-export function applyTheme(theme: Theme) {
+// Shows a theme without remembering it. Only a visitor's own pick is saved:
+// saving the OS-derived theme on load would pin it, and a later switch of the
+// OS to dark (or back) would never reach the site again.
+export function showTheme(theme: Theme) {
     if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('data-theme', theme);
     }
+}
+
+export function applyTheme(theme: Theme) {
+    showTheme(theme);
     if (typeof localStorage !== 'undefined') {
         try {
             localStorage.setItem('theme', theme);

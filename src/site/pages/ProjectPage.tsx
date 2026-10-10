@@ -7,16 +7,15 @@ const isExternal = (href: string) => href.startsWith('http');
 
 /**
  * One project, set like an essay page on darioamodei.com: big title, italic
- * dek, a muted meta line, then prose under plain section headings. The one
- * thing his essays never carry is a demo, so the video gets a figure of its
- * own that runs wider than the text column on large screens, with a caption.
+ * dek, a muted meta line, then prose under plain section headings with an
+ * aligned demo figure.
  */
 export function ProjectPage({ project }: { project: Project }) {
     const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
     return (
         <article className="ed-container ed-post">
-            <header className="ed-post-head">
+            <header id="overview" className="ed-post-head">
                 <h1 className="ed-post-title">{project.title}</h1>
                 <p className="ed-post-subtitle">{project.subtitle}</p>
                 <p className="ed-post-meta">
@@ -41,7 +40,7 @@ export function ProjectPage({ project }: { project: Project }) {
             </header>
 
             {project.videoPreview && (
-                <figure className="ed-figure">
+                <figure id="demo" className="ed-figure">
                     <div
                         className="ed-case-media"
                         style={
@@ -61,16 +60,22 @@ export function ProjectPage({ project }: { project: Project }) {
 
             <p>{project.summary}</p>
 
-            <h2 className="ed-post-h2">How I built it</h2>
+            <h2 id="how-i-built-it" className="ed-post-h2">
+                How I built it
+            </h2>
             <p>{project.whatIBuilt}</p>
 
-            <h2 className="ed-post-h2">Outcome</h2>
+            <h2 id="outcome" className="ed-post-h2">
+                Outcome
+            </h2>
             <p>{project.outcome}</p>
 
-            <h2 className="ed-post-h2">Built with</h2>
+            <h2 id="built-with" className="ed-post-h2">
+                Built with
+            </h2>
             <p>{project.tools.join(', ')}</p>
 
-            <footer className="ed-post-foot">
+            <footer id="next-project" className="ed-post-foot">
                 <p>
                     Next project: <a href={projectPath(next)}>{next.title}</a>
                 </p>
@@ -78,6 +83,18 @@ export function ProjectPage({ project }: { project: Project }) {
                     <a href="/">All projects</a>
                 </p>
             </footer>
+
+            <div className="ed-back-to-top">
+                <a
+                    href="#top"
+                    onClick={e => {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                >
+                    Back to top
+                </a>
+            </div>
         </article>
     );
 }

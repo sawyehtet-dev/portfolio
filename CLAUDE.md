@@ -16,10 +16,10 @@ in `src/site/`.
 - **Home (`/`)** is his index: a short bio with inline links, then plain bulleted lists:
   Projects (full-stack and tooling), Earlier VR work, Experience, Contact.
 - **`/projects/<id>`** is one page per project, set like his essays: big title, italic
-  subtitle, meta line, links, the demo video as a wide captioned figure, then How I built
+  subtitle, meta line, links, the demo video as a captioned figure aligned with the text column, then How I built
   it / Outcome / Built with, and Next project / All projects at the foot.
 - **`/experience`** (work, education, skills) and **`/contact`** (email, socials, form).
-- The header is only the name (links to `/`; the h1 on home only) and the theme switch. The footer is only the design credit.
+- The header is a top bar with the name (links to `/`; the h1 on home only) and the theme switch (relative on desktop, sticky on mobile/tablet <= 991px like darioamodei.com). The home footer carries only the design credit (no Privacy policy link, like darioamodei.com); other pages feature a centered Privacy policy footer, with a "Back to top" link concluding project case studies.
 - No client router: every page is its own prerendered HTML file and links are full page loads.
 - Legacy routes (`/work`, `/writing`, `/writing/*`, `/blog`, `/blog/*`) 301-redirect to `/` at the CDN.
 - Unmatched paths get the static `404.html` (real 404 status), not a client-rendered page.
@@ -77,7 +77,7 @@ Everything else is CDN-level (netlify.toml):
   anything else                                -> 404.html (static, no JS)
 ```
 
-`ROUTE_PATHS` in `src/site/routes.ts` is the single list of pages: the prerender bakes exactly it and the sitemap lists exactly it. Adding a page means adding it there and to `matchRoute`. The dev server serves `index.html` for every path, so `Site` also has a small not-found page that production never reaches.
+`ROUTE_PATHS` in `src/site/routes.ts` is the single list of pages: the prerender bakes exactly it and the sitemap lists exactly it. Every path ends in a slash (`/projects/tokey/`): Netlify 301s the bare form, so links, canonicals and the sitemap all use the slash form, guarded by `front-door.test.tsx`. Adding a page means adding it there and to `matchRoute`. The dev server serves `index.html` for every path, so `Site` also has a small not-found page that production never reaches.
 
 ## Project Layout
 
@@ -87,7 +87,7 @@ src/
   App.tsx                <- ErrorBoundary + Site for the current path (no router, no providers)
   entry-server.tsx       <- render(path) + ROUTE_PATHS for the build-time prerender
   site/                  <- THE SITE
-    Site.tsx             <- layout (Nav, main, Footer) and the page switch
+    Site.tsx             <- layout (Nav, main, Footer on home) and the page switch
     routes.ts            <- ROUTE_PATHS, matchRoute, routeMeta (per-page title/description)
     Nav.tsx              <- header: the name (h1 on home only) and the theme switch
     pages/               <- HomePage, ProjectPage, ExperiencePage, ContactPage
@@ -99,7 +99,7 @@ src/
   types/index.ts         <- front-door content types (Project, ExperienceItem, EducationItem, SkillGroup, etc.)
   components/
     ErrorBoundary.tsx    <- generic error boundary, wraps Site in App
-    LazyVideo.tsx        <- click-to-play demo video; poster loads when near the viewport
+    LazyVideo.tsx        <- click-to-play demo video; poster ships in the prerendered HTML
   tests/                 <- Vitest test suites
 ```
 
@@ -165,7 +165,7 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 6. **`google0e39a960e13ab711.html`** - Google Search Console verification. Do not delete.
 7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes each real page into `#root`.
 8. **Images are palette-quantized.**
-9. **`SOCIAL_LINKS` renders only in the home Contact list**, as plain label links (no usernames). `/contact` is the email line and the form; it does not repeat the links. Keep the JSON-LD `sameAs` in `index.html` in sync. The footer is one line: the darioamodei.com design credit, with no copyright or back-to-top link.
+9. **`SOCIAL_LINKS` renders on `/contact`** alongside the direct email copy line and message form. The home Contact list is streamlined to direct email and a link to `/contact` (matching the pattern used by Experience). Keep the JSON-LD `sameAs` in `index.html` in sync. Footer design credit sits on the home page with no privacy link, and non-home pages carry a minimal centered `/privacy-policy` footer.
 10. **CI security gate is `scripts/audit-ci.mjs`.**
 11. **PR titles and descriptions** follow `.github/pull_request_template.md` and describe what the diff actually changes, checked against `git diff main...HEAD`, not inferred from file names or commit subjects (a generated description once claimed colours were removed from `editorial.css` when they were removed from the OG image). The em dash ban applies here too, and `.github/workflows/pr-text.yml` fails any PR whose title or description contains one.
 12. **Résumé** - the source is `~/Downloads/My Personal Stuff/Saw_Ye_Htet_Resume.docx`, edited by hand. `python3 scripts/generate_resume.py` exports it twice: a personal PDF next to the DOCX (phone included, for emailing) and `public/resume/Saw_Ye_Htet_Resume.pdf` with the phone number stripped. Never commit a public PDF that contains the phone number. Project links in the résumé point at `/projects/<id>` pages.

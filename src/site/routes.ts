@@ -10,20 +10,31 @@ export type Route =
     | { page: 'project'; project: Project }
     | { page: 'experience' }
     | { page: 'contact' }
+    | { page: 'privacy-policy' }
     | { page: 'not-found' };
 
-export const projectPath = (project: Project) => `/projects/${project.id}`;
+// Every page path ends in a slash. Each page is a folder holding index.html, and
+// Netlify 301s /projects/x to /projects/x/, so the slash form is the real URL:
+// links, canonical tags and the sitemap must all use it or each one is a redirect.
+export const projectPath = (project: Project) => `/projects/${project.id}/`;
 
 /** Every path the prerender bakes and the sitemap lists. */
-export const ROUTE_PATHS = ['/', ...PROJECTS.map(projectPath), '/experience', '/contact'];
+export const ROUTE_PATHS = [
+    '/',
+    ...PROJECTS.map(projectPath),
+    '/experience/',
+    '/contact/',
+    '/privacy-policy/',
+];
 
 export function matchRoute(pathname: string): Route {
-    // Netlify serves /projects/x and /projects/x/ from the same file.
-    const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    // The dev server answers /x and /x/ alike, so match both forms here.
+    const path = pathname.replace(/\/*$/, '/');
 
     if (path === '/') return { page: 'home' };
-    if (path === '/experience') return { page: 'experience' };
-    if (path === '/contact') return { page: 'contact' };
+    if (path === '/experience/') return { page: 'experience' };
+    if (path === '/contact/') return { page: 'contact' };
+    if (path === '/privacy-policy/') return { page: 'privacy-policy' };
 
     const project = PROJECTS.find(p => projectPath(p) === path);
     if (project) return { page: 'project', project };
@@ -57,6 +68,11 @@ export function routeMeta(route: Route): RouteMeta | null {
             return {
                 title: 'Contact - Saw Ye Htet',
                 description: 'Email address and a contact form for Saw Ye Htet.',
+            };
+        case 'privacy-policy':
+            return {
+                title: 'Privacy policy - Saw Ye Htet',
+                description: 'Privacy policy and data collection practices for Saw Ye Htet.',
             };
         default:
             return null;

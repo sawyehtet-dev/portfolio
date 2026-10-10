@@ -1,4 +1,4 @@
-import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
+import { PROFILE } from '../../config/profile';
 import { PROJECTS, EXPERIENCE, EDUCATION } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { projectPath } from '../routes';
@@ -82,7 +82,7 @@ export function HomePage() {
                         </li>
                     ))}
                     <li>
-                        <a href="/experience">Experience, education, and skills</a>
+                        <a href="/experience/">Experience, education, and skills</a>
                     </li>
                     <li>
                         <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer">
@@ -99,15 +99,8 @@ export function HomePage() {
                     <li>
                         <a href={`mailto:${PROFILE.email}`}>Email</a> ({PROFILE.email})
                     </li>
-                    {SOCIAL_LINKS.map(link => (
-                        <li key={link.label}>
-                            <a href={link.href} target="_blank" rel="noopener noreferrer">
-                                {link.label}
-                            </a>
-                        </li>
-                    ))}
                     <li>
-                        <a href="/contact">Contact form</a>
+                        <a href="/contact/">Contact form and socials</a>
                     </li>
                 </ul>
             </section>

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Contact } from '../site/sections/Contact';
 
@@ -180,5 +180,65 @@ describe('Contact form', () => {
 
         expect(fetchMock).not.toHaveBeenCalled();
         expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    });
+
+    it('copies the email address to clipboard and updates label and title', async () => {
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        Object.defineProperty(navigator, 'clipboard', {
+            value: { writeText },
+            configurable: true,
+            writable: true,
+        });
+
+        render(<Contact />);
+
+        const copyBtn = screen.getByRole('button', { name: 'Copy email address' });
+        fireEvent.click(copyBtn);
+
+        expect(writeText).toHaveBeenCalledWith('sawyehtet.dev@gmail.com');
+        expect(
+            await screen.findByRole('button', { name: 'Email copied to clipboard' })
+        ).toHaveTextContent('Copied');
+        expect(screen.getByRole('button', { name: 'Email copied to clipboard' })).toHaveAttribute(
+            'title',
+            'Email copied to clipboard'
+        );
+    });
+
+    it('handles clipboard failure gracefully without throwing', async () => {
+        const writeText = vi.fn().mockRejectedValue(new Error('Permission denied'));
+        Object.defineProperty(navigator, 'clipboard', {
+            value: { writeText },
+            configurable: true,
+            writable: true,
+        });
+
+        render(<Contact />);
+
+        const copyBtn = screen.getByRole('button', { name: 'Copy email address' });
+        fireEvent.click(copyBtn);
+
+        expect(writeText).toHaveBeenCalledWith('sawyehtet.dev@gmail.com');
+        expect(
+            await screen.findByRole('button', { name: 'Failed to copy email' })
+        ).toHaveTextContent('Failed');
+        expect(screen.getByRole('button', { name: 'Failed to copy email' })).toHaveAttribute(
+            'title',
+            'Failed to copy email'
+        );
+    });
+
+    it('renders links to external social profiles', () => {
+        render(<Contact />);
+
+        const github = screen.getByRole('link', { name: 'GitHub' });
+        expect(github).toHaveAttribute('href', 'https://github.com/sawyehtet-dev');
+        expect(github).toHaveAttribute('target', '_blank');
+
+        const linkedin = screen.getByRole('link', { name: 'LinkedIn' });
+        expect(linkedin).toHaveAttribute('href', 'https://www.linkedin.com/in/sawyehtet/');
+
+        const x = screen.getByRole('link', { name: 'X' });
+        expect(x).toHaveAttribute('href', 'https://x.com/sawyehtet_');
     });
 });
