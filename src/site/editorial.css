@@ -108,7 +108,7 @@ body:has(.ed) {
 }
 
 /* No one-word last lines in prose. Browsers without support wrap as before. */
-.ed :where(p, li, figcaption) {
+.ed :where(p, li) {
     text-wrap: pretty;
 }
 
@@ -337,8 +337,26 @@ body:has(.ed) {
 .ed-post-links {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 20px;
-    margin-top: 4px;
+    column-gap: 28px;
+    margin-top: 8px;
+}
+/* No underline at rest: the raised arrow says "this leaves the site", and the
+   underline comes back on hover. Specific enough to keep baseline alignment
+   over the touch-target rule further down. */
+.ed .ed-post-links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    text-decoration: none;
+}
+.ed .ed-post-links a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+}
+.ed-icon-external {
+    flex: none;
+    position: relative;
+    top: -0.32em;
 }
 
 .ed-post-note {
@@ -360,15 +378,10 @@ body:has(.ed) {
     }
 }
 
-/* The demo video figure and caption, aligned with the 580px text column. */
+/* The demo video figure, aligned with the 580px text column. */
 .ed-figure {
     margin-top: 0;
     margin-bottom: 2.5rem;
-}
-.ed-figure figcaption {
-    margin-top: 12px;
-    font-size: 0.9em;
-    color: var(--ink-3);
 }
 
 .ed-post-foot {

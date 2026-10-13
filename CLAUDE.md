@@ -16,8 +16,8 @@ in `src/site/`.
 - **Home (`/`)** is his index: a short bio with inline links, then plain bulleted lists:
   Projects (full-stack and tooling), Earlier VR work, Experience, Contact.
 - **`/projects/<id>`** is one page per project, set like his essays: big title, italic
-  subtitle, meta line, links, the demo video as a captioned figure aligned with the text column, then How I built
-  it / Outcome / Built with, and Next project / All projects at the foot.
+  subtitle, meta line, links, external links marked with a raised arrow (underline on hover only), the demo video as a figure aligned with the text column, no caption, then How I built
+  it / Outcome / Built with, and Previous project / Next project / All projects at the foot (both wrap around the list).
 - **`/experience`** (work, education, skills) and **`/contact`** (email, socials, form).
 - The header is a top bar with the name (links to `/`; the h1 on home only) and the theme switch (relative on desktop, sticky on mobile/tablet <= 991px like darioamodei.com). The home footer carries only the design credit (no Privacy policy link, like darioamodei.com); other pages feature a centered Privacy policy footer, with a "Back to top" link concluding project case studies.
 - No client router: every page is its own prerendered HTML file and links are full page loads.
@@ -106,7 +106,7 @@ src/
 ## Data & Config
 
 - **`src/config/editorial-data.ts`** - the single source of truth for portfolio content:
-    - `PROJECTS` (`Project[]`) - id (URL slug), title (short name), subtitle (italic dek), year, kind (`'software'` leads, `'vr'` is earlier work), role, summary, context, whatIBuilt, tools, outcome, optional videoPreview + videoCaption (one line on what the clip shows), links. Array order is page order (Next project follows it).
+    - `PROJECTS` (`Project[]`) - id (URL slug), title (short name), subtitle (italic dek), year, kind (`'software'` leads, `'vr'` is earlier work), role, summary, context, whatIBuilt, tools, outcome, optional videoPreview, links. Array order is page order (Next project follows it).
     - `EXPERIENCE` (`ExperienceItem[]`) - org, role, period, bullets, stack.
     - `EDUCATION` (`EducationItem[]`) - institution, degree, period, location, bullets.
     - `SKILLS` (`SkillGroup[]`) - categorized skill groups (Full-Stack & Web, Programming Languages, Engineering & DevOps, Interactive & Systems).

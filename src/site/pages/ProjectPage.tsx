@@ -1,6 +1,7 @@
 import { PROJECTS } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { LazyVideo } from '../../components/LazyVideo';
+import { ArrowUpRightIcon } from '../../components/Icons';
 import { projectPath } from '../routes';
 
 const isExternal = (href: string) => href.startsWith('http');
@@ -11,7 +12,9 @@ const isExternal = (href: string) => href.startsWith('http');
  * aligned demo figure.
  */
 export function ProjectPage({ project }: { project: Project }) {
-    const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
+    const index = PROJECTS.indexOf(project);
+    const previous = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
+    const next = PROJECTS[(index + 1) % PROJECTS.length];
 
     return (
         <article className="ed-container ed-post">
@@ -31,6 +34,7 @@ export function ProjectPage({ project }: { project: Project }) {
                                 rel={isExternal(link.href) ? 'noopener noreferrer' : undefined}
                             >
                                 {link.label}
+                                {isExternal(link.href) && <ArrowUpRightIcon />}
                             </a>
                         ))}
                     </p>
@@ -54,7 +58,6 @@ export function ProjectPage({ project }: { project: Project }) {
                             ariaLabel={`Demo video for ${project.title}`}
                         />
                     </div>
-                    {project.videoCaption && <figcaption>{project.videoCaption}</figcaption>}
                 </figure>
             )}
 
@@ -76,6 +79,9 @@ export function ProjectPage({ project }: { project: Project }) {
             <p>{project.tools.join(', ')}</p>
 
             <footer id="next-project" className="ed-post-foot">
+                <p>
+                    Previous project: <a href={projectPath(previous)}>{previous.title}</a>
+                </p>
                 <p>
                     Next project: <a href={projectPath(next)}>{next.title}</a>
                 </p>

@@ -19,8 +19,6 @@ function ProjectList({ projects }: { projects: Project[] }) {
     );
 }
 
-const byId = (id: string) => PROJECTS.find(p => p.id === id)!;
-
 /**
  * The front door, laid out like darioamodei.com's: a short bio, then plain
  * lists of links. Every project, the full experience, and the contact form are
@@ -32,27 +30,20 @@ export function HomePage() {
         <div className="ed-container">
             <div className="ed-bio">
                 <p>
-                    I&apos;m a full-stack {PROFILE.role.toLowerCase()} based in Singapore. My
-                    background is building web applications end to end: React and TypeScript front
-                    ends, Node.js and Express APIs, MongoDB, and the test suites that keep them
-                    working.
+                    {PROFILE.name} is a {PROFILE.role.toLowerCase()} in Singapore who builds
+                    full-stack web applications and developer tools. Recent work includes a live web
+                    app, a browser extension published on the Chrome and Firefox stores, and an
+                    open-source CLI for Claude Code.
                 </p>
                 <p>
-                    Most recently I built{' '}
-                    <a href={projectPath(byId('mood-palette'))}>Mood Palette</a>, a live web app
-                    that turns a written reflection into a color palette and a matching track,{' '}
-                    <a href={projectPath(byId('job-helper'))}>Job Helper for LinkedIn</a>, a
-                    published browser extension that tells job seekers in Singapore which jobs they
-                    can actually get, and <a href={projectPath(byId('tokey'))}>Tokey</a>, an
-                    open-source CLI that shows what a Claude Code session costs while it runs.
+                    Previously, during an eleven-month internship at Singapore Polytechnic&apos;s
+                    Centre of Excellence in Maritime Safety, {PROFILE.name} was the main developer
+                    of a VR training simulation for methanol bunkering, used in twelve lab sessions.
                 </p>
                 <p>
-                    I&apos;m open to software engineering roles. You can{' '}
-                    <a href={`mailto:${PROFILE.email}`}>email me</a> or read my{' '}
-                    <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer">
-                        résumé (PDF)
-                    </a>
-                    .
+                    {PROFILE.name} graduated from Singapore Polytechnic in 2026 with a Diploma in
+                    Information Technology and is looking for a first full-time software engineering
+                    role.
                 </p>
             </div>
 

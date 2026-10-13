@@ -8,7 +8,6 @@ export function PrivacyPolicyPage() {
                 <p className="ed-post-subtitle">
                     I respect your privacy and collect minimal personal information.
                 </p>
-                <p className="ed-post-meta">Last updated 10 October 2026</p>
             </header>
 
             <ul className="ed-list">

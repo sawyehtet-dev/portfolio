@@ -33,15 +33,15 @@ export const PROJECTS: Project[] = [
     {
         id: 'mood-palette',
         title: 'Mood Palette',
-        subtitle: 'Ambient music and color palettes from written reflections',
+        subtitle: 'Ambient music and colour palettes from written reflections',
         year: '2026',
         kind: 'software',
         role: 'Full-Stack Developer',
         summary:
-            'Live web app where you write how you feel and get back a color palette and a matching track to play on Spotify, Apple Music, or YouTube Music.',
+            'Live web app where you write how you feel and get back a colour palette and a matching track to play on Spotify, Apple Music, or YouTube Music.',
         context: 'Independent project (2026)',
         whatIBuilt:
-            'I built the app on React 19 and Express 5, using Gemini to evaluate written reflections across 12 moods and generate matching color palettes. The harder problem was music: rather than manage per-service API keys, I built a keyless resolver that cross-references public iTunes and Deezer catalogues to find a single matching track across Spotify, Apple Music, and YouTube Music.',
+            'I built the app on React 19 and Express 5, using Gemini to evaluate written reflections across 12 moods and generate matching colour palettes. The harder problem was music: rather than manage per-service API keys, I built a keyless resolver that cross-references public iTunes and Deezer catalogues to find a single matching track across Spotify, Apple Music, and YouTube Music.',
         tools: [
             'React',
             'TypeScript',
@@ -55,8 +55,6 @@ export const PROJECTS: Project[] = [
         outcome:
             'Live in production at moodpalette.app. Guests keep their history when they sign up, because saved sessions migrate from local state into MongoDB on first login, and a Playwright suite guards that flow end to end.',
         videoPreview: '/images/projects/mood-palette-preview.mp4',
-        videoCaption:
-            'Typing how I feel, getting back a palette and a matching track, then playing it.',
         videoAspect: '16 / 10',
         links: [
             {
@@ -86,8 +84,6 @@ export const PROJECTS: Project[] = [
         outcome:
             "One Manifest V3 codebase, published on the Chrome Web Store and Firefox Add-\u2060ons and at version 1.3.0. Every job card gets one line (Fits you, Stretch, or Can't apply, with the reason), and the open job gets a fit report whose lines jump to the sentence they came from. 202 tests guard it: parser unit tests, Playwright runs of the page script and popup, and an upgrade test that checks a new version keeps everything you saved.",
         videoPreview: '/images/projects/job-helper-preview.mp4',
-        videoCaption:
-            'A LinkedIn job search with a verdict on every card and a fit report on the open job.',
         links: [
             {
                 label: 'Chrome Web Store',
@@ -119,8 +115,6 @@ export const PROJECTS: Project[] = [
         outcome:
             'It shows the running cost of each prompt as it happens, so a runaway agent loop can be stopped mid-flight rather than discovered on an invoice. It is open source, with 70+ unit tests covering the parsing and pricing logic.',
         videoPreview: '/images/projects/tokey-preview.mp4',
-        videoCaption:
-            "Two Claude Code sessions start, and Tokey shows each one's tokens and cost as it runs.",
         links: [
             {
                 label: 'View on GitHub',
@@ -144,13 +138,11 @@ export const PROJECTS: Project[] = [
         context:
             'Centre of Excellence in Maritime Safety (CEMS), Singapore Polytechnic (Apr 2025 – Feb 2026)',
         whatIBuilt:
-            "I designed a modular C# state machine so maritime safety trainers could set up multi-step emergency drills with strict step prerequisites. I built controller interactions using Unity's XR Interaction Toolkit and OculusXR, and optimized LODs and draw-call batching to maintain a steady 90 FPS directly on Meta Quest headsets without a PC tether.",
+            "I designed a modular C# state machine so maritime safety trainers could set up multi-step emergency drills with strict step prerequisites. I built controller interactions using Unity's XR Interaction Toolkit and OculusXR, and optimised LODs and draw-call batching to maintain a steady 90 FPS directly on Meta Quest headsets without a PC tether.",
         tools: ['C#', 'Unity 3D', 'XR Interaction Toolkit', 'OculusXR', 'Meta Quest', 'OpenXR'],
         outcome:
             'The simulation was used across 12 lab sessions over 11 months at CEMS. I also wrote setup guides and troubleshooting notes so research staff could run sessions independently without an engineer on call.',
         videoPreview: '/images/projects/methanol-bunkering-preview.mp4',
-        videoCaption:
-            "Connecting the bunkering hose on deck, with the trainer's scenario panel on the left.",
         links: [],
         linkNote: 'Enterprise research · no public link',
     },
@@ -179,8 +171,6 @@ export const PROJECTS: Project[] = [
         outcome:
             'Holds a steady 72 FPS on-device with hand tracking and bluetooth haptics running simultaneously, keeping hand interactions responsive and free of input lag.',
         videoPreview: '/images/projects/jewelry-robbery-preview.mp4',
-        videoCaption:
-            'Moving around the shop and its display counters with hand-tracking gestures.',
         links: [
             {
                 label: 'View on GitHub',

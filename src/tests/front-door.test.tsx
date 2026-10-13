@@ -21,10 +21,10 @@ describe('Pages', () => {
         visit('/');
 
         expect(screen.getByRole('heading', { level: 1, name: 'Saw Ye Htet' })).toBeInTheDocument();
-        // Linked twice: from the bio and from the Projects list.
-        for (const link of screen.getAllByRole('link', { name: 'Mood Palette' })) {
-            expect(link).toHaveAttribute('href', '/projects/mood-palette/');
-        }
+        expect(screen.getByRole('link', { name: 'Mood Palette' })).toHaveAttribute(
+            'href',
+            '/projects/mood-palette/'
+        );
         // Footer design credit is shown on home
         expect(screen.getByRole('link', { name: 'darioamodei.com' })).toBeInTheDocument();
     });
@@ -36,6 +36,19 @@ describe('Pages', () => {
         expect(screen.getByRole('link', { name: 'Saw Ye Htet' })).toHaveAttribute('href', '/');
         expect(screen.getByRole('link', { name: 'All projects' })).toHaveAttribute('href', '/');
         expect(screen.queryByRole('link', { name: 'darioamodei.com' })).not.toBeInTheDocument();
+    });
+
+    it('wraps the previous and next project links around the ends of the list', () => {
+        visit('/projects/mood-palette/');
+
+        expect(screen.getByRole('link', { name: 'Jewelry Shop Robbery VR' })).toHaveAttribute(
+            'href',
+            '/projects/jewelry-robbery-vr/'
+        );
+        expect(screen.getByRole('link', { name: 'Job Helper for LinkedIn' })).toHaveAttribute(
+            'href',
+            '/projects/job-helper/'
+        );
     });
 
     it('maps every prerendered path to a real page', () => {
