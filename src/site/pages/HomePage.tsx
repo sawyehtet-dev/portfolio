@@ -1,4 +1,4 @@
-import { PROFILE } from '../../config/profile';
+import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
 import { PROJECTS, EXPERIENCE, EDUCATION } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { projectPath } from '../routes';
@@ -30,20 +30,25 @@ export function HomePage() {
         <div className="ed-container">
             <div className="ed-bio">
                 <p>
-                    {PROFILE.name} is a {PROFILE.role.toLowerCase()} in Singapore who builds
-                    full-stack web applications and developer tools. Recent work includes a live web
-                    app, a browser extension published on the Chrome and Firefox stores, and an
-                    open-source CLI for Claude Code.
+                    I&apos;m {PROFILE.name}, a {PROFILE.role.toLowerCase()} in Singapore. I build
+                    useful tools and back them with real tests.
                 </p>
                 <p>
-                    Previously, during an eleven-month internship at Singapore Polytechnic&apos;s
-                    Centre of Excellence in Maritime Safety, {PROFILE.name} was the main developer
-                    of a VR training simulation for methanol bunkering, used in twelve lab sessions.
+                    I built Job Helper, a Chrome and Firefox extension that tells Singapore job
+                    seekers if they can get a LinkedIn job before they apply (202 tests). I also
+                    built Tokey, an open-source tool that shows what each Claude Code prompt costs,
+                    and Mood Palette, a live web app that turns how you feel into colours and music.
                 </p>
                 <p>
-                    {PROFILE.name} graduated from Singapore Polytechnic in 2026 with a Diploma in
-                    Information Technology and is looking for a first full-time software engineering
-                    role.
+                    Before that, during my internship at Singapore Polytechnic&apos;s Centre of
+                    Excellence in Maritime Safety, I was the main developer of a VR safety
+                    simulation for refuelling ships with methanol. It was used in 12 lab sessions
+                    over 11 months.
+                </p>
+                <p>
+                    I graduated from Singapore Polytechnic in 2026 with a Diploma in IT (GPA 3.55).
+                    I&apos;m looking for my first full-time full-stack or backend role, and I can
+                    start now.
                 </p>
             </div>
 
@@ -90,6 +95,13 @@ export function HomePage() {
                     <li>
                         <a href={`mailto:${PROFILE.email}`}>Email</a> ({PROFILE.email})
                     </li>
+                    {SOCIAL_LINKS.filter(link => link.label !== 'X').map(link => (
+                        <li key={link.href}>
+                            <a href={link.href} target="_blank" rel="noopener noreferrer">
+                                {link.label}
+                            </a>
+                        </li>
+                    ))}
                     <li>
                         <a href="/contact/">Contact form and socials</a>
                     </li>

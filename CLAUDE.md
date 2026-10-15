@@ -13,7 +13,7 @@ colour. No rules, cards, shadows, pills, monospace or nav bar: whitespace separa
 Ivory light theme, slate dark theme, a 40x20 pill switch between them. Everything lives
 in `src/site/`.
 
-- **Home (`/`)** is his index: a short bio with inline links, then plain bulleted lists:
+- **Home (`/`)** is his index: a short first-person bio with inline links, then plain bulleted lists:
   Projects (full-stack and tooling), Earlier VR work, Experience, Contact.
 - **`/projects/<id>`** is one page per project, set like his essays: big title, italic
   subtitle, meta line, links, external links marked with a raised arrow (underline on hover only), the demo video as a figure aligned with the text column, no caption, then How I built
@@ -165,7 +165,7 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 6. **`google0e39a960e13ab711.html`** - Google Search Console verification. Do not delete.
 7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes each real page into `#root`.
 8. **Images are palette-quantized.**
-9. **`SOCIAL_LINKS` renders on `/contact`** alongside the direct email copy line and message form. The home Contact list is streamlined to direct email and a link to `/contact` (matching the pattern used by Experience). Keep the JSON-LD `sameAs` in `index.html` in sync. Footer design credit sits on the home page with no privacy link, and non-home pages carry a minimal centered `/privacy-policy` footer.
+9. **`SOCIAL_LINKS` renders on `/contact`** alongside the direct email copy line and message form. The home Contact list carries direct email, GitHub and LinkedIn (from `SOCIAL_LINKS`, X left out), and a link to `/contact`. Keep the JSON-LD `sameAs` in `index.html` in sync. Footer design credit sits on the home page with no privacy link, and non-home pages carry a minimal centered `/privacy-policy` footer.
 10. **CI security gate is `scripts/audit-ci.mjs`.**
 11. **PR titles and descriptions** follow `.github/pull_request_template.md` and describe what the diff actually changes, checked against `git diff main...HEAD`, not inferred from file names or commit subjects (a generated description once claimed colours were removed from `editorial.css` when they were removed from the OG image). The em dash ban applies here too, and `.github/workflows/pr-text.yml` fails any PR whose title or description contains one.
 12. **Résumé** - the source is `~/Downloads/My Personal Stuff/Saw_Ye_Htet_Resume.docx`, edited by hand. `python3 scripts/generate_resume.py` exports it twice: a personal PDF next to the DOCX (phone included, for emailing) and `public/resume/Saw_Ye_Htet_Resume.pdf` with the phone number stripped. Never commit a public PDF that contains the phone number. Project links in the résumé point at `/projects/<id>` pages.

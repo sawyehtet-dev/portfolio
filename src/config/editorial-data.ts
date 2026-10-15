@@ -110,10 +110,10 @@ export const PROJECTS: Project[] = [
             'Real-time per-prompt token and cost tracker for Claude Code, built to make LLM spend visible inside the terminal while the work is still running.',
         context: 'Independent open-source CLI tool (2026)',
         whatIBuilt:
-            'I built an asynchronous Python CLI that parses terminal event streams in real time. It calculates live token counts and per-prompt cost directly from the stream without reading saved transcripts or slowing down the Claude Code session. I wrote it test-first, specifying each parser state and model pricing rule before writing the implementation.',
-        tools: ['Python', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
+            "I built a Python terminal panel that finds the active Claude Code session from its newest transcript file and re-reads that file on every refresh. It parses each turn's token counts and prices them per model, so the cost of a prompt climbs while the response is still streaming. Older transcripts are backfilled into history on a background thread, so the panel never waits on them. I wrote it test-first, specifying each parser state and model pricing rule before writing the implementation.",
+        tools: ['Python', 'Rich', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
         outcome:
-            'It shows the running cost of each prompt as it happens, so a runaway agent loop can be stopped mid-flight rather than discovered on an invoice. It is open source, with 70+ unit tests covering the parsing and pricing logic.',
+            'It shows the running cost of each prompt as it happens, so a runaway agent loop can be stopped mid-flight rather than discovered on an invoice. It is open source, with 350+ tests covering the parsing and pricing logic.',
         videoPreview: '/images/projects/tokey-preview.mp4',
         links: [
             {
