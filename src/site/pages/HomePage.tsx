@@ -47,8 +47,7 @@ export function HomePage() {
                 </p>
                 <p>
                     I graduated from Singapore Polytechnic in 2026 with a Diploma in IT (GPA 3.55).
-                    I&apos;m looking for my first full-time full-stack or backend role, and I can
-                    start now.
+                    I&apos;m open to full-time roles and other opportunities.
                 </p>
             </div>
 

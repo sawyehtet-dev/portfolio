@@ -33,7 +33,8 @@ export const PROJECTS: Project[] = [
     {
         id: 'mood-palette',
         title: 'Mood Palette',
-        subtitle: 'Ambient music and colour palettes from written reflections',
+        subtitle:
+            'A React, Express and MongoDB app that turns written reflections into colours and music',
         year: '2026',
         kind: 'software',
         role: 'Full-Stack Developer',
@@ -70,7 +71,8 @@ export const PROJECTS: Project[] = [
     {
         id: 'job-helper',
         title: 'Job Helper for LinkedIn',
-        subtitle: 'A browser extension that checks if a job in Singapore fits you',
+        subtitle:
+            'A JavaScript browser extension, tested with Playwright, that checks if a Singapore job fits you',
         year: '2026',
         kind: 'software',
         role: 'Developer (JavaScript)',
@@ -102,7 +104,8 @@ export const PROJECTS: Project[] = [
     {
         id: 'tokey',
         title: 'Tokey',
-        subtitle: 'A live token and cost tracker for Claude Code',
+        subtitle:
+            'A Python terminal tool, built test-first, that tracks Claude Code token costs live',
         year: '2026',
         kind: 'software',
         role: 'Developer (Python)',
