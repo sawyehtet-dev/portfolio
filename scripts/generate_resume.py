@@ -41,15 +41,20 @@ PUBLIC_PDF = os.path.join(REPO_ROOT, "public/resume/Saw_Ye_Htet_Resume.pdf")
 PHONE = re.compile(r"\+65[\d ]*\d\s*•\s*")
 
 
-def strip_phone(src, dst):
+def make_copy(src, dst, strip_phone):
     doc = docx.Document(src)
-    for t in doc.element.body.iter(qn("w:t")):
-        if t.text and "+65" in t.text:
-            t.text = PHONE.sub("", t.text)
-    leftover = [t.text for t in doc.element.body.iter(qn("w:t")) if t.text and "+65" in t.text]
-    if leftover:
-        # Fail rather than publish a number in a format the pattern missed.
-        sys.exit(f"Phone number still present after stripping: {leftover}")
+    if strip_phone:
+        for t in doc.element.body.iter(qn("w:t")):
+            if t.text and "+65" in t.text:
+                t.text = PHONE.sub("", t.text)
+        leftover = [t.text for t in doc.element.body.iter(qn("w:t")) if t.text and "+65" in t.text]
+        if leftover:
+            # Fail rather than publish a number in a format the pattern missed.
+            sys.exit(f"Phone number still present after stripping: {leftover}")
+    # LibreOffice copies these into the PDF's Author and Title, which some PDF
+    # viewers show. Without this the author reads "python-docx".
+    doc.core_properties.author = "Saw Ye Htet"
+    doc.core_properties.title = "Saw Ye Htet Résumé"
     doc.save(dst)
 
 
@@ -95,8 +100,8 @@ def main():
     with tempfile.TemporaryDirectory() as workdir:
         personal_docx = os.path.join(workdir, "personal.docx")
         public_docx = os.path.join(workdir, "public.docx")
-        shutil.copy(SOURCE_DOCX, personal_docx)
-        strip_phone(SOURCE_DOCX, public_docx)
+        make_copy(SOURCE_DOCX, personal_docx, strip_phone=False)
+        make_copy(SOURCE_DOCX, public_docx, strip_phone=True)
 
         shutil.copy(to_pdf(personal_docx, workdir), PERSONAL_PDF)
         print(f"Personal copy (with phone): {PERSONAL_PDF}")
