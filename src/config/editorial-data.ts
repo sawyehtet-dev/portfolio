@@ -33,16 +33,14 @@ export const PROJECTS: Project[] = [
     {
         id: 'mood-palette',
         title: 'Mood Palette',
-        subtitle:
-            'A React, Express and MongoDB app that turns written reflections into colours and music',
+        subtitle: 'Turn how you feel into colours and music',
         year: '2026',
         kind: 'software',
-        role: 'Full-Stack Developer',
         summary:
-            'Live web app where you write how you feel and get back a colour palette and a matching track to play on Spotify, Apple Music, or YouTube Music.',
-        context: 'Independent project (2026)',
+            'Write how you feel, and Mood Palette gives you a colour palette and a matching track to play on Spotify, Apple Music or YouTube Music.',
+        context: 'Independent project, 2026',
         whatIBuilt:
-            'I built the app on React 19 and Express 5, using Gemini to evaluate written reflections across 12 moods and generate matching colour palettes. The harder problem was music: rather than manage per-service API keys, I built a keyless resolver that cross-references public iTunes and Deezer catalogues to find a single matching track across Spotify, Apple Music, and YouTube Music.',
+            "It runs on React 19 and Express 5. Gemini reads each reflection, places it among 12 moods and generates a matching palette. Music was the harder part. I didn't want to manage an API key for each service, so I wrote a keyless resolver that checks the public iTunes and Deezer catalogues to find one matching track across all three.",
         tools: [
             'React',
             'TypeScript',
@@ -54,7 +52,7 @@ export const PROJECTS: Project[] = [
             'Playwright',
         ],
         outcome:
-            'Live in production at moodpalette.app. Guests keep their history when they sign up, because saved sessions migrate from local state into MongoDB on first login, and a Playwright suite guards that flow end to end.',
+            "It's live at moodpalette.app. Guests keep their history when they sign up, because saved sessions move from local state into MongoDB on first login. A Playwright suite tests that flow end to end.",
         videoPreview: '/images/projects/mood-palette-preview.mp4',
         videoAspect: '16 / 10',
         links: [
@@ -71,20 +69,17 @@ export const PROJECTS: Project[] = [
     {
         id: 'job-helper',
         title: 'Job Helper for LinkedIn',
-        subtitle:
-            'A JavaScript browser extension, tested with Playwright, that checks if a Singapore job fits you',
+        subtitle: 'Can I actually get this job?',
         year: '2026',
         kind: 'software',
-        role: 'Developer (JavaScript)',
         summary:
-            'Browser extension for job seekers in Singapore that reads each LinkedIn job post and answers one question before you apply: can I get this job? It checks your experience, education, and work pass against what the post asks for, and its pay against the MOM S Pass and Employment Pass minimums.',
-        context:
-            'Independent browser extension, published on the Chrome Web Store and Firefox Add-\u2060ons (2026)',
+            'A browser extension for job seekers in Singapore. It reads each LinkedIn job post and checks your experience, education and work pass against what the post asks for. It also checks the pay against the MOM S Pass and Employment Pass minimums.',
+        context: 'Independent project, 2026',
         whatIBuilt:
-            'Wrote a Manifest V3 extension in plain JavaScript with no libraries and no build step, so the code Mozilla reviews is the code that runs. The core is a set of parsers that read job posts the way recruiters write them: salaries like $3,500/mo, 110K SGD/yr, or $25/hr turned into SGD a month, with other currencies skipped so they never pass an SGD minimum by accident; years of experience in digits or words, with "up to" and "preferred" read correctly; education from N Level to Degree; and the wording that rules out a work pass holder. To read a full post without touching your session, it fetches LinkedIn\'s public job page with cookies left off, one request every 1.5 seconds, and backs off for a minute when LinkedIn returns HTTP 429.',
-        tools: ['JavaScript', 'Manifest V3', 'DOM APIs', 'Playwright', 'Node.js', 'HTML', 'CSS'],
+            'I wrote it in plain JavaScript on Manifest V3, with no libraries and no build step, so the code Mozilla reviews is the code that runs. The core is a set of parsers that read job posts the way recruiters write them. Salaries like $3,500/mo, 110K SGD/yr and $25/hr become SGD a month, and other currencies are skipped so they never pass an SGD minimum by accident. Years of experience can be digits or words, with "up to" and "preferred" read correctly. Education runs from N Level to Degree, and the parsers also catch the wording that rules out a work pass holder. To read a full post without touching your session, the extension fetches LinkedIn\'s public job page with cookies left off, one request every 1.5 seconds, and backs off for a minute when LinkedIn returns HTTP 429.',
+        tools: ['JavaScript', 'Manifest V3', 'Playwright', 'Node.js', 'HTML', 'CSS'],
         outcome:
-            "One Manifest V3 codebase, published on the Chrome Web Store and Firefox Add-\u2060ons and at version 1.3.0. Every job card gets one line (Fits you, Stretch, or Can't apply, with the reason), and the open job gets a fit report whose lines jump to the sentence they came from. 202 tests guard it: parser unit tests, Playwright runs of the page script and popup, and an upgrade test that checks a new version keeps everything you saved.",
+            "One codebase is published on the Chrome Web Store and Firefox Add-\u2060ons, now at version 1.3.0. Every job card gets one line (Fits you, Stretch, or Can't apply, with the reason), and the open job gets a fit report whose lines jump to the sentence they came from. It has 202 tests: parser unit tests, Playwright runs of the page script and popup, and an upgrade test that checks a new version keeps everything you saved.",
         videoPreview: '/images/projects/job-helper-preview.mp4',
         links: [
             {
@@ -104,19 +99,17 @@ export const PROJECTS: Project[] = [
     {
         id: 'tokey',
         title: 'Tokey',
-        subtitle:
-            'A Python terminal tool, built test-first, that tracks Claude Code token costs live',
+        subtitle: 'See what each Claude Code prompt costs while it runs',
         year: '2026',
         kind: 'software',
-        role: 'Developer (Python)',
         summary:
-            'Real-time per-prompt token and cost tracker for Claude Code, built to make LLM spend visible inside the terminal while the work is still running.',
-        context: 'Independent open-source CLI tool (2026)',
+            'A terminal panel that shows the tokens and cost of each Claude Code prompt while the work is still running.',
+        context: 'Open-source project, 2026',
         whatIBuilt:
-            "I built a Python terminal panel that finds the active Claude Code session from its newest transcript file and re-reads that file on every refresh. It parses each turn's token counts and prices them per model, so the cost of a prompt climbs while the response is still streaming. Older transcripts are backfilled into history on a background thread, so the panel never waits on them. I wrote it test-first, specifying each parser state and model pricing rule before writing the implementation.",
-        tools: ['Python', 'Rich', 'pytest', 'TDD', 'CLI Architecture', 'Git'],
+            "Tokey is written in Python. It finds the active Claude Code session from its newest transcript file and re-reads that file on every refresh. It parses each turn's token counts and prices them per model, so the cost of a prompt climbs while the response streams. Older transcripts fill in the history on a background thread, so the panel never waits on them. I wrote it test-first, specifying each parser state and pricing rule before the code.",
+        tools: ['Python', 'Rich', 'pytest'],
         outcome:
-            'It shows the running cost of each prompt as it happens, so a runaway agent loop can be stopped mid-flight rather than discovered on an invoice. It is open source, with 350+ tests covering the parsing and pricing logic.',
+            'You can stop a runaway agent loop mid-flight, before it reaches your invoice. Tokey is open source, with 350+ tests covering the parsing and pricing logic.',
         videoPreview: '/images/projects/tokey-preview.mp4',
         links: [
             {
@@ -132,22 +125,21 @@ export const PROJECTS: Project[] = [
     {
         id: 'maritime-vr',
         title: 'Methanol Bunkering Safety VR Training',
-        subtitle: 'A Unity training simulation for maritime safety research',
+        subtitle: 'Emergency training for refuelling ships with methanol',
         year: '2025 – 2026',
         kind: 'vr',
-        role: 'Software Developer (C# / Unity)',
         summary:
-            'Interactive VR training simulation for maritime emergency response and clean fuel handling, built with Unity for safety research at SP CEMS.',
+            'A VR training simulation for maritime emergency response and clean fuel handling, built in Unity for safety research at SP CEMS.',
         context:
-            'Centre of Excellence in Maritime Safety (CEMS), Singapore Polytechnic (Apr 2025 – Feb 2026)',
+            'Centre of Excellence in Maritime Safety (CEMS), Singapore Polytechnic, Apr 2025 – Feb 2026',
         whatIBuilt:
-            "I designed a modular C# state machine so maritime safety trainers could set up multi-step emergency drills with strict step prerequisites. I built controller interactions using Unity's XR Interaction Toolkit and OculusXR, and optimised LODs and draw-call batching to maintain a steady 90 FPS directly on Meta Quest headsets without a PC tether.",
+            "I designed a modular C# state machine so safety trainers could set up multi-step emergency drills, with strict prerequisites for each step. I built the controller interactions with Unity's XR Interaction Toolkit and OculusXR. I also tuned LODs and draw-call batching to hold a steady 90 FPS on Meta Quest headsets with no PC tether.",
         tools: ['C#', 'Unity 3D', 'XR Interaction Toolkit', 'OculusXR', 'Meta Quest', 'OpenXR'],
         outcome:
-            'The simulation was used across 12 lab sessions over 11 months at CEMS. I also wrote setup guides and troubleshooting notes so research staff could run sessions independently without an engineer on call.',
+            'It ran in 12 lab sessions over 11 months at CEMS. I also wrote setup guides and troubleshooting notes, so research staff could run sessions without an engineer on call.',
         videoPreview: '/images/projects/methanol-bunkering-preview.mp4',
         links: [],
-        linkNote: 'Enterprise research · no public link',
+        linkNote: 'Research project, no public link',
     },
     {
         id: 'jewelry-robbery-vr',
@@ -155,24 +147,14 @@ export const PROJECTS: Project[] = [
         subtitle: 'A hand-tracked VR heist game with haptic gloves',
         year: '2025',
         kind: 'vr',
-        role: 'Software Developer (C# / Unity)',
         summary:
-            'A VR heist game for Meta Quest where you crack displays and pick up jewels using bare-hand tracking and bHaptics gloves instead of physical controllers.',
-        context: 'Independent VR project (2025)',
+            'A VR heist game for Meta Quest. You crack displays and pick up jewels with bare-hand tracking and bHaptics gloves instead of controllers.',
+        context: 'Independent project, 2025',
         whatIBuilt:
-            'I integrated the bHaptics SDK and Meta Interaction SDK over OpenXR in C#. I calibrated vibration profiles and movement thresholds so picking up small rings and jewels felt distinctly lighter than smashing display glass or grabbing heavy tools.',
-        tools: [
-            'C#',
-            'Unity 3D',
-            'Meta Interaction SDK',
-            'OpenXR',
-            'bHaptics SDK',
-            'Meta Quest',
-            'Hand Tracking',
-            'Haptic Feedback',
-        ],
+            'I integrated the bHaptics SDK and Meta Interaction SDK over OpenXR in C#. Then I tuned the vibration profiles and movement thresholds so picking up small rings and jewels felt lighter than smashing display glass or grabbing heavy tools.',
+        tools: ['C#', 'Unity 3D', 'Meta Interaction SDK', 'OpenXR', 'bHaptics SDK', 'Meta Quest'],
         outcome:
-            'Holds a steady 72 FPS on-device with hand tracking and bluetooth haptics running simultaneously, keeping hand interactions responsive and free of input lag.',
+            'It holds a steady 72 FPS on the headset with hand tracking and Bluetooth haptics running together, and hand interactions stay responsive.',
         videoPreview: '/images/projects/jewelry-robbery-preview.mp4',
         links: [
             {

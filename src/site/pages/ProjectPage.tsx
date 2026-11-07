@@ -21,9 +21,7 @@ export function ProjectPage({ project }: { project: Project }) {
             <header id="overview" className="ed-post-head">
                 <h1 className="ed-post-title">{project.title}</h1>
                 <p className="ed-post-subtitle">{project.subtitle}</p>
-                <p className="ed-post-meta">
-                    {project.role} · {project.context}
-                </p>
+                <p className="ed-post-meta">{project.context}</p>
                 {project.links.length > 0 ? (
                     <p className="ed-post-links">
                         {project.links.map(link => (

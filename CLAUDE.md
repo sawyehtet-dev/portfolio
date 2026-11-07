@@ -106,7 +106,7 @@ src/
 ## Data & Config
 
 - **`src/config/editorial-data.ts`** - the single source of truth for portfolio content:
-    - `PROJECTS` (`Project[]`) - id (URL slug), title (short name), subtitle (italic dek), year, kind (`'software'` leads, `'vr'` is earlier work), role, summary, context, whatIBuilt, tools, outcome, optional videoPreview, links. Array order is page order (Next project follows it).
+    - `PROJECTS` (`Project[]`) - id (URL slug), title (short name), subtitle (italic dek), year, kind (`'software'` leads, `'vr'` is earlier work), summary, context (the meta line), whatIBuilt, tools, outcome, optional videoPreview, links. Array order is page order (Next project follows it).
     - `EXPERIENCE` (`ExperienceItem[]`) - org, role, period, bullets, stack.
     - `EDUCATION` (`EducationItem[]`) - institution, degree, period, location, bullets.
     - `SKILLS` (`SkillGroup[]`) - categorized skill groups (Full-Stack & Web, Programming Languages, Engineering & DevOps, Interactive & Systems).

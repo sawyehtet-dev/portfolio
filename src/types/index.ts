@@ -13,7 +13,6 @@ export interface Project {
     year: string;
     /** 'software' projects lead the home page; 'vr' sits below as earlier work. */
     kind: 'software' | 'vr';
-    role: string;
     summary: string;
     context: string;
     whatIBuilt: string;
