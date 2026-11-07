@@ -7,7 +7,7 @@ export function Footer() {
                 <a href="https://www.darioamodei.com" target="_blank" rel="noopener noreferrer">
                     darioamodei.com
                 </a>
-                . Built from scratch in React and TypeScript.
+                .
             </p>
         </footer>
     );

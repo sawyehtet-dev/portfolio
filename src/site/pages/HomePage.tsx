@@ -3,15 +3,12 @@ import { PROJECTS, EXPERIENCE, EDUCATION } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { projectPath } from '../routes';
 
-const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
-
 function ProjectList({ projects }: { projects: Project[] }) {
     return (
         <ul className="ed-list">
             {projects.map(project => (
                 <li key={project.id}>
-                    <a href={projectPath(project)}>{project.title}</a>,{' '}
-                    {lowerFirst(project.subtitle)}{' '}
+                    <a href={projectPath(project)}>{project.title}</a>{' '}
                     <span className="ed-nowrap">({project.year})</span>
                 </li>
             ))}
@@ -31,23 +28,22 @@ export function HomePage() {
             <div className="ed-bio">
                 <p>
                     I&apos;m {PROFILE.name}, a {PROFILE.role.toLowerCase()} in Singapore. I build
-                    useful tools and back them with real tests.
+                    web apps and developer tools.
                 </p>
                 <p>
-                    I built Job Helper, a Chrome and Firefox extension that tells Singapore job
-                    seekers if they can get a LinkedIn job before they apply (202 tests). I also
-                    built Tokey, an open-source tool that shows what each Claude Code prompt costs,
-                    and Mood Palette, a live web app that turns how you feel into colours and music.
+                    I built Job Helper, a browser extension that tells job seekers in Singapore if
+                    they can get a LinkedIn job before they apply. I also built Tokey, which shows
+                    what each Claude Code prompt costs while it runs, and Mood Palette, which turns
+                    how you feel into colours and music.
                 </p>
                 <p>
-                    Before that, during my internship at Singapore Polytechnic&apos;s Centre of
-                    Excellence in Maritime Safety, I was the main developer of a VR safety
-                    simulation for refuelling ships with methanol. It was used in 12 lab sessions
-                    over 11 months.
+                    Before that, I interned at Singapore Polytechnic&apos;s Centre of Excellence in
+                    Maritime Safety. I was the main developer of a VR safety simulation for
+                    refuelling ships with methanol, and it ran in 12 lab sessions over 11 months.
                 </p>
                 <p>
-                    I graduated from Singapore Polytechnic in 2026 with a Diploma in IT (GPA 3.55).
-                    I&apos;m open to full-time roles and other opportunities.
+                    I studied IT at Singapore Polytechnic and graduated in 2026. I&apos;m open to
+                    full-time roles and other opportunities.
                 </p>
             </div>
 
