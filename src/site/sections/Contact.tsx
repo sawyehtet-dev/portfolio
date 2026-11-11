@@ -221,7 +221,7 @@ export function Contact() {
                         required
                         minLength={MESSAGE_MIN}
                         maxLength={MESSAGE_MAX}
-                        placeholder="Role, timeline, and what you'd like me to look at."
+                        placeholder="What you'd like to talk about."
                         disabled={isSubmitting}
                         value={values.message}
                         onChange={set('message')}

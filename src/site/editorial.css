@@ -391,6 +391,61 @@ body:has(.ed) {
     margin-top: 8px;
 }
 
+/* ============================================================
+   BLOG POST BODY: HTML rendered from markdown, so it is styled by
+   element instead of by class. Same rhythm as the project pages.
+   ============================================================ */
+.ed-prose > * + * {
+    margin-top: 20px;
+}
+
+.ed-prose h2 {
+    font-size: 1.6em;
+    margin-top: 3rem;
+}
+.ed-prose h3 {
+    font-size: 1.2em;
+    margin-top: 2rem;
+}
+
+.ed-prose :where(ul, ol) {
+    padding-left: 24px;
+}
+.ed-prose li + li {
+    margin-top: 8px;
+}
+
+/* A quote is indented and italic. No rule down the side: whitespace separates. */
+.ed-prose blockquote {
+    padding-left: 20px;
+    font-style: italic;
+    color: var(--ink-3);
+}
+
+/* Code is the one place the site uses a monospace face. */
+.ed-prose :where(code, pre) {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.8em;
+}
+.ed-prose pre {
+    padding: 16px;
+    overflow-x: auto;
+    line-height: 1.5;
+    background: var(--paper-card);
+    border-radius: 6px;
+}
+.ed-prose pre code {
+    font-size: 1em;
+}
+
+.ed-prose img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
 /* Experience page entries: title, italic role, meta, then bullets. */
 .ed-entry + .ed-entry {
     margin-top: 2rem;

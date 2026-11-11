@@ -15,6 +15,7 @@ export interface Project {
     kind: 'software' | 'vr';
     summary: string;
     context: string;
+    /** A blank line (\n\n) starts a new paragraph. */
     whatIBuilt: string;
     tools: string[];
     outcome: string;
@@ -25,6 +26,10 @@ export interface Project {
     /** Shown in place of links when there is no public URL to give. */
     linkNote?: string;
 }
+
+// Defined beside the parser that produces it (a build-time file that must not
+// import from the app), re-exported here with the other content types.
+export type { Post } from '../site/posts-markdown';
 
 export interface ExperienceItem {
     org: string;

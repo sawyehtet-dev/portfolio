@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import { readFileSync, writeFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { postsPlugin } from './src/site/posts-markdown.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const reactRefreshPreambleHash = "'sha256-Z2/iFzh9VMlVkEOar1f/oSHWwQk3ve1qk/C2WdsC4Xk='";
@@ -41,6 +42,7 @@ const devCspPlugin = () => ({
 export default defineConfig({
     plugins: [
         react(),
+        postsPlugin(),
         devCspPlugin(),
         {
             name: 'inject-sw-cache-version',

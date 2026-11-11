@@ -18,10 +18,11 @@ in `src/site/`.
 - **`/projects/<id>`** is one page per project, set like his essays: big title, italic
   subtitle, meta line, links, external links marked with a raised arrow (underline on hover only), the demo video as a figure aligned with the text column, no caption, then How I built
   it / Outcome / Built with, and Previous project / Next project / All projects at the foot (both wrap around the list).
+- **`/blog/<slug>`** is one page per blog post, set like a project page (title, optional italic subtitle, date as the meta line, prose). Each post is a markdown file in `content/posts/`. Home lists posts under a "Blog" heading between Earlier VR work and Experience; the heading is hidden while there are no posts. There is no `/blog/` index page: home is the index.
 - **`/experience`** (work, education, skills) and **`/contact`** (email, socials, form).
 - The header is a top bar with the name (links to `/`; the h1 on home only) and the theme switch (relative on desktop, sticky on mobile/tablet <= 991px like darioamodei.com). The home footer carries only the design credit (no Privacy policy link, like darioamodei.com); other pages feature a centered Privacy policy footer, with a "Back to top" link concluding project case studies.
 - No client router: every page is its own prerendered HTML file and links are full page loads.
-- Legacy routes (`/work`, `/writing`, `/writing/*`, `/blog`, `/blog/*`) 301-redirect to `/` at the CDN.
+- Legacy routes (`/work`, `/writing`, `/writing/*`, `/blog`, `/blog/*`) 301-redirect to `/` at the CDN. The `/blog/*` rule is not forced, so a real post file at `/blog/<slug>/` wins over it; never add `force = true` there.
 - Unmatched paths get the static `404.html` (real 404 status), not a client-rendered page.
 
 Styles live in `src/site/editorial.css` (scoped under `.ed`, self-contained: it declares
@@ -69,6 +70,7 @@ index.html                       <- Vite HTML entry, loads /src/main.tsx
 Pages (each prerendered to dist/<path>/index.html):
   /                    HomePage
   /projects/<id>       ProjectPage   (one per PROJECTS entry)
+  /blog/<slug>         PostPage      (one per markdown file in content/posts/)
   /experience          ExperiencePage
   /contact             ContactPage
 
@@ -89,17 +91,20 @@ src/
   site/                  <- THE SITE
     Site.tsx             <- layout (Nav, main, Footer on home) and the page switch
     routes.ts            <- ROUTE_PATHS, matchRoute, routeMeta (per-page title/description)
+    posts-markdown.ts    <- build-time only: parsePost (markdown + header -> Post) and the Vite plugin
     Nav.tsx              <- header: the name (h1 on home only) and the theme switch
-    pages/               <- HomePage, ProjectPage, ExperiencePage, ContactPage
+    pages/               <- HomePage, ProjectPage, PostPage, ExperiencePage, ContactPage
     sections/            <- Contact (email line + form), Footer
     editorial.css        <- the entire design system, scoped .ed, self-contained
   config/
     editorial-data.ts    <- PROJECTS, EXPERIENCE, EDUCATION, SKILLS
     profile.ts           <- PROFILE (name, role, email, resume paths) + SOCIAL_LINKS
+    posts.ts             <- POSTS (every content/posts/*.md, newest first) + date formatters
   types/index.ts         <- front-door content types (Project, ExperienceItem, EducationItem, SkillGroup, etc.)
   components/
     ErrorBoundary.tsx    <- generic error boundary, wraps Site in App
     LazyVideo.tsx        <- click-to-play demo video; poster ships in the prerendered HTML
+    BackToTop.tsx        <- centred link closing project and post pages
   tests/                 <- Vitest test suites
 ```
 
@@ -110,6 +115,19 @@ src/
     - `EXPERIENCE` (`ExperienceItem[]`) - org, role, period, bullets, stack.
     - `EDUCATION` (`EducationItem[]`) - institution, degree, period, location, bullets.
     - `SKILLS` (`SkillGroup[]`) - categorized skill groups (Full-Stack & Web, Programming Languages, Engineering & DevOps, Interactive & Systems).
+- **Blog posts** - one markdown file per post in `content/posts/` (create the folder with the first post). The file name is the URL slug: `content/posts/my-post.md` is `/blog/my-post/`. Each file starts with a header block, then normal markdown:
+
+    ```md
+    ---
+    title: The post title
+    date: 2026-11-20
+    subtitle: Optional italic line under the title
+    description: Optional text for search results (falls back to subtitle, then title)
+    ---
+    ```
+
+    `title` and a `YYYY-MM-DD` `date` are required; a bad header fails the build. `posts-markdown.ts` turns markdown into HTML at build time with `marked` (a dev dependency), so no markdown parser ships to the browser. Post images go in `public/images/blog/` and are referenced with an absolute path. Adding a post needs no code change: the route, home list, prerender and sitemap all read `POSTS`.
+
 - **`src/config/profile.ts`** - `PROFILE` (name, role, email, resume path) and `SOCIAL_LINKS`. Education lives in `EDUCATION` (`editorial-data.ts`); do not duplicate it in other sections.
 
 ## Build & Deploy
@@ -147,6 +165,7 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 ## Tests
 
 - **`src/tests/front-door.test.tsx`** - home renders with the name as h1 and links to project pages, a project page renders with its title as h1 and links home, every `ROUTE_PATHS` entry maps to a real page, the legacy 301s are still declared in `netlify.toml`, and no SPA catch-all has been re-added.
+- **`src/tests/blog.test.tsx`** - the post header parser (good header, and each bad header fails the build), the post page, the home Blog list (hidden with no posts), and one route per post.
 - **`src/tests/lazy-video.test.tsx`** - the demo video fetches nothing and never autoplays until play is pressed, then loads with native controls.
 - **`src/tests/error-boundary.test.tsx`** - crash screen, error logging, and pass-through when nothing throws.
 - **`src/tests/contact-form.test.tsx`** - validation (empty, whitespace-only, bad email, short message), trimmed POST body, success/failure states, and honeypot drop.

@@ -1,7 +1,8 @@
 import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
 import { PROJECTS, EXPERIENCE, EDUCATION } from '../../config/editorial-data';
+import { POSTS, postMonth } from '../../config/posts';
 import type { Project } from '../../types';
-import { projectPath } from '../routes';
+import { postPath, projectPath } from '../routes';
 
 function ProjectList({ projects }: { projects: Project[] }) {
     return (
@@ -56,6 +57,21 @@ export function HomePage() {
                 <h2 className="ed-index-heading">Earlier VR work</h2>
                 <ProjectList projects={PROJECTS.filter(p => p.kind === 'vr')} />
             </section>
+
+            {/* No heading over an empty list: the section appears with the first post. */}
+            {POSTS.length > 0 && (
+                <section className="ed-index-section">
+                    <h2 className="ed-index-heading">Blog</h2>
+                    <ul className="ed-list">
+                        {POSTS.map(post => (
+                            <li key={post.slug}>
+                                <a href={postPath(post)}>{post.title}</a>{' '}
+                                <span className="ed-nowrap">({postMonth(post)})</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            )}
 
             <section className="ed-index-section">
                 <h2 className="ed-index-heading">Experience</h2>

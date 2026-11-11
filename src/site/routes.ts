@@ -1,5 +1,6 @@
 import { PROJECTS } from '../config/editorial-data';
-import type { Project } from '../types';
+import { POSTS } from '../config/posts';
+import type { Post, Project } from '../types';
 
 // Every page is a real URL with its own prerendered HTML file
 // (scripts/prerender.mjs writes dist/<path>/index.html), and links between them
@@ -8,6 +9,7 @@ import type { Project } from '../types';
 export type Route =
     | { page: 'home' }
     | { page: 'project'; project: Project }
+    | { page: 'post'; post: Post }
     | { page: 'experience' }
     | { page: 'contact' }
     | { page: 'privacy-policy' }
@@ -17,11 +19,13 @@ export type Route =
 // Netlify 301s /projects/x to /projects/x/, so the slash form is the real URL:
 // links, canonical tags and the sitemap must all use it or each one is a redirect.
 export const projectPath = (project: Project) => `/projects/${project.id}/`;
+export const postPath = (post: Post) => `/blog/${post.slug}/`;
 
 /** Every path the prerender bakes and the sitemap lists. */
 export const ROUTE_PATHS = [
     '/',
     ...PROJECTS.map(projectPath),
+    ...POSTS.map(postPath),
     '/experience/',
     '/contact/',
     '/privacy-policy/',
@@ -38,6 +42,9 @@ export function matchRoute(pathname: string): Route {
 
     const project = PROJECTS.find(p => projectPath(p) === path);
     if (project) return { page: 'project', project };
+
+    const post = POSTS.find(p => postPath(p) === path);
+    if (post) return { page: 'post', post };
 
     return { page: 'not-found' };
 }
@@ -57,6 +64,11 @@ export function routeMeta(route: Route): RouteMeta | null {
             return {
                 title: `${route.project.title}: ${route.project.subtitle} - Saw Ye Htet`,
                 description: route.project.summary,
+            };
+        case 'post':
+            return {
+                title: `${route.post.title} - Saw Ye Htet`,
+                description: route.post.description,
             };
         case 'experience':
             return {

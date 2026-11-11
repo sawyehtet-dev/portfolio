@@ -113,6 +113,10 @@
   to = "/"
   status = 301
 
+# /blog/<slug>/ is live again: each post is a prerendered file, and a file
+# always wins over a redirect that is not forced. So these two only catch
+# /blog itself (the post list is on the home page) and dead old post URLs.
+# Do not add `force = true` here: it would redirect every post to /.
 [[redirects]]
   from = "/blog"
   to = "/"

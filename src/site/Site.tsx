@@ -4,6 +4,7 @@ import { Nav } from './Nav';
 import { Footer } from './sections/Footer';
 import { HomePage } from './pages/HomePage';
 import { ProjectPage } from './pages/ProjectPage';
+import { PostPage } from './pages/PostPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
@@ -14,6 +15,8 @@ function Page({ route }: { route: Route }) {
             return <HomePage />;
         case 'project':
             return <ProjectPage project={route.project} />;
+        case 'post':
+            return <PostPage post={route.post} />;
         case 'experience':
             return <ExperiencePage />;
         case 'contact':

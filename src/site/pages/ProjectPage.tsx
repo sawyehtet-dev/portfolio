@@ -2,6 +2,7 @@ import { PROJECTS } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { LazyVideo } from '../../components/LazyVideo';
 import { ArrowUpRightIcon } from '../../components/Icons';
+import { BackToTop } from '../../components/BackToTop';
 import { projectPath } from '../routes';
 
 const isExternal = (href: string) => href.startsWith('http');
@@ -64,7 +65,9 @@ export function ProjectPage({ project }: { project: Project }) {
             <h2 id="how-i-built-it" className="ed-post-h2">
                 How I built it
             </h2>
-            <p>{project.whatIBuilt}</p>
+            {project.whatIBuilt.split('\n\n').map(paragraph => (
+                <p key={paragraph}>{paragraph}</p>
+            ))}
 
             <h2 id="outcome" className="ed-post-h2">
                 Outcome
@@ -88,17 +91,7 @@ export function ProjectPage({ project }: { project: Project }) {
                 </p>
             </footer>
 
-            <div className="ed-back-to-top">
-                <a
-                    href="#top"
-                    onClick={e => {
-                        e.preventDefault();
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                >
-                    Back to top
-                </a>
-            </div>
+            <BackToTop />
         </article>
     );
 }
