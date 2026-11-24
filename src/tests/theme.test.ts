@@ -64,11 +64,19 @@ describe('getInitialTheme', () => {
 });
 
 describe('applyTheme', () => {
-    it('sets the attribute and persists the choice', () => {
+    it('sets the attribute, persists the choice, and syncs theme-color metas', () => {
+        const meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        meta.content = '#f4f1ea';
+        document.head.appendChild(meta);
+
         applyTheme('dark');
 
         expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
         expect(localStorage.getItem('theme')).toBe('dark');
+        expect(meta.getAttribute('content')).toBe('#171716');
+
+        meta.remove();
     });
 
     it('still applies the theme when storage throws (Safari private mode)', () => {

@@ -46,18 +46,29 @@ export function parsePost(source: string, slug: string): Post {
 
     const { title, date, subtitle, description } = header;
     if (!title) throw new Error(`Post "${slug}": header needs a title`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') || Number.isNaN(Date.parse(date))) {
+    if (!isValidIsoDate(date)) {
         throw new Error(`Post "${slug}": header needs a date like 2026-11-20`);
     }
 
     return {
         slug,
         title,
-        date,
+        date: date!,
         ...(subtitle ? { subtitle } : {}),
         description: description || subtitle || title,
         html: marked.parse(source.slice(match[0].length), { async: false }),
     };
+}
+
+function isValidIsoDate(date?: string): boolean {
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const [year, month, day] = date.split('-').map(Number);
+    const parsed = new Date(Date.UTC(year, month - 1, day));
+    return (
+        parsed.getUTCFullYear() === year &&
+        parsed.getUTCMonth() + 1 === month &&
+        parsed.getUTCDate() === day
+    );
 }
 
 /** Lets `import post from './x.md'` return a Post. The file name is the URL slug. */
@@ -66,7 +77,8 @@ export function postsPlugin(): Plugin {
         name: 'posts-markdown',
         transform(code, id) {
             if (!id.endsWith('.md')) return null;
-            const slug = id.slice(id.lastIndexOf('/') + 1, -'.md'.length);
+            const fileName = id.split(/[/\\]/).pop() ?? id;
+            const slug = fileName.slice(0, -'.md'.length);
             const post = parsePost(code, slug);
             return { code: `export default ${JSON.stringify(post)};`, map: null };
         },

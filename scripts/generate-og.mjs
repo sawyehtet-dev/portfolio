@@ -53,28 +53,30 @@ const html = /* html */ `<!DOCTYPE html>
   @font-face { font-family: 'Newsreader'; src: url('${roman}') format('woff2'); font-weight: 400 700; font-style: normal; }
   @font-face { font-family: 'Newsreader'; src: url('${italic}') format('woff2'); font-weight: 400 700; font-style: italic; }
 
-  :root { --paper: #f0eee6; --ink: #1f1e1d; --ink-3: #5e5d59; }
+  :root { --paper: #f4f1ea; --ink: #191918; --ink-3: #5c5a54; --accent: #1d4d3b; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
     background: var(--paper);
     color: var(--ink);
     font-family: 'Newsreader', serif;
+    font-variation-settings: 'opsz' 24;
     -webkit-font-smoothing: antialiased;
   }
 
   .card { width: 1200px; height: 630px; padding: 96px 104px; display: flex; flex-direction: column; }
-  h1 { font-size: 112px; font-weight: 700; line-height: 1.1; }
+  h1 { font-size: 112px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; }
   .subtitle { margin-top: 20px; max-width: 30ch; font-size: 44px; font-style: italic; line-height: 1.35; text-wrap: balance; }
   .nowrap { white-space: nowrap; }
   .meta { margin-top: auto; font-size: 32px; color: var(--ink-3); }
+  .domain { color: var(--accent); }
 </style>
 </head>
 <body>
   <div class="card">
     <h1>Saw Ye Htet</h1>
     <p class="subtitle">Software engineer building <span class="nowrap">full-stack</span> web apps and developer tooling</p>
-    <p class="meta">Singapore · sawyehtet.com</p>
+    <p class="meta">Singapore · <span class="domain">sawyehtet.com</span></p>
   </div>
 </body>
 </html>`;

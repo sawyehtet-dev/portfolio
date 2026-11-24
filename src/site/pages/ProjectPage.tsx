@@ -81,10 +81,12 @@ export function ProjectPage({ project }: { project: Project }) {
 
             <footer id="next-project" className="ed-post-foot">
                 <p>
-                    Previous project: <a href={projectPath(previous)}>{previous.title}</a>
+                    <span className="ed-foot-label">Previous project:</span>{' '}
+                    <a href={projectPath(previous)}>{previous.title}</a>
                 </p>
                 <p>
-                    Next project: <a href={projectPath(next)}>{next.title}</a>
+                    <span className="ed-foot-label">Next project:</span>{' '}
+                    <a href={projectPath(next)}>{next.title}</a>
                 </p>
                 <p>
                     <a href="/">All projects</a>

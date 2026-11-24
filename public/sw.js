@@ -57,7 +57,11 @@ self.addEventListener('fetch', event => {
     // Navigations: network only, offline fallback. HTML is never cached, so a
     // deploy is visible on the next load.
     if (isNavigation) {
-        event.respondWith(fetch(event.request).catch(() => caches.match('/offline.html')));
+        event.respondWith(
+            fetch(event.request).catch(() =>
+                caches.match('/offline.html').then(res => res || Response.error())
+            )
+        );
         return;
     }
 
@@ -69,7 +73,9 @@ self.addEventListener('fetch', event => {
                 return fetch(event.request).then(response => {
                     if (response.ok) {
                         const cloned = response.clone();
-                        caches.open(CACHE).then(cache => cache.put(event.request, cloned));
+                        event.waitUntil(
+                            caches.open(CACHE).then(cache => cache.put(event.request, cloned))
+                        );
                     }
                     return response;
                 });
@@ -86,7 +92,9 @@ self.addEventListener('fetch', event => {
                 const cached = await cache.match(event.request);
                 const refresh = fetch(event.request)
                     .then(response => {
-                        if (response.ok) cache.put(event.request, response.clone());
+                        if (response.ok) {
+                            return cache.put(event.request, response.clone()).then(() => response);
+                        }
                         return response;
                     })
                     .catch(() => undefined);

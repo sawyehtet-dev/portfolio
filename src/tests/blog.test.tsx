@@ -48,6 +48,7 @@ describe('parsePost', () => {
         ['no date', '---\ntitle: Hello\n---\nText.'],
         ['a date in the wrong shape', '---\ntitle: Hello\ndate: 20 Nov 2026\n---\nText.'],
         ['a date that does not exist', '---\ntitle: Hello\ndate: 2026-13-40\n---\nText.'],
+        ['an impossible calendar date', '---\ntitle: Hello\ndate: 2026-02-31\n---\nText.'],
     ])('fails the build on %s', (_case, bad) => {
         expect(() => parsePost(bad, 'bad')).toThrow(/Post "bad"/);
     });

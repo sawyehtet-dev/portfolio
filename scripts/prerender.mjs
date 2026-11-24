@@ -16,8 +16,7 @@
  * index.html.
  *
  * Runs LAST in the build: npm run build -> tsc && vite build && build:ssr &&
- * prerender. The client boots with createRoot, which replaces this markup on
- * mount: there is no hydration to mismatch.
+ * prerender. The client boots with hydrateRoot against this prerendered DOM.
  */
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
@@ -36,7 +35,7 @@ if (!existsSync(SSR_ENTRY)) {
     );
 }
 
-const { render, ROUTE_PATHS } = await import(pathToFileURL(SSR_ENTRY).href);
+const { render, ROUTE_PATHS, ROUTE_LASTMOD = {} } = await import(pathToFileURL(SSR_ENTRY).href);
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 if (!template.includes(ROOT_TAG)) {
@@ -51,10 +50,11 @@ const escapeHtml = text =>
 // Each pattern captures the text around the value it swaps. A pattern that no
 // longer matches index.html is a build error rather than a page that silently
 // ships the home page's title.
-function setHead(html, { title, description }, url) {
+function setHead(html, { title, description, ogType = 'website' }, url) {
     const swaps = [
         [/(<title>)[^<]*(<\/title>)/, title],
         [/(<meta\s+name="description"\s+content=")[^"]*(")/, description],
+        [/(<meta\s+property="og:type"\s+content=")[^"]*(")/, ogType],
         [/(<meta\s+property="og:url"\s+content=")[^"]*(")/, url],
         [/(<meta\s+property="og:title"\s+content=")[^"]*(")/, title],
         [/(<meta\s+property="og:description"\s+content=")[^"]*(")/, description],
@@ -87,13 +87,15 @@ for (const path of ROUTE_PATHS) {
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTE_PATHS.map(
-    path => `  <url>
-    <loc>${SITE_URL}${path}</loc>
+${ROUTE_PATHS.map(path => {
+    const lastmod = ROUTE_LASTMOD[path];
+    const lastmodLine = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
+    return `  <url>
+    <loc>${SITE_URL}${path}</loc>${lastmodLine}
     <changefreq>monthly</changefreq>
     <priority>${path === '/' ? '1.0' : '0.8'}</priority>
-  </url>`
-).join('\n')}
+  </url>`;
+}).join('\n')}
 </urlset>
 `;
 writeFileSync(join(DIST, 'sitemap.xml'), sitemap, 'utf8');

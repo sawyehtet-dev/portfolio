@@ -32,6 +32,10 @@ export function getInitialTheme(): Theme {
 export function showTheme(theme: Theme) {
     if (typeof document !== 'undefined') {
         document.documentElement.setAttribute('data-theme', theme);
+        const color = theme === 'dark' ? '#171716' : '#f4f1ea';
+        document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+            meta.setAttribute('content', color);
+        });
     }
 }
 

@@ -53,7 +53,7 @@ export function Nav({ isHome }: { isHome: boolean }) {
     return (
         <header id="top" className="ed-nav">
             <div className="ed-nav-inner ed-container">
-                <NameTag className="ed-wordmark">
+                <NameTag className={isHome ? 'ed-wordmark' : 'ed-wordmark ed-wordmark-link'}>
                     <a href="/">{PROFILE.name}</a>
                 </NameTag>
                 <ThemeToggle />

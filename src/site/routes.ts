@@ -52,6 +52,20 @@ export function matchRoute(pathname: string): Route {
 export interface RouteMeta {
     title: string;
     description: string;
+    ogType?: 'website' | 'article';
+}
+
+function summarizeMeta(text: string, maxLength = 165): string {
+    if (text.length <= maxLength) return text;
+    const slice = text.slice(0, maxLength + 1);
+    const sentenceEnd = Math.max(
+        slice.lastIndexOf('. '),
+        slice.lastIndexOf('! '),
+        slice.lastIndexOf('? ')
+    );
+    if (sentenceEnd >= 60) return slice.slice(0, sentenceEnd + 1);
+    const wordEnd = slice.lastIndexOf(' ');
+    return `${(wordEnd > 0 ? slice.slice(0, wordEnd) : text.slice(0, maxLength - 3)).trimEnd()}...`;
 }
 
 /**
@@ -62,13 +76,14 @@ export function routeMeta(route: Route): RouteMeta | null {
     switch (route.page) {
         case 'project':
             return {
-                title: `${route.project.title}: ${route.project.subtitle} - Saw Ye Htet`,
-                description: route.project.summary,
+                title: `${route.project.title} - Saw Ye Htet`,
+                description: summarizeMeta(route.project.summary),
             };
         case 'post':
             return {
                 title: `${route.post.title} - Saw Ye Htet`,
-                description: route.post.description,
+                description: summarizeMeta(route.post.description),
+                ogType: 'article',
             };
         case 'experience':
             return {

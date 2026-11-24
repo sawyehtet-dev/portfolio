@@ -45,6 +45,20 @@ describe('LazyVideo', () => {
         // Controls are the WCAG 2.2.2 pause mechanism, so they must arrive with
         // the clip, not after it.
         expect(video).toHaveAttribute('controls');
+        expect(video).toHaveFocus();
+        expect(screen.queryByRole('button', { name: /^Play/ })).not.toBeInTheDocument();
+    });
+
+    it('also starts playback when clicking the poster video element directly', async () => {
+        const { container } = render(
+            <LazyVideo src="/clip.mp4" poster="/clip.jpg" ariaLabel="Demo video for Tokey" />
+        );
+
+        const video = container.querySelector('video')!;
+        await userEvent.click(video);
+
+        expect(video).toHaveAttribute('src', '/clip.mp4');
+        expect(video).toHaveAttribute('controls');
         expect(screen.queryByRole('button', { name: /^Play/ })).not.toBeInTheDocument();
     });
 });

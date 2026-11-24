@@ -139,7 +139,7 @@ async function main() {
 
                 // Clear & draw background squircle
                 ctx.clearRect(0, 0, size, size);
-                ctx.fillStyle = '#f0efea';
+                ctx.fillStyle = '#f4f1ea';
                 ctx.beginPath();
                 ctx.roundRect(0, 0, size, size, radius);
                 ctx.fill();
@@ -150,11 +150,11 @@ async function main() {
                 const drawX = targetLeft + m.actualBoundingBoxLeft;
                 const drawY = targetTop + m.actualBoundingBoxAscent;
 
-                ctx.fillStyle = '#161410';
+                ctx.fillStyle = '#1d4d3b';
                 // Slight stroke boost for maximum clarity at low pixel sizes
                 if (size <= 48) {
                     ctx.lineWidth = 0.4 * (size / 32);
-                    ctx.strokeStyle = '#161410';
+                    ctx.strokeStyle = '#1d4d3b';
                     ctx.strokeText('S', drawX, drawY);
                 }
                 ctx.fillText('S', drawX, drawY);
@@ -208,12 +208,12 @@ async function main() {
       font-weight: 700;
       font-style: normal;
     }
-    .bg { fill: #f0efea; }
+    .bg { fill: #f4f1ea; }
     .letter {
       font-family: 'Newsreader24', 'Times New Roman', Georgia, serif;
       font-size: ${item512.fontSize}px;
       font-weight: 700;
-      fill: #161410;
+      fill: #1d4d3b;
     }
   </style>
   <rect width="512" height="512" rx="96" class="bg" />

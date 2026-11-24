@@ -97,7 +97,7 @@ describe('Contact form', () => {
         expect(fetchMock).not.toHaveBeenCalled();
     });
 
-    it('marks invalid fields for assistive tech', async () => {
+    it('marks invalid fields for assistive tech and clears the error on input', async () => {
         const user = userEvent.setup();
         render(<Contact />);
 
@@ -106,6 +106,10 @@ describe('Contact form', () => {
         const name = await screen.findByLabelText('Name');
         expect(name).toHaveAttribute('aria-invalid', 'true');
         expect(name).toHaveAttribute('aria-describedby', 'ed-name-error');
+
+        await user.type(name, 'Ada');
+        expect(name).toHaveAttribute('aria-invalid', 'false');
+        expect(screen.queryByText('Name is required')).not.toBeInTheDocument();
     });
 
     it('posts trimmed values and confirms on success', async () => {

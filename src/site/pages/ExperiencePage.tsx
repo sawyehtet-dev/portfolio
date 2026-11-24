@@ -50,12 +50,14 @@ export function ExperiencePage() {
             <h2 id="skills" className="ed-post-h2">
                 Skills
             </h2>
-            {SKILLS.map(group => (
-                <section className="ed-entry" key={group.category}>
-                    <h3 className="ed-entry-title">{group.category}</h3>
-                    <p>{group.tools.join(', ')}</p>
-                </section>
-            ))}
+            <div className="ed-skills-grid">
+                {SKILLS.map(group => (
+                    <section className="ed-entry" key={group.category}>
+                        <h3 className="ed-entry-title">{group.category}</h3>
+                        <p>{group.tools.join(', ')}</p>
+                    </section>
+                ))}
+            </div>
         </article>
     );
 }

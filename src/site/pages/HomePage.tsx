@@ -11,6 +11,7 @@ function ProjectList({ projects }: { projects: Project[] }) {
                 <li key={project.id}>
                     <a href={projectPath(project)}>{project.title}</a>{' '}
                     <span className="ed-nowrap">({project.year})</span>
+                    <span className="ed-index-dek">{project.subtitle}</span>
                 </li>
             ))}
         </ul>
@@ -27,15 +28,15 @@ export function HomePage() {
     return (
         <div className="ed-container">
             <div className="ed-bio">
-                <p>
+                <p className="ed-bio-lead">
                     I&apos;m {PROFILE.name}, a {PROFILE.role.toLowerCase()} in Singapore. I build
                     web apps and developer tools.
                 </p>
                 <p>
-                    I built Job Helper, a browser extension that tells job seekers in Singapore if
-                    they can get a LinkedIn job before they apply. I also built Tokey, which shows
-                    what each Claude Code prompt costs while it runs, and Mood Palette, which turns
-                    how you feel into colours and music.
+                    I built Mood Palette, which turns how you feel into colours and music. I also
+                    built Job Helper, a browser extension that tells job seekers in Singapore if
+                    they can get a LinkedIn job before they apply, and Tokey, which shows what each
+                    Claude Code prompt costs while it runs.
                 </p>
                 <p>
                     Before that, I interned at Singapore Polytechnic&apos;s Centre of Excellence in

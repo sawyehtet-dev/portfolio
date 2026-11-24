@@ -13,9 +13,10 @@ yarn-error.log*
 ehthumbs.db
 Thumbs.db
 
-# Editor files
+# Editor and local assistant files
 .vscode/settings.json
 .idea/
+.claude/
 *.swp
 *.swo
 *~

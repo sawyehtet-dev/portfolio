@@ -29,10 +29,15 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
     const ref = useRef<HTMLVideoElement>(null);
     const [isStarted, setStarted] = useState(false);
 
+    const startPlay = () => {
+        if (!isStarted) setStarted(true);
+    };
+
     // `src` only lands on the element in the same commit that sets isStarted, so
-    // play() has to wait for that commit rather than run inside the click.
+    // play() and focus() have to wait for that commit rather than run inside the click.
     useEffect(() => {
         if (!isStarted) return;
+        ref.current?.focus({ preventScroll: true });
         // Wrapped: older Safari (and jsdom) return undefined from play() rather
         // than a promise, so calling .catch() on it directly would throw.
         Promise.resolve(ref.current?.play()).catch(() => {
@@ -51,13 +56,15 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
                 preload="none"
                 aria-label={ariaLabel}
                 controls={isStarted}
+                tabIndex={isStarted ? 0 : undefined}
                 poster={poster}
+                onClick={!isStarted ? startPlay : undefined}
                 {...(isStarted ? { src } : {})}
             />
             {/* No aria-label: the visible text is the name, so "click Play
                 preview" works for voice control users (WCAG 2.5.3). */}
             {!isStarted && (
-                <button type="button" className="ed-video-play" onClick={() => setStarted(true)}>
+                <button type="button" className="ed-video-play" onClick={startPlay}>
                     <PlayIcon size={14} />
                     <span>Play preview</span>
                 </button>

@@ -11,15 +11,15 @@ interface State {
 // Editorial palette (mirrors src/site/editorial.css), inlined so the boundary
 // has no stylesheet dependency and renders correctly even if CSS failed to load.
 const LIGHT_PALETTE = {
-    paper: '#f0eee6',
-    ink: '#1f1e1d',
-    ink3: '#5e5d59',
+    paper: '#f4f1ea',
+    ink: '#191918',
+    ink3: '#5c5a54',
 };
 
 const DARK_PALETTE = {
-    paper: '#1f1e1d',
-    ink: '#f0eee6',
-    ink3: '#b0aea5',
+    paper: '#171716',
+    ink: '#efece4',
+    ink3: '#aba89e',
 };
 
 const SERIF =
@@ -70,6 +70,7 @@ export class ErrorBoundary extends Component<Props, State> {
                     color: palette.ink,
                     fontFamily: SERIF,
                     fontSize: '1.25rem',
+                    fontVariationSettings: "'opsz' 24",
                     lineHeight: 1.6,
                     padding: '0 20px',
                     boxSizing: 'border-box',
@@ -79,11 +80,10 @@ export class ErrorBoundary extends Component<Props, State> {
                     style={{
                         maxWidth: 620,
                         margin: '0 auto',
-                        paddingTop: 30,
                         paddingBottom: 40,
                     }}
                 >
-                    <header style={{ padding: '30px 0 35px' }}>
+                    <header style={{ padding: '16px 0' }}>
                         <a
                             href="/"
                             style={{

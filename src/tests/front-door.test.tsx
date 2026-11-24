@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import netlifyConfig from '../../netlify.toml?raw';
 import App from '../App';
-import { ROUTE_PATHS, matchRoute } from '../site/routes';
+import { ROUTE_PATHS, matchRoute, routeMeta } from '../site/routes';
 
 // Every page is its own prerendered HTML file and App reads the path once on
 // load. Worth guarding: each path in ROUTE_PATHS renders its page (the
@@ -57,6 +57,15 @@ describe('Pages', () => {
         }
         expect(matchRoute('/projects/tokey').page).toBe('project');
         expect(matchRoute('/projects/nope').page).toBe('not-found');
+    });
+
+    it('keeps prerendered titles and meta descriptions concise for search snippets', () => {
+        for (const path of ROUTE_PATHS) {
+            const meta = routeMeta(matchRoute(path));
+            if (!meta) continue;
+            expect(meta.title.length, path).toBeLessThanOrEqual(65);
+            expect(meta.description.length, path).toBeLessThanOrEqual(165);
+        }
     });
 
     // Netlify 301s /projects/x to /projects/x/, so a bare path in a link, the

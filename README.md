@@ -8,14 +8,16 @@ Live at [sawyehtet.com](https://sawyehtet.com), deployed on Netlify from `main`.
 
 A developer portfolio led by full-stack web applications and developer tooling, with earlier Unity VR work below. Fresh Singapore Polytechnic IT graduate.
 
-| Route            | What you get                                                                  |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `/`              | The index: a short bio, then lists of projects, experience, and contact links |
-| `/projects/<id>` | One page per project: title, demo video, how it was built, outcome, tools     |
-| `/experience`    | Work experience, education, and skills                                        |
-| `/contact`       | Email, social links, and the contact form                                     |
+| Route             | What you get                                                                  |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `/`               | The index: a short bio, then lists of projects, experience, and contact links |
+| `/projects/<id>`  | One page per project: title, demo video, how it was built, outcome, tools     |
+| `/blog/<slug>`    | Optional markdown posts from `content/posts/` (listed on home once added)     |
+| `/experience`     | Work experience, education, and skills                                        |
+| `/contact`        | Email, social links, and the contact form                                     |
+| `/privacy-policy` | Analytics, hosting, font loading, and contact data handling                   |
 
-One design language throughout: Newsreader at its 24pt optical size, a single 580px column of 20px text, ink on ivory (or ivory on slate in dark mode), and nothing else: no rules, cards, or shadows.
+One design language throughout: Newsreader at its 24pt optical size, a single 580px column of 20px text, warm carbon & deep pine on archival cream (or ivory & sage on obsidian in dark mode), and nothing else: no rules, cards, or shadows.
 
 ## Tech stack
 
@@ -23,27 +25,31 @@ One design language throughout: Newsreader at its 24pt optical size, a single 58
 - Vanilla CSS scoped under `.ed`; no CSS framework
 - No form library: the contact form is plain React state over native HTML constraints, posting to Formspree
 - Vitest + Testing Library; ESLint flat config + Prettier
-- Netlify for hosting, GitHub Actions for CI, CodeQL + Dependabot for scanning
+- Netlify for hosting, GitHub Actions for CI
 
 ## Project structure
 
 ```text
 portfolio/
 ├── src/
-│   ├── main.tsx                # createRoot + service-worker register/unregister
+│   ├── main.tsx                # hydrateRoot / createRoot + service-worker register/unregister
 │   ├── App.tsx                 # ErrorBoundary + the page for the current path
 │   ├── entry-server.tsx        # Build-time render of each page for the prerender
 │   ├── site/                   # The portfolio site
 │   │   ├── Site.tsx            # Layout and page switch
+│   │   ├── Nav.tsx             # Header wordmark and theme toggle
 │   │   ├── routes.ts           # The page list, path matching, per-page meta
-│   │   ├── pages/              # Home, Project, Experience, Contact
+│   │   ├── posts-markdown.ts   # Build-time markdown parser + Vite plugin
+│   │   ├── pages/              # Home, Project, Post, Experience, Contact, PrivacyPolicy
 │   │   ├── sections/           # Contact form, Footer
 │   │   └── editorial.css       # The whole design system, scoped under .ed
-│   ├── components/             # ErrorBoundary, LazyVideo
-│   ├── config/                 # editorial-data.ts, profile.ts
+│   ├── components/             # ErrorBoundary, LazyVideo, BackToTop, Icons
+│   ├── config/                 # editorial-data.ts, profile.ts, posts.ts
+│   ├── utils/                  # theme.ts
 │   └── tests/                  # Vitest suites
-├── scripts/                    # Build-time generators (SSR prerender + sitemap, OG image)
-├── public/                     # Static assets, fonts, resume PDF, sw.js
+├── scripts/                    # Build-time generators (SSR prerender + sitemap, OG image, favicons, résumé)
+├── assets-src/fonts/           # Local Newsreader font files used by generation scripts only
+├── public/                     # Static assets, media previews, resume PDF, sw.js
 └── netlify.toml                # Headers, redirects, build config
 ```
 
@@ -98,7 +104,7 @@ The entire design system is `src/site/editorial.css`, scoped under `.ed` and sel
 The visual design follows [darioamodei.com](https://www.darioamodei.com) closely, and the site footer says so.
 
 - **From darioamodei.com, measured from the live site:** Newsreader at its 24pt optical size for every element, the type scale (20/32 body, 28.8px name, 24px and 32px headings, 62px page titles), the 580px text column, the ivory and slate colour values, underlined ink links, the 40x20 theme switch, and the home page as a bio followed by plain lists of links.
-- **Built here:** all of the code (his site is not open source; nothing was copied from it), the per-project pages with captioned, click-to-play demo videos that run wider than the text, the experience and contact pages, the contact form, build-time prerendering of every page with its own title and social preview tags, the sitemap, and the dark-mode handling that avoids a flash on load.
+- **Built here:** all of the code (his site is not open source; nothing was copied from it), the per-project pages with click-to-play demo videos aligned to the text column, the experience, contact, blog, and privacy pages, the contact form, build-time prerendering of every page with its own title and social preview tags, the sitemap, and the dark-mode handling that avoids a flash on load.
 
 ## Security
 
@@ -106,7 +112,7 @@ The visual design follows [darioamodei.com](https://www.darioamodei.com) closely
 - **CSP `style-src 'unsafe-inline'`**: required by React inline `style` props. An accepted trade-off.
 - **Contact form**: an off-screen honeypot field plus client-side validation on the trimmed values, backed by the native HTML constraints on each input. Submissions go through Formspree.
 - **External links**: all `target="_blank"` links use `rel="noopener noreferrer"`.
-- **Dependencies**: Dependabot security updates open a PR only when an advisory affects a dependency. CodeQL scans JavaScript/TypeScript on every push to `main`.
+- **Dependencies**: `npm run audit` (`scripts/audit-ci.mjs`) gates CI on high and critical advisories.
 
 ## OG image
 

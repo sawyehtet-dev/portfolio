@@ -4,16 +4,9 @@
 
 ## Current architecture (read first)
 
-This is a **small multi-page portfolio** modelled on darioamodei.com, with values measured
-from the live site: Newsreader pinned to its 24pt optical size for every element, one
-580px column of 20/32 text in full ink, headings close to body size (name 28.8px in the
-header, index headings 24px, page titles 62px / 48px on phones, page section headings
-32px, weight 600-700), meta lines at 18px in slate light, links underlined in the text
-colour. No rules, cards, shadows, pills, monospace or nav bar: whitespace separates.
-Ivory light theme, slate dark theme, a 40x20 pill switch between them. Everything lives
-in `src/site/`.
+This is a **small multi-page portfolio** rooted in editorial book typography (originally inspired by darioamodei.com): Newsreader pinned to its 24pt optical size for every element, one 580px column of 20/32 text in warm carbon ink, headings close to body size (name 28.8px in the header, index headings 25px, page titles 62px / 48px on phones, page section headings 32px, weight 600-700), meta lines at 18px in warm stone, and links underlined in muted stone shifting to deep pine/sage on hover. No rules, cards, shadows, pills, monospace or nav bar: whitespace separates. Archival cream light theme, obsidian dark theme, a 40x20 pill switch between them. Everything lives in `src/site/`.
 
-- **Home (`/`)** is his index: a short first-person bio with inline links, then plain bulleted lists:
+- **Home (`/`)** is his index: a short first-person bio, then plain bulleted lists:
   Projects (full-stack and tooling), Earlier VR work, Experience, Contact.
 - **`/projects/<id>`** is one page per project, set like his essays: big title, italic
   subtitle, meta line, links, external links marked with a raised arrow (underline on hover only), the demo video as a figure aligned with the text column, no caption, then How I built
@@ -53,8 +46,8 @@ This site positions Saw Ye Htet as a **Software Engineer focused on full-stack w
 | Routing   | None - static pages                          | -       | `src/site/routes.ts` maps the path once on load; links are full page loads. 301s and 404 live in Netlify |
 | Forms     | None - plain React state                     | -       | The `/contact` form validates in ~20 lines against HTML constraints. No heavy third-party libraries      |
 | Fonts     | Newsreader variable serif (Google Fonts CDN) | -       | Stylesheet in `index.html`; system serif/mono fallbacks. External request by design                      |
-| Testing   | Vitest + Testing Library + jsdom             | 4 / 16  | `vmForks` pool, globals enabled                                                                          |
-| Linting   | ESLint flat config + Prettier                | 9 / 3   | 4-space indent, single quotes, trailing comma es5                                                        |
+| Testing   | Vitest + Testing Library + jsdom             | 5 / 16  | `vmForks` pool, globals enabled                                                                          |
+| Linting   | ESLint flat config + Prettier                | 10 / 3  | 4-space indent, single quotes, trailing comma es5                                                        |
 | Analytics | Plausible                                    | -       | Script tag in index.html, domain `sawyehtet.com`                                                         |
 | Deploy    | Netlify                                      | -       | Build: `npm run build`, publish: `dist/`; 301s, no SPA catch-all; SSR prerender + sitemap at build       |
 | PWA       | Service worker (`public/sw.js`) + manifest   | -       | Per-build cache version (`__BUILD_HASH__`); registered in `main.tsx` (prod) / unregistered (dev)         |
@@ -63,7 +56,7 @@ This site positions Saw Ye Htet as a **Software Engineer focused on full-stack w
 
 ```
 index.html                       <- Vite HTML entry, loads /src/main.tsx
-  └─ src/main.tsx                <- ReactDOM.createRoot; registers the service worker
+  └─ src/main.tsx                <- hydrateRoot (prerendered) / createRoot (dev); registers the service worker
        └─ src/App.tsx            <- ErrorBoundary + Site(matchRoute(location.pathname))
             └─ Site              <- src/site/Site.tsx: Nav + the page + Footer
 

@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
 
 const MESSAGE_MAX = 2000;
@@ -38,6 +38,17 @@ function validate({ name, email, message }: Values): Errors {
     return errors;
 }
 
+function clearFieldError(prev: Errors, field: Field): Errors {
+    switch (field) {
+        case 'name':
+            return prev.name ? { ...prev, name: undefined } : prev;
+        case 'email':
+            return prev.email ? { ...prev, email: undefined } : prev;
+        case 'message':
+            return prev.message ? { ...prev, message: undefined } : prev;
+    }
+}
+
 export function Contact() {
     const [values, setValues] = useState<Values>(EMPTY);
     const [errors, setErrors] = useState<Errors>({});
@@ -46,10 +57,18 @@ export function Contact() {
     const [copied, setCopied] = useState(false);
     const [copyFailed, setCopyFailed] = useState(false);
     const honeypotRef = useRef<HTMLInputElement>(null);
+    const copyTimerRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+        };
+    }, []);
 
     const set = (field: Field) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { value } = event.target;
         setValues(prev => ({ ...prev, [field]: value }));
+        setErrors(prev => clearFieldError(prev, field));
     };
 
     const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -93,6 +112,14 @@ export function Contact() {
         }
     };
 
+    const scheduleCopyReset = (reset: () => void, ms: number) => {
+        if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = window.setTimeout(() => {
+            copyTimerRef.current = null;
+            reset();
+        }, ms);
+    };
+
     const copyEmail = async () => {
         try {
             if (!navigator?.clipboard?.writeText) {
@@ -101,11 +128,11 @@ export function Contact() {
             await navigator.clipboard.writeText(PROFILE.email);
             setCopied(true);
             setCopyFailed(false);
-            window.setTimeout(() => setCopied(false), 1800);
+            scheduleCopyReset(() => setCopied(false), 1800);
         } catch {
             setCopyFailed(true);
             setCopied(false);
-            window.setTimeout(() => setCopyFailed(false), 2000);
+            scheduleCopyReset(() => setCopyFailed(false), 2000);
         }
     };
 
@@ -118,7 +145,7 @@ export function Contact() {
 
     return (
         <div className="ed-contact-grid">
-            <div className="ed-contact-info">
+            <div>
                 <p className="ed-contact-lead">
                     Email is the best way to reach me:{' '}
                     <span className="ed-contact-target">

@@ -39,7 +39,8 @@ const devCspPlugin = () => ({
     },
 });
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
+    publicDir: isSsrBuild ? false : 'public',
     plugins: [
         react(),
         postsPlugin(),
@@ -47,6 +48,7 @@ export default defineConfig({
         {
             name: 'inject-sw-cache-version',
             closeBundle() {
+                if (isSsrBuild) return;
                 const swPath = path.resolve(__dirname, 'dist/sw.js');
                 try {
                     const content = readFileSync(swPath, 'utf-8');
@@ -82,4 +84,4 @@ export default defineConfig({
         },
     },
     server: { port: 3000, open: true },
-});
+}));

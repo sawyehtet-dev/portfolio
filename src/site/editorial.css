@@ -11,30 +11,32 @@ html:has(.ed) {
     scroll-behavior: smooth;
 }
 
-/* ---- palette tokens: light theme (Dario's swatches) ---- */
+/* ---- palette tokens: light theme (Archival Cream & Pine) ---- */
 :root {
-    --paper: #f0eee6; /* ivory medium */
-    --paper-card: #faf9f5; /* ivory light: inputs, switch track */
-    --paper-subtle: #e8e6dc; /* ivory dark: video placeholder */
-    --ink: #1f1e1d; /* slate dark: all text */
-    --ink-3: #5e5d59; /* slate light: dates, meta, link hover */
-    --line: #d1cfc5; /* cloud light */
-    --line-dark: #87867f; /* form field edges: 3:1 on paper and paper-card (WCAG 1.4.11) */
-    --selection-bg: rgba(31, 30, 29, 0.15);
+    --paper: #f4f1ea; /* archival cream */
+    --paper-card: #fbfaf6; /* light cream: inputs, switch track */
+    --paper-subtle: #eae6dc; /* stone cream: video placeholder */
+    --ink: #191918; /* warm carbon: all primary text */
+    --ink-3: #5c5a54; /* warm stone: dates, meta, secondary lines */
+    --accent: #1d4d3b; /* deep pine: link hover, focus, active states */
+    --line: #d6d2c7; /* warm hairline */
+    --line-dark: #858279; /* form field edges: >3.4:1 on paper and paper-card (WCAG 1.4.11) */
+    --selection-bg: rgba(29, 77, 59, 0.14);
     color-scheme: light;
 }
 
-/* ---- palette tokens: dark theme (darioamodei.com inverted mode) ---- */
+/* ---- palette tokens: dark theme (Obsidian & Sage) ---- */
 :root[data-theme='dark'],
 .ed[data-theme='dark'] {
-    --paper: #1f1e1d;
-    --paper-card: #2b2a28;
-    --paper-subtle: #302f2b;
-    --ink: #f0eee6;
-    --ink-3: #b0aea5;
-    --line: #3d3d3a;
-    --line-dark: #7a7973; /* 3:1 on paper and paper-card */
-    --selection-bg: rgba(240, 238, 230, 0.25);
+    --paper: #171716;
+    --paper-card: #222220;
+    --paper-subtle: #282724;
+    --ink: #efece4;
+    --ink-3: #aba89e;
+    --accent: #7ec4a3;
+    --line: #353431;
+    --line-dark: #77756e; /* >3.4:1 on paper and paper-card */
+    --selection-bg: rgba(126, 196, 163, 0.22);
     color-scheme: dark;
 }
 
@@ -142,21 +144,25 @@ body:has(.ed) {
     color: inherit;
 }
 
-/* Links: underlined in the text colour itself, lightening on hover. */
+/* Links: underlined in muted stone at rest, shifting cleanly to accent on hover. */
 .ed a {
     color: var(--ink);
     text-decoration: underline;
+    text-decoration-color: var(--line-dark);
     text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
-    transition: color 0.2s linear;
+    text-underline-offset: 3px;
+    transition:
+        color 0.18s ease,
+        text-decoration-color 0.18s ease;
 }
 .ed a:hover {
-    color: var(--ink-3);
+    color: var(--accent);
+    text-decoration-color: var(--accent);
 }
 
 .ed a:focus-visible,
 .ed button:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
@@ -180,8 +186,8 @@ body:has(.ed) {
     background: var(--paper);
     /* Installed on iOS, the black-translucent status bar overlays the page;
        the inset keeps the header below it. 0 in a normal browser tab. */
-    padding-top: calc(16px + env(safe-area-inset-top, 0px));
-    padding-bottom: 16px;
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    padding-bottom: 20px;
     transition:
         background-color 0.2s ease,
         color 0.2s ease;
@@ -191,6 +197,13 @@ body:has(.ed) {
     .ed-nav {
         position: sticky;
         top: 0;
+        padding-top: calc(14px + env(safe-area-inset-top, 0px));
+        padding-bottom: 14px;
+    }
+
+    /* Keep anchor targets clear of the sticky header on phones and tablets. */
+    .ed [id] {
+        scroll-margin-top: 84px;
     }
 }
 
@@ -204,6 +217,7 @@ body:has(.ed) {
 .ed-wordmark {
     font-size: 1.44em;
     font-weight: 600;
+    letter-spacing: -0.015em;
     line-height: 1;
     white-space: nowrap;
 }
@@ -212,6 +226,9 @@ body:has(.ed) {
 }
 .ed-wordmark a:hover {
     color: var(--ink);
+}
+.ed-wordmark-link a:hover {
+    color: var(--accent);
 }
 
 @media (max-width: 480px) {
@@ -245,9 +262,13 @@ body:has(.ed) {
     top: 12px;
     width: 40px;
     height: 20px;
-    border: 1px solid var(--ink);
+    border: 1px solid var(--line-dark);
     border-radius: 2rem;
     background: var(--paper-card);
+    transition: border-color 0.18s ease;
+}
+.ed-theme-toggle:hover::before {
+    border-color: var(--accent);
 }
 .ed-theme-toggle::after {
     content: '';
@@ -257,28 +278,58 @@ body:has(.ed) {
     width: 14px;
     height: 14px;
     border-radius: 50%;
+    border: 1px solid transparent;
     background: var(--ink);
-    transition: transform 0.2s ease;
+    transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.18s ease;
+}
+.ed-theme-toggle:hover::after {
+    background: var(--accent);
+}
+.ed-theme-toggle:active::after {
+    transform: scale(0.9);
 }
 :root[data-theme='dark'] .ed-theme-toggle::after,
 .ed[data-theme='dark'] .ed-theme-toggle::after {
     transform: translateX(20px);
 }
+:root[data-theme='dark'] .ed-theme-toggle:active::after,
+.ed[data-theme='dark'] .ed-theme-toggle:active::after {
+    transform: translateX(20px) scale(0.9);
+}
 
 /* ============================================================
-   HOME: the bio, then plain lists of links (his index)
+   HOME: lead intro, then scannable lists of links
    ============================================================ */
+.ed-bio {
+    margin-top: 0.75rem;
+}
+.ed-bio-lead {
+    font-size: 1.12em;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+}
 .ed-bio p + p {
     margin-top: 20px;
 }
 
 .ed-index-section {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
 }
 
 .ed-index-heading {
-    font-size: 1.2em;
-    margin-bottom: 16px;
+    font-size: 1.25em;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+}
+
+.ed-index-dek {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.9em;
+    color: var(--ink-3);
+    line-height: 1.45;
 }
 
 /* Keeps a date range like "2023 – 2026" from splitting at the dash. */
@@ -315,14 +366,16 @@ body:has(.ed) {
 .ed-post-title {
     font-size: 3.1em;
     font-weight: 700;
-    line-height: 1.1;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
     overflow-wrap: break-word;
 }
 
 .ed-post-subtitle {
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 1.1em;
     font-style: italic;
+    color: var(--ink);
 }
 
 /* His "October 2024" line: role and context, quiet. */
@@ -331,14 +384,15 @@ body:has(.ed) {
     color: var(--ink-3);
 }
 .ed-post-head .ed-post-meta {
-    margin-top: 28px;
+    margin-top: 24px;
 }
 
 .ed-post-links {
     display: flex;
     flex-wrap: wrap;
     column-gap: 28px;
-    margin-top: 8px;
+    row-gap: 6px;
+    margin-top: 10px;
 }
 /* No underline at rest: the raised arrow says "this leaves the site", and the
    underline comes back on hover. Specific enough to keep baseline alignment
@@ -350,13 +404,18 @@ body:has(.ed) {
     text-decoration: none;
 }
 .ed .ed-post-links a:hover {
-    color: var(--ink);
+    color: var(--accent);
     text-decoration: underline;
+    text-decoration-color: var(--accent);
 }
 .ed-icon-external {
     flex: none;
     position: relative;
     top: -0.32em;
+    transition: transform 0.18s ease;
+}
+.ed .ed-post-links a:hover .ed-icon-external {
+    transform: translate(1.5px, -1.5px);
 }
 
 .ed-post-note {
@@ -389,6 +448,9 @@ body:has(.ed) {
 }
 .ed-post-foot p + p {
     margin-top: 8px;
+}
+.ed-foot-label {
+    color: var(--ink-3);
 }
 
 /* ============================================================
@@ -438,6 +500,36 @@ body:has(.ed) {
     font-size: 1em;
 }
 
+.ed-prose :not(pre) > code {
+    padding: 1px 5px;
+    background: var(--paper-card);
+    border-radius: 3px;
+}
+
+.ed-prose hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: 2.5rem;
+}
+
+.ed-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.ed-prose th,
+.ed-prose td {
+    padding: 8px 12px 8px 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+}
+
+.ed-prose th {
+    font-weight: 600;
+}
+
 .ed-prose img {
     display: block;
     max-width: 100%;
@@ -468,6 +560,21 @@ body:has(.ed) {
     margin-bottom: 16px;
 }
 
+.ed-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+}
+.ed-skills-grid .ed-entry + .ed-entry {
+    margin-top: 0;
+}
+@media (max-width: 560px) {
+    .ed-skills-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+}
+
 /* ============================================================
    DEMO VIDEO
    ============================================================ */
@@ -481,6 +588,7 @@ body:has(.ed) {
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: border-color 0.2s ease;
 }
 
 /* Sits over the poster until the visitor starts the clip; after that the
@@ -493,21 +601,34 @@ body:has(.ed) {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 6px 16px;
+    padding: 7px 18px;
     border: 1px solid var(--ink);
     border-radius: 2rem;
-    /* paper-card, not paper: on paper the pill reads as a hole in the poster */
-    background: var(--paper-card);
+    background: color-mix(in srgb, var(--paper-card) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: var(--ink);
     font-size: 0.9em;
     cursor: pointer;
     transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
 }
 
-.ed-video-play:hover {
-    background: var(--ink);
+.ed-case-media:has(.ed-video-play) {
+    cursor: pointer;
+}
+
+.ed-case-media:has(.ed-video-play):hover {
+    border-color: var(--line-dark);
+}
+
+.ed-video-play:hover,
+.ed-case-media:hover .ed-video-play {
+    background: var(--accent);
+    border-color: var(--accent);
     color: var(--paper);
 }
 
@@ -588,10 +709,11 @@ body:has(.ed) {
     transition: color 0.15s ease;
 }
 .ed-copy-btn:hover {
-    color: var(--ink);
+    color: var(--accent);
 }
 .ed-copy-btn.is-copied {
-    color: var(--ink);
+    color: var(--accent);
+    font-weight: 500;
 }
 
 /* Contact Form */
@@ -639,9 +761,21 @@ body:has(.ed) {
 }
 .ed-input:focus,
 .ed-textarea:focus {
-    outline: none;
-    border-color: var(--ink);
-    box-shadow: 0 0 0 1px var(--ink);
+    outline: 2px solid transparent;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+}
+
+.ed-field.has-error .ed-input,
+.ed-field.has-error .ed-textarea {
+    border-color: #b91c1c;
+}
+
+:root[data-theme='dark'] .ed-field.has-error .ed-input,
+:root[data-theme='dark'] .ed-field.has-error .ed-textarea,
+.ed[data-theme='dark'] .ed-field.has-error .ed-input,
+.ed[data-theme='dark'] .ed-field.has-error .ed-textarea {
+    border-color: #f87171;
 }
 
 .ed-textarea {
@@ -666,11 +800,17 @@ body:has(.ed) {
     border: 1px solid var(--ink);
     border-radius: 4px;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.12s ease;
 }
 .ed-btn:hover {
-    background: var(--ink-3);
-    border-color: var(--ink-3);
+    background: var(--accent);
+    border-color: var(--accent);
+}
+.ed-btn:active:not(:disabled) {
+    transform: translateY(1px);
 }
 .ed-btn:disabled {
     opacity: 0.6;
@@ -739,10 +879,12 @@ body:has(.ed) {
 
 .ed .ed-footer a {
     color: var(--ink-3);
+    text-decoration-color: var(--line);
 }
 
 .ed .ed-footer a:hover {
-    color: var(--ink);
+    color: var(--accent);
+    text-decoration-color: var(--accent);
 }
 
 .ed-footer-center {
@@ -769,13 +911,17 @@ body:has(.ed) {
     font-size: 0.9em;
     color: var(--ink-3);
     text-decoration: underline;
+    text-decoration-color: var(--line);
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
-    transition: color 0.15s ease;
+    transition:
+        color 0.15s ease,
+        text-decoration-color 0.15s ease;
 }
 
 .ed-back-to-top a:hover {
-    color: var(--ink);
+    color: var(--accent);
+    text-decoration-color: var(--accent);
 }
 
 /* Touch screens: lift standalone controls to the 44px minimum tap target */

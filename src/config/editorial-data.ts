@@ -156,6 +156,7 @@ export const PROJECTS: Project[] = [
         outcome:
             'It holds a steady 72 FPS on the headset with hand tracking and Bluetooth haptics running together, and hand interactions stay responsive.',
         videoPreview: '/images/projects/jewelry-robbery-preview.mp4',
+        videoAspect: '776 / 364',
         links: [
             {
                 label: 'View on GitHub',

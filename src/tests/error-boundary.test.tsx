@@ -50,7 +50,7 @@ describe('ErrorBoundary', () => {
         );
 
         const overlay = container.firstChild as HTMLElement;
-        expect(overlay).toHaveStyle({ background: '#1f1e1d', color: '#f0eee6' });
+        expect(overlay).toHaveStyle({ background: '#171716', color: '#efece4' });
         expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
         document.documentElement.removeAttribute('data-theme');
     });

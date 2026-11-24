@@ -4,30 +4,30 @@
     "description": "Portfolio of Saw Ye Htet, Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#f0eee6",
-    "theme_color": "#f0eee6",
+    "background_color": "#f4f1ea",
+    "theme_color": "#f4f1ea",
     "orientation": "any",
     "icons": [
         {
-            "src": "/assets/icon-192.png?v=3",
+            "src": "/assets/icon-192.png?v=4",
             "sizes": "192x192",
             "type": "image/png",
             "purpose": "any"
         },
         {
-            "src": "/assets/icon-maskable-192.png?v=3",
+            "src": "/assets/icon-maskable-192.png?v=4",
             "sizes": "192x192",
             "type": "image/png",
             "purpose": "maskable"
         },
         {
-            "src": "/assets/icon-512.png?v=3",
+            "src": "/assets/icon-512.png?v=4",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "any"
         },
         {
-            "src": "/assets/icon-maskable-512.png?v=3",
+            "src": "/assets/icon-maskable-512.png?v=4",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"
