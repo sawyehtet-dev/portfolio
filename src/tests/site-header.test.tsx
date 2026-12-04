@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import App from '../App';
 
 const visit = (path: string) => {
@@ -65,21 +65,7 @@ describe('Editorial Header & Clean Reading Layout', () => {
     });
 });
 
-describe('Back to Top & Privacy Policy', () => {
-    it('renders Back to top link on project pages that scrolls to top on click', () => {
-        const scrollToSpy = vi.fn();
-        window.scrollTo = scrollToSpy;
-
-        visit('/projects/mood-palette/');
-
-        const backToTop = screen.getByRole('link', { name: 'Back to top' });
-        expect(backToTop).toBeInTheDocument();
-        expect(backToTop).toHaveAttribute('href', '#top');
-
-        fireEvent.click(backToTop);
-        expect(scrollToSpy).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
-    });
-
+describe('Privacy Policy', () => {
     it('leaves the Privacy policy link off the home page, like darioamodei.com', () => {
         visit('/');
         expect(screen.queryByRole('link', { name: 'Privacy policy' })).not.toBeInTheDocument();

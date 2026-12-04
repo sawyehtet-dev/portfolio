@@ -10,18 +10,17 @@ This is a **small multi-page portfolio** rooted in editorial book typography (or
   Projects (full-stack and tooling), Earlier VR work, Experience, Contact.
 - **`/projects/<id>`** is one page per project, set like his essays: big title, italic
   subtitle, meta line, links, external links marked with a raised arrow (underline on hover only), the demo video as a figure aligned with the text column, no caption, then How I built
-  it / Outcome / Built with, and Previous project / Next project / All projects at the foot (both wrap around the list).
+  it / Outcome / Built with, and Previous project / Next project / All projects at the foot (prev/next wrap around the list).
 - **`/blog/<slug>`** is one page per blog post, set like a project page (title, optional italic subtitle, date as the meta line, prose). Each post is a markdown file in `content/posts/`. Home lists posts under a "Blog" heading between Earlier VR work and Experience; the heading is hidden while there are no posts. There is no `/blog/` index page: home is the index.
 - **`/experience`** (work, education, skills) and **`/contact`** (email, socials, form).
-- The header is a top bar with the name (links to `/`; the h1 on home only) and the theme switch (relative on desktop, sticky on mobile/tablet <= 991px like darioamodei.com). The home footer carries only the design credit (no Privacy policy link, like darioamodei.com); other pages feature a centered Privacy policy footer, with a "Back to top" link concluding project case studies.
+- The header is a top bar with the name (links to `/`; the h1 on home only) and the theme switch (relative on desktop, sticky on mobile/tablet <= 991px like darioamodei.com). The home footer carries only the design credit (no Privacy policy link, like darioamodei.com); other pages feature a centered Privacy policy footer.
 - No client router: every page is its own prerendered HTML file and links are full page loads.
 - Legacy routes (`/work`, `/writing`, `/writing/*`, `/blog`, `/blog/*`) 301-redirect to `/` at the CDN. The `/blog/*` rule is not forced, so a real post file at `/blog/<slug>/` wins over it; never add `force = true` there.
 - Unmatched paths get the static `404.html` (real 404 status), not a client-rendered page.
 
 Styles live in `src/site/editorial.css` (scoped under `.ed`, self-contained: it declares
-its own CSS custom-property tokens and depends on no token system). Fonts load from
-Google Fonts in `index.html` (Newsreader variable font); there are no local `@font-face`
-declarations anywhere in the app. Portfolio content comes from
+its own CSS custom-property tokens and `@font-face` rules for the self-hosted
+Newsreader variable fonts in `public/fonts/`). Portfolio content comes from
 `src/config/editorial-data.ts` + `src/config/profile.ts`.
 
 ## Positioning (content rule - do not drift)
@@ -37,26 +36,26 @@ This site positions Saw Ye Htet as a **Software Engineer focused on full-stack w
 
 ## Stack & Key Dependencies
 
-| Layer     | Technology                                   | Version | Notes                                                                                                    |
-| --------- | -------------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| Framework | React                                        | 19      | StrictMode enabled                                                                                       |
-| Language  | TypeScript                                   | 6       | Strict, `noEmit`, bundler module resolution                                                              |
-| Bundler   | Vite                                         | 8       | Dev on `:3000`, builds to `dist/`                                                                        |
-| Styling   | Vanilla CSS                                  | -       | `src/site/editorial.css`, scoped under `.ed`. No Tailwind, no CSS-in-JS                                  |
-| Routing   | None - static pages                          | -       | `src/site/routes.ts` maps the path once on load; links are full page loads. 301s and 404 live in Netlify |
-| Forms     | None - plain React state                     | -       | The `/contact` form validates in ~20 lines against HTML constraints. No heavy third-party libraries      |
-| Fonts     | Newsreader variable serif (Google Fonts CDN) | -       | Stylesheet in `index.html`; system serif/mono fallbacks. External request by design                      |
-| Testing   | Vitest + Testing Library + jsdom             | 5 / 16  | `vmForks` pool, globals enabled                                                                          |
-| Linting   | ESLint flat config + Prettier                | 10 / 3  | 4-space indent, single quotes, trailing comma es5                                                        |
-| Analytics | Plausible                                    | -       | Script tag in index.html, domain `sawyehtet.com`                                                         |
-| Deploy    | Netlify                                      | -       | Build: `npm run build`, publish: `dist/`; 301s, no SPA catch-all; SSR prerender + sitemap at build       |
-| PWA       | Service worker (`public/sw.js`) + manifest   | -       | Per-build cache version (`__BUILD_HASH__`); registered in `main.tsx` (prod) / unregistered (dev)         |
+| Layer     | Technology                                 | Version | Notes                                                                                                    |
+| --------- | ------------------------------------------ | ------- | -------------------------------------------------------------------------------------------------------- |
+| Framework | React                                      | 19      | StrictMode enabled                                                                                       |
+| Language  | TypeScript                                 | 6       | Strict, `noEmit`, bundler module resolution                                                              |
+| Bundler   | Vite                                       | 8       | Dev on `:3000`, builds to `dist/`                                                                        |
+| Styling   | Vanilla CSS                                | -       | `src/site/editorial.css`, scoped under `.ed`. No Tailwind, no CSS-in-JS                                  |
+| Routing   | None - static pages                        | -       | `src/site/routes.ts` maps the path once on load; links are full page loads. 301s and 404 live in Netlify |
+| Forms     | None - plain React state                   | -       | The `/contact` form validates in ~20 lines against HTML constraints. No heavy third-party libraries      |
+| Fonts     | Newsreader variable serif (self-hosted)    | -       | Latin WOFF2 files in `public/fonts/`; `@font-face` in `editorial.css`, preload in `index.html`           |
+| Testing   | Vitest + Testing Library + jsdom           | 5 / 16  | `vmForks` pool, globals enabled                                                                          |
+| Linting   | ESLint flat config + Prettier              | 10 / 3  | 4-space indent, single quotes, trailing comma es5                                                        |
+| Analytics | Plausible                                  | -       | Script tag in index.html, domain `sawyehtet.com`                                                         |
+| Deploy    | Netlify                                    | -       | Build: `npm run build`, publish: `dist/`; 301s, no SPA catch-all; SSR prerender + sitemap at build       |
+| PWA       | Service worker (`public/sw.js`) + manifest | -       | Per-build cache version (`__BUILD_HASH__`); registered in `main.tsx` (prod) / unregistered (dev)         |
 
 ## Entry Point & Routing
 
 ```
 index.html                       <- Vite HTML entry, loads /src/main.tsx
-  └─ src/main.tsx                <- hydrateRoot (prerendered) / createRoot (dev); registers the service worker
+  └─ src/main.tsx                <- runs enhance.ts on static pages; dynamically loads client-app.tsx (React) on /contact/ & dev
        └─ src/App.tsx            <- ErrorBoundary + Site(matchRoute(location.pathname))
             └─ Site              <- src/site/Site.tsx: Nav + the page + Footer
 
@@ -78,12 +77,14 @@ Everything else is CDN-level (netlify.toml):
 
 ```
 src/
-  main.tsx               <- createRoot, SW register/unregister, axe in dev
+  main.tsx               <- lightweight progressive-enhancement entry; lazy-loads React for /contact/ and dev, registers SW
+  client-app.tsx         <- hydrateRoot / createRoot + axe in dev
   App.tsx                <- ErrorBoundary + Site for the current path (no router, no providers)
   entry-server.tsx       <- render(path) + ROUTE_PATHS for the build-time prerender
   site/                  <- THE SITE
     Site.tsx             <- layout (Nav, main, Footer on home) and the page switch
-    routes.ts            <- ROUTE_PATHS, matchRoute, routeMeta (per-page title/description)
+    enhance.ts           <- vanilla theme switch & LazyVideo progressive enhancement for static pages
+    routes.ts            <- ROUTE_PATHS, matchRoute, routeMeta (per-page title/description/JSON-LD)
     posts-markdown.ts    <- build-time only: parsePost (markdown + header -> Post) and the Vite plugin
     Nav.tsx              <- header: the name (h1 on home only) and the theme switch
     pages/               <- HomePage, ProjectPage, PostPage, ExperiencePage, ContactPage
@@ -97,7 +98,6 @@ src/
   components/
     ErrorBoundary.tsx    <- generic error boundary, wraps Site in App
     LazyVideo.tsx        <- click-to-play demo video; poster ships in the prerendered HTML
-    BackToTop.tsx        <- centred link closing project and post pages
   tests/                 <- Vitest test suites
 ```
 
@@ -152,7 +152,7 @@ npm run preview          # Serve dist/ locally
 npm run build:ssr        # Compile src/entry-server.tsx -> dist-ssr/ (runs in build)
 npm run prerender        # Bake every page into dist/<path>/index.html + dist/sitemap.xml (runs in build)
 npm run generate:og      # Puppeteer script to regenerate the OG preview image
-python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal and public PDFs
+python3 scripts/generate_resume.py  # Export the résumé DOCX to personal/public PDFs (or: uv run scripts/generate_resume.py)
 ```
 
 ## Tests
@@ -171,8 +171,8 @@ python3 scripts/generate_resume.py  # Export the résumé DOCX to the personal a
 
 1. **No em dashes anywhere** in the project - use a standard hyphen, en dash, colon, or pipe.
 2. **`editorial.css` is the whole design system** - scoped `.ed`, self-contained, declares its own tokens; no `@font-face`.
-3. **Contact form** - plain `useState` plus a ~20-line `validate()`, POSTing to Formspree via native `fetch()`. Includes an off-screen honeypot (`website_url`).
-4. **Fonts** - Newsreader loads from Google Fonts; nothing is self-hosted. The URL asks for exactly what `editorial.css` uses (`opsz` 24, weights 400-700): widening it to the full axis ranges doubles the download for the same rendering. `assets-src/fonts/` holds fonts used ONLY by generation scripts (favicons use Newsreader24pt-Bold, the OG image embeds the Newsreader24pt-Variable roman and italic files as base64), with the Newsreader OFL licence alongside.
+3. **Contact form** - plain `useState` plus a ~20-line `validate()`, POSTing to Formspree via native `fetch()` with a 15 s abort timeout. Includes an off-screen honeypot (`_gotcha`).
+4. **Fonts** - Newsreader variable WOFF2 files (Latin subset, `opsz` 24, weights 400-700) are self-hosted in `public/fonts/` with `@font-face` in `editorial.css` and `404.html` and preloaded in `index.html`. `assets-src/fonts/` holds the bold files used ONLY by favicon generation (`Newsreader24pt-Bold.woff2`, `Newsreader24pt-Bold-S.woff2`), with the Newsreader OFL licence alongside.
 5. **One 404, and it is `404.html`** - static, JS-free, self-contained styles (same pattern as `offline.html`). Both copy the site's tokens and layout (name header, page title, body text) rather than having a look of their own.
 6. **`google0e39a960e13ab711.html`** - Google Search Console verification. Do not delete.
 7. **No pre-React splash in `index.html`.** `scripts/prerender.mjs` bakes each real page into `#root`.

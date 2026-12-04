@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["python-docx"]
+# ///
 """
 Export the resume to PDF, in two copies.
 
@@ -6,6 +10,7 @@ Source of truth: ~/Downloads/My Personal Stuff/Saw_Ye_Htet_Resume.docx. Edit tha
 file by hand in Word or LibreOffice, then run:
 
     python3 scripts/generate_resume.py
+    # or: uv run scripts/generate_resume.py
 
 It writes:
   - Saw_Ye_Htet_Resume.pdf next to the DOCX: the copy to email, phone included.

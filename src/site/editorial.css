@@ -6,6 +6,22 @@
    No rules, cards, shadows, pills or display type; whitespace separates.
    ============================================================ */
 
+@font-face {
+    font-family: 'Newsreader';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/Newsreader24pt-Variable.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Newsreader';
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/Newsreader24pt-Variable-Italic.woff2') format('woff2');
+}
+
 html:has(.ed) {
     overflow-y: auto;
     scroll-behavior: smooth;
@@ -26,8 +42,7 @@ html:has(.ed) {
 }
 
 /* ---- palette tokens: dark theme (Obsidian & Sage) ---- */
-:root[data-theme='dark'],
-.ed[data-theme='dark'] {
+:root[data-theme='dark'] {
     --paper: #171716;
     --paper-card: #222220;
     --paper-subtle: #282724;
@@ -290,12 +305,10 @@ body:has(.ed) {
 .ed-theme-toggle:active::after {
     transform: scale(0.9);
 }
-:root[data-theme='dark'] .ed-theme-toggle::after,
-.ed[data-theme='dark'] .ed-theme-toggle::after {
+:root[data-theme='dark'] .ed-theme-toggle::after {
     transform: translateX(20px);
 }
-:root[data-theme='dark'] .ed-theme-toggle:active::after,
-.ed[data-theme='dark'] .ed-theme-toggle:active::after {
+:root[data-theme='dark'] .ed-theme-toggle:active::after {
     transform: translateX(20px) scale(0.9);
 }
 
@@ -639,8 +652,7 @@ body:has(.ed) {
     display: block;
 }
 
-:root[data-theme='dark'] .ed-case-video,
-.ed[data-theme='dark'] .ed-case-video {
+:root[data-theme='dark'] .ed-case-video {
     filter: brightness(0.9) contrast(1.03) saturate(0.95);
     transition: filter 0.25s ease;
 }
@@ -648,8 +660,7 @@ body:has(.ed) {
 /* Undimmed on hover, on focus, and once playing (controls appear with play). */
 :root[data-theme='dark'] .ed-case-media:hover .ed-case-video,
 :root[data-theme='dark'] .ed-case-video:focus-visible,
-:root[data-theme='dark'] .ed-case-video[controls],
-.ed[data-theme='dark'] .ed-case-media:hover .ed-case-video {
+:root[data-theme='dark'] .ed-case-video[controls] {
     filter: none;
 }
 
@@ -684,7 +695,8 @@ body:has(.ed) {
 .ed-contact-target {
     display: inline-flex;
     align-items: baseline;
-    white-space: nowrap;
+    flex-wrap: wrap;
+    row-gap: 4px;
 }
 
 .ed-contact-email {
@@ -772,9 +784,7 @@ body:has(.ed) {
 }
 
 :root[data-theme='dark'] .ed-field.has-error .ed-input,
-:root[data-theme='dark'] .ed-field.has-error .ed-textarea,
-.ed[data-theme='dark'] .ed-field.has-error .ed-input,
-.ed[data-theme='dark'] .ed-field.has-error .ed-textarea {
+:root[data-theme='dark'] .ed-field.has-error .ed-textarea {
     border-color: #f87171;
 }
 
@@ -844,23 +854,25 @@ body:has(.ed) {
     border: 1px solid #fecaca;
 }
 
-:root[data-theme='dark'] .ed-error,
-.ed[data-theme='dark'] .ed-error {
+:root[data-theme='dark'] .ed-error {
     color: #f87171;
 }
 
-:root[data-theme='dark'] .ed-form-status.ok,
-.ed[data-theme='dark'] .ed-form-status.ok {
+:root[data-theme='dark'] .ed-form-status.ok {
     background: rgba(16, 185, 129, 0.15);
     color: #34d399;
     border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
-:root[data-theme='dark'] .ed-form-status.err,
-.ed[data-theme='dark'] .ed-form-status.err {
+:root[data-theme='dark'] .ed-form-status.err {
     background: rgba(239, 68, 68, 0.15);
     color: #f87171;
     border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.ed-privacy-note {
+    margin-top: 24px;
+    margin-bottom: 0;
 }
 
 /* ============================================================
@@ -889,39 +901,13 @@ body:has(.ed) {
 
 .ed-footer-center {
     text-align: center;
-    font-size: 0.9em; /* same size as Back to top above it */
-    padding-top: 20px;
+    font-size: 0.9em;
+    padding-top: 2.5rem;
     padding-bottom: max(32px, env(safe-area-inset-bottom, 0px) + 16px);
 }
 
 .ed-footer-center p {
     margin: 0;
-}
-
-/* ============================================================
-   BACK TO TOP: centered link on case study pages
-   ============================================================ */
-.ed-back-to-top {
-    text-align: center;
-    margin-top: 32px;
-    margin-bottom: 0;
-}
-
-.ed-back-to-top a {
-    font-size: 0.9em;
-    color: var(--ink-3);
-    text-decoration: underline;
-    text-decoration-color: var(--line);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    transition:
-        color 0.15s ease,
-        text-decoration-color 0.15s ease;
-}
-
-.ed-back-to-top a:hover {
-    color: var(--accent);
-    text-decoration-color: var(--accent);
 }
 
 /* Touch screens: lift standalone controls to the 44px minimum tap target */
@@ -930,7 +916,6 @@ body:has(.ed) {
     .ed-copy-btn,
     .ed-video-play,
     .ed-wordmark a,
-    .ed-back-to-top a,
     .ed-footer-center a {
         display: inline-flex;
         align-items: center;
@@ -963,5 +948,24 @@ body:has(.ed) {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
+    }
+}
+
+/* ============================================================
+   FORCED COLORS (Windows High Contrast)
+   Keep custom controls visible when user overrides background colours.
+   ============================================================ */
+@media (forced-colors: active) {
+    .ed-theme-toggle::before,
+    .ed-input,
+    .ed-textarea,
+    .ed-btn,
+    .ed-video-play {
+        border: 1px solid ButtonText;
+    }
+
+    .ed-theme-toggle::after {
+        background: ButtonText;
+        border: 1px solid ButtonText;
     }
 }

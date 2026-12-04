@@ -1,29 +1,23 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-// The editorial site ships only src/site/editorial.css (imported by its pages).
-// There is no global stylesheet to re-add here.
-
-if (import.meta.env.DEV) {
-    import('@axe-core/react').then(axe => axe.default(React, ReactDOM, 1000));
-}
+import './site/editorial.css';
+import { enhancePage } from './site/enhance';
 
 const rootEl = document.getElementById('root')!;
-const app = (
-    <React.StrictMode>
-        <App />
-    </React.StrictMode>
-);
+const path = window.location.pathname.replace(/\/*$/, '/');
 
-if (rootEl.hasChildNodes()) {
-    ReactDOM.hydrateRoot(rootEl, app);
+// Static prerendered pages only need the theme switch and click-to-play video
+// handlers (~2 KB). React is loaded only for the interactive /contact/ form
+// and in dev / un-prerendered contexts.
+const needsReact = import.meta.env.DEV || !rootEl.hasChildNodes() || path === '/contact/';
+
+if (needsReact) {
+    import('./client-app').then(({ mountApp }) => mountApp(rootEl)).catch(() => enhancePage());
 } else {
-    ReactDOM.createRoot(rootEl).render(app);
+    enhancePage();
 }
 
 // Service worker: register in production for offline support (public/sw.js,
 // versioned per build), and in dev unregister any stale worker so a cached
-// build never shadows the dev server. Previously lived in the desktop shell.
+// build never shadows the dev server.
 if ('serviceWorker' in navigator) {
     if (import.meta.env.DEV) {
         navigator.serviceWorker

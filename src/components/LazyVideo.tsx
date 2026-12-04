@@ -58,6 +58,7 @@ export function LazyVideo({ src, poster, className, ariaLabel }: LazyVideoProps)
                 controls={isStarted}
                 tabIndex={isStarted ? 0 : undefined}
                 poster={poster}
+                data-src={src}
                 onClick={!isStarted ? startPlay : undefined}
                 {...(isStarted ? { src } : {})}
             />

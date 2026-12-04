@@ -6,41 +6,37 @@
 // unregisters all service workers in dev mode.
 const CACHE = 'portfolio-__BUILD_HASH__';
 
-// Hashed build output never changes at a given URL, so cache-first is safe
-// for it. Everything else static (unhashed images, icons, root-level scripts)
-// is served from cache for speed but refreshed in the background, so an edit
-// reaches returning visitors on their next view instead of never.
-const IMMUTABLE_PATHS = /^\/assets\//;
-const STATIC_EXTENSIONS = /\.(?:woff2?|ttf|otf|png|jpg|jpeg|webp|svg|ico|css|js)$/i;
+const PRECACHE_URLS = [
+    '/offline.html',
+    '/',
+    '/experience/',
+    '/contact/',
+    '/resume/Saw_Ye_Htet_Resume.pdf',
+];
+
+// Hashed build output and self-hosted fonts never change at a given URL.
+const IMMUTABLE_PATHS = /^\/(?:assets|fonts)\//;
+const STATIC_EXTENSIONS = /\.(?:woff2?|ttf|otf|png|jpg|jpeg|webp|svg|ico|css|js|pdf)$/i;
 
 self.addEventListener('install', event => {
-    // Only what the offline fallback needs. HTML pages are deliberately not
-    // precached: navigations are network-first and fall back to offline.html.
-    event.waitUntil(
-        caches.open(CACHE).then(cache =>
-            cache.addAll([
-                '/offline.html',
-                // Any other static assets are runtime-cached (cache-first) on
-                // first visit rather than precached. Web fonts come from the
-                // Google Fonts CDN at runtime and are not cached here.
-            ])
-        )
-    );
+    event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE_URLS)));
     self.skipWaiting();
 });
 
 self.addEventListener('activate', event => {
     event.waitUntil(
-        caches
-            .keys()
-            .then(names =>
-                Promise.all(
-                    names
-                        .filter(n => n.startsWith('portfolio-') && n !== CACHE)
-                        .map(n => caches.delete(n))
-                )
-            )
-            .then(() => self.clients.claim())
+        (async () => {
+            if (self.registration.navigationPreload) {
+                await self.registration.navigationPreload.enable().catch(() => {});
+            }
+            const names = await caches.keys();
+            await Promise.all(
+                names
+                    .filter(n => n.startsWith('portfolio-') && n !== CACHE)
+                    .map(n => caches.delete(n))
+            );
+            await self.clients.claim();
+        })()
     );
 });
 
@@ -54,18 +50,30 @@ self.addEventListener('fetch', event => {
         event.request.mode === 'navigate' ||
         (event.request.headers.get('accept') || '').includes('text/html');
 
-    // Navigations: network only, offline fallback. HTML is never cached, so a
-    // deploy is visible on the next load.
+    // Navigations: network-first so fresh deploys appear immediately, while
+    // visited pages (and core precached routes) stay readable offline.
     if (isNavigation) {
         event.respondWith(
-            fetch(event.request).catch(() =>
-                caches.match('/offline.html').then(res => res || Response.error())
-            )
+            (async () => {
+                try {
+                    const preloaded = await event.preloadResponse;
+                    const response = preloaded || (await fetch(event.request));
+                    if (response.ok && response.type === 'basic' && !response.redirected) {
+                        const cache = await caches.open(CACHE);
+                        event.waitUntil(cache.put(event.request, response.clone()));
+                    }
+                    return response;
+                } catch {
+                    const cached = await caches.match(event.request);
+                    if (cached) return cached;
+                    return (await caches.match('/offline.html')) || Response.error();
+                }
+            })()
         );
         return;
     }
 
-    // Hashed assets and fonts: cache-first.
+    // Hashed assets and self-hosted fonts: cache-first.
     if (IMMUTABLE_PATHS.test(url.pathname)) {
         event.respondWith(
             caches.match(event.request).then(cached => {
@@ -84,7 +92,7 @@ self.addEventListener('fetch', event => {
         return;
     }
 
-    // Other static files: stale-while-revalidate.
+    // Other static files (posters, icons, resume PDF): stale-while-revalidate.
     if (STATIC_EXTENSIONS.test(url.pathname)) {
         event.respondWith(
             (async () => {

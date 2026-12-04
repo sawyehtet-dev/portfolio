@@ -50,7 +50,7 @@ const escapeHtml = text =>
 // Each pattern captures the text around the value it swaps. A pattern that no
 // longer matches index.html is a build error rather than a page that silently
 // ships the home page's title.
-function setHead(html, { title, description, ogType = 'website' }, url) {
+function setHead(html, { title, description, ogType = 'website', ogImageAlt, jsonLd }, url) {
     const swaps = [
         [/(<title>)[^<]*(<\/title>)/, title],
         [/(<meta\s+name="description"\s+content=")[^"]*(")/, description],
@@ -63,11 +63,24 @@ function setHead(html, { title, description, ogType = 'website' }, url) {
         [/(<meta\s+name="twitter:url"\s+content=")[^"]*(")/, url],
         [/(<link\s+rel="canonical"\s+href=")[^"]*(")/, url],
     ];
+    if (ogImageAlt) {
+        swaps.push(
+            [/(<meta\s+property="og:image:alt"\s+content=")[^"]*(")/, ogImageAlt],
+            [/(<meta\s+name="twitter:image:alt"\s+content=")[^"]*(")/, ogImageAlt]
+        );
+    }
     for (const [pattern, value] of swaps) {
         if (!pattern.test(html)) {
             throw new Error(`prerender: ${pattern} not found in dist/index.html`);
         }
         html = html.replace(pattern, (_, before, after) => before + escapeHtml(value) + after);
+    }
+    if (jsonLd) {
+        const serialized = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+        html = html.replace(
+            '</head>',
+            `        <script type="application/ld+json">${serialized}</script>\n    </head>`
+        );
     }
     return html;
 }
@@ -92,8 +105,6 @@ ${ROUTE_PATHS.map(path => {
     const lastmodLine = lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : '';
     return `  <url>
     <loc>${SITE_URL}${path}</loc>${lastmodLine}
-    <changefreq>monthly</changefreq>
-    <priority>${path === '/' ? '1.0' : '0.8'}</priority>
   </url>`;
 }).join('\n')}
 </urlset>

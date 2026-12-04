@@ -19,8 +19,29 @@ function ThemeToggle() {
             }
         };
 
+        const mediaQuery =
+            typeof window.matchMedia === 'function'
+                ? window.matchMedia('(prefers-color-scheme: dark)')
+                : null;
+
+        const handleMediaChange = (e: MediaQueryListEvent) => {
+            try {
+                const saved = localStorage.getItem('theme');
+                if (saved === 'dark' || saved === 'light') return;
+            } catch {
+                /* ignore storage errors */
+            }
+            const next: Theme = e.matches ? 'dark' : 'light';
+            setTheme(next);
+            showTheme(next);
+        };
+
         window.addEventListener('storage', handleStorage);
-        return () => window.removeEventListener('storage', handleStorage);
+        mediaQuery?.addEventListener('change', handleMediaChange);
+        return () => {
+            window.removeEventListener('storage', handleStorage);
+            mediaQuery?.removeEventListener('change', handleMediaChange);
+        };
     }, []);
 
     const toggleTheme = () => {

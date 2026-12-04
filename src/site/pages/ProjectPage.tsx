@@ -2,7 +2,6 @@ import { PROJECTS } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { LazyVideo } from '../../components/LazyVideo';
 import { ArrowUpRightIcon } from '../../components/Icons';
-import { BackToTop } from '../../components/BackToTop';
 import { projectPath } from '../routes';
 
 const isExternal = (href: string) => href.startsWith('http');
@@ -92,8 +91,6 @@ export function ProjectPage({ project }: { project: Project }) {
                     <a href="/">All projects</a>
                 </p>
             </footer>
-
-            <BackToTop />
         </article>
     );
 }

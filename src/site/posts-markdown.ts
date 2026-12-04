@@ -1,4 +1,4 @@
-import { marked } from 'marked';
+import { marked, Renderer } from 'marked';
 import type { Plugin } from 'vite';
 
 // Build-time only: imported by vite.config.js and vitest.config.js, never by
@@ -50,13 +50,23 @@ export function parsePost(source: string, slug: string): Post {
         throw new Error(`Post "${slug}": header needs a date like 2026-11-20`);
     }
 
+    const renderer = new Renderer();
+    const defaultLink = renderer.link.bind(renderer);
+    renderer.link = function (token) {
+        const html = defaultLink(token);
+        if (token.href && /^https?:\/\//i.test(token.href)) {
+            return html.replace('<a ', '<a target="_blank" rel="noopener noreferrer" ');
+        }
+        return html;
+    };
+
     return {
         slug,
         title,
         date: date!,
         ...(subtitle ? { subtitle } : {}),
         description: description || subtitle || title,
-        html: marked.parse(source.slice(match[0].length), { async: false }),
+        html: marked.parse(source.slice(match[0].length), { async: false, renderer }),
     };
 }
 

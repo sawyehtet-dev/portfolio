@@ -36,7 +36,9 @@ describe('parsePost', () => {
             // Falls back to the subtitle when the header has no description.
             description: 'What the store reviews taught me',
         });
-        expect(post.html).toContain('<a href="https://example.com">link</a>');
+        expect(post.html).toContain(
+            '<a target="_blank" rel="noopener noreferrer" href="https://example.com">link</a>'
+        );
         expect(post.html).toContain('<h2>A heading</h2>');
         expect(post.html).toContain('<li>one</li>');
         expect(post.html).not.toContain('title:');

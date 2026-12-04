@@ -32,24 +32,26 @@ One design language throughout: Newsreader at its 24pt optical size, a single 58
 ```text
 portfolio/
 ├── src/
-│   ├── main.tsx                # hydrateRoot / createRoot + service-worker register/unregister
+│   ├── main.tsx                # Progressive enhancement entry; lazy-loads React for /contact/ + SW
+│   ├── client-app.tsx          # hydrateRoot / createRoot for /contact/ and dev
 │   ├── App.tsx                 # ErrorBoundary + the page for the current path
 │   ├── entry-server.tsx        # Build-time render of each page for the prerender
 │   ├── site/                   # The portfolio site
 │   │   ├── Site.tsx            # Layout and page switch
+│   │   ├── enhance.ts          # Vanilla theme toggle & LazyVideo hydration for static pages
 │   │   ├── Nav.tsx             # Header wordmark and theme toggle
-│   │   ├── routes.ts           # The page list, path matching, per-page meta
+│   │   ├── routes.ts           # The page list, path matching, per-page meta & JSON-LD
 │   │   ├── posts-markdown.ts   # Build-time markdown parser + Vite plugin
 │   │   ├── pages/              # Home, Project, Post, Experience, Contact, PrivacyPolicy
 │   │   ├── sections/           # Contact form, Footer
 │   │   └── editorial.css       # The whole design system, scoped under .ed
-│   ├── components/             # ErrorBoundary, LazyVideo, BackToTop, Icons
+│   ├── components/             # ErrorBoundary, LazyVideo, Icons
 │   ├── config/                 # editorial-data.ts, profile.ts, posts.ts
 │   ├── utils/                  # theme.ts
 │   └── tests/                  # Vitest suites
 ├── scripts/                    # Build-time generators (SSR prerender + sitemap, OG image, favicons, résumé)
-├── assets-src/fonts/           # Local Newsreader font files used by generation scripts only
-├── public/                     # Static assets, media previews, resume PDF, sw.js
+├── assets-src/fonts/           # Local Newsreader bold font files used by favicon generation only
+├── public/                     # Static assets, self-hosted fonts, media previews, resume PDF, sw.js
 └── netlify.toml                # Headers, redirects, build config
 ```
 
@@ -97,7 +99,7 @@ To add a project, append a `Project` object to the `PROJECTS` array in `editoria
 
 ## Design notes
 
-The entire design system is `src/site/editorial.css`, scoped under `.ed` and self-contained: it declares its own tokens and depends on no CSS framework. Newsreader loads from Google Fonts; there is no `@font-face` in the app.
+The entire design system is `src/site/editorial.css`, scoped under `.ed` and self-contained: it declares its own tokens and `@font-face` rules for the self-hosted Newsreader variable fonts in `public/fonts/`, and depends on no CSS framework.
 
 ## Credits
 
@@ -110,7 +112,7 @@ The visual design follows [darioamodei.com](https://www.darioamodei.com) closely
 
 - **Headers**: Netlify serves `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, two-year HSTS with preload, a deny-by-default `Permissions-Policy`, cross-origin isolation headers, and a strict Content Security Policy on every response.
 - **CSP `style-src 'unsafe-inline'`**: required by React inline `style` props. An accepted trade-off.
-- **Contact form**: an off-screen honeypot field plus client-side validation on the trimmed values, backed by the native HTML constraints on each input. Submissions go through Formspree.
+- **Contact form**: an off-screen honeypot field (`_gotcha`) plus client-side validation on the trimmed values, backed by the native HTML constraints on each input. Submissions go through Formspree.
 - **External links**: all `target="_blank"` links use `rel="noopener noreferrer"`.
 - **Dependencies**: `npm run audit` (`scripts/audit-ci.mjs`) gates CI on high and critical advisories.
 

@@ -22,8 +22,8 @@ export function PrivacyPolicyPage() {
                     secure.
                 </li>
                 <li>
-                    <strong>Fonts:</strong> The typeface loads from Google Fonts, so your browser
-                    sends your IP address to Google when a page loads.
+                    <strong>Fonts:</strong> The Newsreader typeface is self-hosted on this domain,
+                    so no font requests or IP addresses are sent to third-party font providers.
                 </li>
                 <li>
                     <strong>Contact:</strong> Messages from the contact form go through Formspree,
@@ -40,7 +40,7 @@ export function PrivacyPolicyPage() {
                 </li>
             </ul>
 
-            <p style={{ marginTop: '24px', marginBottom: 0 }}>
+            <p className="ed-privacy-note">
                 If you have any questions about this privacy notice, please{' '}
                 <a href={`mailto:${PROFILE.email}`}>reach out</a> to me.
             </p>

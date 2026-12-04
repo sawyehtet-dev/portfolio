@@ -1,6 +1,5 @@
 import { POSTS, postDate } from '../../config/posts';
 import type { Post } from '../../types';
-import { BackToTop } from '../../components/BackToTop';
 import { postPath } from '../routes';
 
 /**
@@ -41,8 +40,6 @@ export function PostPage({ post }: { post: Post }) {
                     <a href="/">All posts</a>
                 </p>
             </footer>
-
-            <BackToTop />
         </article>
     );
 }

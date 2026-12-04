@@ -20,11 +20,11 @@ export const EDUCATION: EducationItem[] = [
     {
         institution: 'Singapore Polytechnic',
         degree: 'Diploma in Information Technology',
-        period: '2023 – 2026',
+        period: 'Mar 2023 – May 2026',
         location: 'Singapore',
         bullets: [
-            'Graduated with a GPA of 3.55/4. Coursework focused on core computer science: data structures, computer networking, relational databases, and software design.',
-            'Completed hands-on capstone projects in full-stack web engineering (React, Node.js, Express) and interactive C# simulation engines.',
+            'Graduated with a GPA of 3.55/4. Coursework focused on core computer science: data structures, computer networking, relational databases (SQL), Linux, and software design.',
+            'Completed hands-on capstone projects in full-stack web engineering (React, Node.js, Express) and interactive C# simulation engines. Certification: AI Ethics & Governance (Associate).',
         ],
     },
 ];
@@ -106,10 +106,10 @@ export const PROJECTS: Project[] = [
             'A terminal panel that shows the tokens and cost of each Claude Code prompt while the work is still running.',
         context: 'Open-source project, 2026',
         whatIBuilt:
-            "Tokey is written in Python. It finds the active Claude Code session from its newest transcript file and re-reads that file on every refresh. It parses each turn's token counts and prices them per model, so the cost of a prompt climbs while the response streams. Older transcripts fill in the history on a background thread, so the panel never waits on them. I wrote it test-first, specifying each parser state and pricing rule before the code.",
-        tools: ['Python', 'Rich', 'pytest'],
+            "Tokey is written in Python. It finds the active Claude Code session from its newest transcript file and re-reads that file on every refresh. It parses each turn's token counts and prices each turn by its own model so mixed-model sessions add up while the response streams, with spend history persisted in SQLite. Older transcripts fill in the history on a background thread, so the panel never waits on them. I wrote it test-first, specifying each parser state and pricing rule before the code.",
+        tools: ['Python', 'SQLite', 'Rich', 'pytest'],
         outcome:
-            'You can stop a runaway agent loop mid-flight, before it reaches your invoice. Tokey is open source, with 350+ tests covering the parsing and pricing logic.',
+            'You can stop a runaway agent loop mid-flight, before it reaches your invoice. Tokey is open source under the MIT licence, with 350+ tests covering the parsing and pricing logic.',
         videoPreview: '/images/projects/tokey-preview.mp4',
         links: [
             {
@@ -189,9 +189,11 @@ export const SKILLS: SkillGroup[] = [
             'Test-Driven Development (TDD)',
             'Git & GitHub',
             'Docker',
+            'Vite',
             'Linux CLI',
             'Playwright',
             'pytest',
+            'Postman',
         ],
     },
     {

@@ -174,7 +174,7 @@ describe('Contact form', () => {
         const { container } = render(<Contact />);
 
         await fillValid(user);
-        const honeypot = container.querySelector<HTMLInputElement>('input[name="website_url"]');
+        const honeypot = container.querySelector<HTMLInputElement>('input[name="_gotcha"]');
         expect(honeypot).not.toBeNull();
         // Bots type into it; it is off-screen rather than display:none, so a real
         // user never reaches it and userEvent cannot either.

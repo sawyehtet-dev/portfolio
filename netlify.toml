@@ -20,8 +20,8 @@
     Content-Security-Policy = """
       default-src 'self'; \
       script-src 'self' 'sha256-liXLF/11PCLfaLDLYvjyfDhTXsJzYX0yJPJ1/RCJDag=' https://plausible.io; \
-      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
-      font-src 'self' https://fonts.gstatic.com; \
+      style-src 'self' 'unsafe-inline'; \
+      font-src 'self'; \
       img-src 'self' data:; \
       connect-src 'self' https://formspree.io https://plausible.io; \
       worker-src 'self'; \
@@ -74,21 +74,20 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Self-hosted Newsreader variable fonts: stable WOFF2 subsets.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Project posters and video previews: ~3 MB, unhashed, and almost never edited.
 # Without this they inherit Netlify's default (max-age=0, must-revalidate) and
 # every repeat visit pays a round trip per file. Not immutable, because the
 # filenames are stable - a week lets a re-encode reach returning visitors.
+# Also opt out of same-origin CORP so social scrapers and schema consumers can
+# embed project posters, profile images, and og-preview.png directly.
 [[headers]]
   for = "/images/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-# Link previews: the site-wide Cross-Origin-Resource-Policy is same-origin,
-# which stops any other site embedding this image directly. Major scrapers
-# fetch server-side and ignore CORP, but the OG image exists to be shown
-# elsewhere, so it opts out.
-[[headers]]
-  for = "/images/og-preview.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
     Cross-Origin-Resource-Policy = "cross-origin"

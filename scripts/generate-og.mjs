@@ -39,10 +39,9 @@ function quantize(file) {
 const b64 = (rel, mime) =>
     `data:${mime};base64,${readFileSync(join(__dirname, rel)).toString('base64')}`;
 
-// The same files the site gets from Google Fonts (Latin subset, opsz pinned
-// to 24, weights 400-700), kept outside public/ so they are never shipped.
-const roman = b64('../assets-src/fonts/Newsreader24pt-Variable.woff2', 'font/woff2');
-const italic = b64('../assets-src/fonts/Newsreader24pt-Variable-Italic.woff2', 'font/woff2');
+// Self-hosted Latin subset variable fonts (opsz 24, weights 400-700).
+const roman = b64('../public/fonts/Newsreader24pt-Variable.woff2', 'font/woff2');
+const italic = b64('../public/fonts/Newsreader24pt-Variable-Italic.woff2', 'font/woff2');
 
 // Palette and proportions mirror src/site/editorial.css (light theme).
 const html = /* html */ `<!DOCTYPE html>

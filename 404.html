@@ -11,11 +11,12 @@
         <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
         <link rel="icon" href="/assets/favicon-32.png?v=4" sizes="32x32" type="image/png" />
         <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4" sizes="180x180" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@24,400..700&display=swap"
-            rel="stylesheet"
+            rel="preload"
+            href="/fonts/Newsreader24pt-Variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
         />
         <!-- The palette and type scale below are copied from editorial.css on
              purpose. A JS-free page cannot import the app's stylesheet without
@@ -24,6 +25,13 @@
              If a third static page turns up, extract these tokens to one small
              CSS file all three link. -->
         <style>
+            @font-face {
+                font-family: 'Newsreader';
+                font-style: normal;
+                font-weight: 400 700;
+                font-display: swap;
+                src: url('/fonts/Newsreader24pt-Variable.woff2') format('woff2');
+            }
             :root {
                 color-scheme: light dark;
                 --paper: #f4f1ea;

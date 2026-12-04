@@ -53,6 +53,8 @@ export interface RouteMeta {
     title: string;
     description: string;
     ogType?: 'website' | 'article';
+    ogImageAlt?: string;
+    jsonLd?: Record<string, unknown>;
 }
 
 function summarizeMeta(text: string, maxLength = 165): string {
@@ -78,28 +80,59 @@ export function routeMeta(route: Route): RouteMeta | null {
             return {
                 title: `${route.project.title} - Saw Ye Htet`,
                 description: summarizeMeta(route.project.summary),
+                ogImageAlt: `${route.project.title} - ${route.project.subtitle}`,
+                jsonLd: {
+                    '@context': 'https://schema.org',
+                    '@type': 'CreativeWork',
+                    name: route.project.title,
+                    description: route.project.summary,
+                    url: `https://sawyehtet.com${projectPath(route.project)}`,
+                    author: {
+                        '@type': 'Person',
+                        name: 'Saw Ye Htet',
+                        url: 'https://sawyehtet.com',
+                    },
+                    keywords: route.project.tools.join(', '),
+                },
             };
         case 'post':
             return {
                 title: `${route.post.title} - Saw Ye Htet`,
                 description: summarizeMeta(route.post.description),
                 ogType: 'article',
+                ogImageAlt: `${route.post.title} - Saw Ye Htet`,
+                jsonLd: {
+                    '@context': 'https://schema.org',
+                    '@type': 'BlogPosting',
+                    headline: route.post.title,
+                    description: route.post.description,
+                    datePublished: route.post.date,
+                    url: `https://sawyehtet.com${postPath(route.post)}`,
+                    author: {
+                        '@type': 'Person',
+                        name: 'Saw Ye Htet',
+                        url: 'https://sawyehtet.com',
+                    },
+                },
             };
         case 'experience':
             return {
                 title: 'Experience - Saw Ye Htet',
                 description:
                     'Work experience, education, and skills of Saw Ye Htet, a software engineer in Singapore.',
+                ogImageAlt: 'Experience, education, and skills - Saw Ye Htet',
             };
         case 'contact':
             return {
                 title: 'Contact - Saw Ye Htet',
                 description: 'Email address and a contact form for Saw Ye Htet.',
+                ogImageAlt: 'Contact Saw Ye Htet - Software Engineer',
             };
         case 'privacy-policy':
             return {
                 title: 'Privacy policy - Saw Ye Htet',
                 description: 'Privacy policy and data collection practices for Saw Ye Htet.',
+                ogImageAlt: 'Privacy policy - Saw Ye Htet',
             };
         default:
             return null;

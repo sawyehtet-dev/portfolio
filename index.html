@@ -41,14 +41,13 @@
 
         <link rel="canonical" href="https://sawyehtet.com/" />
         <title>Saw Ye Htet - Software Engineer, Singapore</title>
-        <!-- Google Fonts: Newsreader, requested at exactly what editorial.css
-             uses (opsz pinned to 24, weights 400-700). Asking for the full
-             6..72 / 400..800 ranges ships the same glyphs at twice the bytes. -->
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <!-- Preload self-hosted Newsreader roman variable font (Latin subset, opsz 24) -->
         <link
-            href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,24,400..700;1,24,400..700&display=swap"
-            rel="stylesheet"
+            rel="preload"
+            href="/fonts/Newsreader24pt-Variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
         />
         <link rel="icon" href="/favicon.ico?v=4" sizes="any" />
         <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml" />
@@ -78,8 +77,7 @@
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-        <!-- Fonts: Newsreader loads from Google Fonts (stylesheet above).
-             No self-hosted font preloads: there is no @font-face for local files. -->
+        <!-- Fonts: self-hosted in public/fonts/ and declared via @font-face in editorial.css. -->
 
         <!-- Skip-link styles -->
         <style>
@@ -156,10 +154,13 @@
                     "Python",
                     "C#",
                     "SQL",
+                    "SQLite",
                     "Test-Driven Development (TDD)",
                     "Git & GitHub",
+                    "Vite",
                     "Playwright",
                     "pytest",
+                    "Postman",
                     "Docker",
                     "Linux CLI",
                     "Unity 3D",

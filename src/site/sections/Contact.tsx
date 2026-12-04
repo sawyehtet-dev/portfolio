@@ -87,6 +87,8 @@ export function Contact() {
         if (Object.keys(found).length > 0) return;
 
         setSubmitting(true);
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? window.setTimeout(() => controller.abort(), 15000) : null;
         try {
             const body = new FormData();
             body.append('name', values.name.trim());
@@ -97,6 +99,7 @@ export function Contact() {
                 method: 'POST',
                 body,
                 headers: { Accept: 'application/json' },
+                ...(controller ? { signal: controller.signal } : {}),
             });
 
             if (res.ok) {
@@ -108,6 +111,7 @@ export function Contact() {
         } catch {
             setStatus({ type: 'err', msg: 'Something went wrong - try emailing me directly.' });
         } finally {
+            if (timeoutId !== null) window.clearTimeout(timeoutId);
             setSubmitting(false);
         }
     };
@@ -184,7 +188,7 @@ export function Contact() {
                 <input
                     ref={honeypotRef}
                     type="text"
-                    name="website_url"
+                    name="_gotcha"
                     tabIndex={-1}
                     autoComplete="off"
                     aria-hidden="true"

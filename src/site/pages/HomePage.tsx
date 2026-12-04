@@ -44,8 +44,9 @@ export function HomePage() {
                     refuelling ships with methanol, and it ran in 12 lab sessions over 11 months.
                 </p>
                 <p>
-                    I studied IT at Singapore Polytechnic and graduated in 2026. I&apos;m open to
-                    full-time roles and other opportunities.
+                    I graduated from Singapore Polytechnic in 2026 with a Diploma in Information
+                    Technology. I&apos;m available immediately for full-stack or backend software
+                    engineering roles in Singapore (S Pass eligible).
                 </p>
             </div>
 
