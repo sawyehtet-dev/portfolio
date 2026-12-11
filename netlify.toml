@@ -12,14 +12,11 @@
     # Allows: self, Plausible analytics, Formspree contact form,
     #         service worker, PWA manifest, and inline styles.
     #
-    # The sha256 in script-src is the inline theme-init script in index.html,
-    # the one that sets data-theme before first paint. Without it 'self' blocks
-    # the script outright and dark-mode visitors get a light flash on every
-    # load. Edit that script and this hash must change with it - guarded by
-    # src/tests/csp-hash.test.ts, which recomputes it from index.html.
+    # No inline scripts: light and dark follow the OS in CSS alone, so
+    # script-src needs no hash. An inline <script> added later is blocked.
     Content-Security-Policy = """
       default-src 'self'; \
-      script-src 'self' 'sha256-liXLF/11PCLfaLDLYvjyfDhTXsJzYX0yJPJ1/RCJDag=' https://plausible.io; \
+      script-src 'self' https://plausible.io; \
       style-src 'self' 'unsafe-inline'; \
       font-src 'self'; \
       img-src 'self' data:; \
@@ -74,7 +71,7 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Self-hosted Newsreader variable fonts: stable WOFF2 subsets.
+# Self-hosted Merriweather variable fonts: stable WOFF2 subsets.
 [[headers]]
   for = "/fonts/*"
   [headers.values]

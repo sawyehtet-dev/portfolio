@@ -119,8 +119,8 @@ export function routeMeta(route: Route): RouteMeta | null {
             return {
                 title: 'Experience - Saw Ye Htet',
                 description:
-                    'Work experience, education, and skills of Saw Ye Htet, a software engineer in Singapore.',
-                ogImageAlt: 'Experience, education, and skills - Saw Ye Htet',
+                    'Work experience, education and skills of Saw Ye Htet, a software engineer in Singapore.',
+                ogImageAlt: 'Experience, education and skills - Saw Ye Htet',
             };
         case 'contact':
             return {

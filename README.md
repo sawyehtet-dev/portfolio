@@ -17,7 +17,7 @@ A developer portfolio led by full-stack web applications and developer tooling, 
 | `/contact`        | Email, social links, and the contact form                                     |
 | `/privacy-policy` | Analytics, hosting, font loading, and contact data handling                   |
 
-One design language throughout: Newsreader at its 24pt optical size, a single 580px column of 20px text, warm carbon & deep pine on archival cream (or ivory & sage on obsidian in dark mode), and nothing else: no rules, cards, or shadows.
+One design language throughout, after darioamodei.com's redesign: Merriweather in place of his private Anthropic Serif, a single 580px column of 18px text, slate ink on ivory paper (ivory on slate in dark mode, following the OS), and nothing else: no cards, and no shadow except a soft one under demo videos.
 
 ## Tech stack
 
@@ -38,8 +38,8 @@ portfolio/
 │   ├── entry-server.tsx        # Build-time render of each page for the prerender
 │   ├── site/                   # The portfolio site
 │   │   ├── Site.tsx            # Layout and page switch
-│   │   ├── enhance.ts          # Vanilla theme toggle & LazyVideo hydration for static pages
-│   │   ├── Nav.tsx             # Header wordmark and theme toggle
+│   │   ├── enhance.ts          # Vanilla click-to-play for demo videos on static pages
+│   │   ├── Nav.tsx             # Header wordmark
 │   │   ├── routes.ts           # The page list, path matching, per-page meta & JSON-LD
 │   │   ├── posts-markdown.ts   # Build-time markdown parser + Vite plugin
 │   │   ├── pages/              # Home, Project, Post, Experience, Contact, PrivacyPolicy
@@ -47,7 +47,6 @@ portfolio/
 │   │   └── editorial.css       # The whole design system, scoped under .ed
 │   ├── components/             # ErrorBoundary, LazyVideo, Icons
 │   ├── config/                 # editorial-data.ts, profile.ts, posts.ts
-│   ├── utils/                  # theme.ts
 │   └── tests/                  # Vitest suites
 ├── scripts/                    # Build-time generators (SSR prerender + sitemap, OG image, favicons, résumé)
 ├── assets-src/fonts/           # Local Newsreader bold font files used by favicon generation only
@@ -99,13 +98,13 @@ To add a project, append a `Project` object to the `PROJECTS` array in `editoria
 
 ## Design notes
 
-The entire design system is `src/site/editorial.css`, scoped under `.ed` and self-contained: it declares its own tokens and `@font-face` rules for the self-hosted Newsreader variable fonts in `public/fonts/`, and depends on no CSS framework.
+The entire design system is `src/site/editorial.css`, scoped under `.ed` and self-contained: it declares its own tokens and `@font-face` rules for the self-hosted Merriweather variable fonts in `public/fonts/`, and depends on no CSS framework.
 
 ## Credits
 
 The visual design follows [darioamodei.com](https://www.darioamodei.com) closely, and the site footer says so.
 
-- **From darioamodei.com, measured from the live site:** Newsreader at its 24pt optical size for every element, the type scale (20/32 body, 28.8px name, 24px and 32px headings, 62px page titles), the 580px text column, the ivory and slate colour values, underlined ink links, the 40x20 theme switch, and the home page as a bio followed by plain lists of links.
+- **From darioamodei.com, taken from its live stylesheet:** the type scale (his exact sizes: Merriweather was the closest of 40 free serifs to his Anthropic Serif in letter width and height, with weights mapped so text looks as dark as his), the 580px text column that narrows to 80% and 95% of the window on tablets and phones, the ivory and slate colour values in light and dark, underlined ink links that fade to slate, medium-weight headings, and the home page as a bio followed by plain lists of links.
 - **Built here:** all of the code (his site is not open source; nothing was copied from it), the per-project pages with click-to-play demo videos aligned to the text column, the experience, contact, blog, and privacy pages, the contact form, build-time prerendering of every page with its own title and social preview tags, the sitemap, and the dark-mode handling that avoids a flash on load.
 
 ## Security

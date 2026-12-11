@@ -5,44 +5,30 @@ export function PrivacyPolicyPage() {
         <article className="ed-container ed-post">
             <header className="ed-post-head">
                 <h1 className="ed-post-title">Privacy policy</h1>
-                <p className="ed-post-subtitle">
-                    I respect your privacy and collect minimal personal information.
-                </p>
             </header>
 
-            <ul className="ed-list">
-                <li>
-                    <strong>Analytics:</strong> This site uses Plausible Analytics, which counts
-                    visits without cookies and without identifying individual visitors. It shows me
-                    general traffic and which projects people read.
-                </li>
-                <li>
-                    <strong>Hosting:</strong> Netlify hosts the site. Like any web host, it
-                    processes your IP address and browser details to deliver pages and keep the site
-                    secure.
-                </li>
-                <li>
-                    <strong>Fonts:</strong> The Newsreader typeface is self-hosted on this domain,
-                    so no font requests or IP addresses are sent to third-party font providers.
-                </li>
-                <li>
-                    <strong>Contact:</strong> Messages from the contact form go through Formspree,
-                    which stores them and forwards them to my email. I use your name and email
-                    address only to reply to you.
-                </li>
-                <li>
-                    <strong>Data sharing:</strong> I never sell or rent your personal information,
-                    and I share it with no one beyond the services named above.
-                </li>
-                <li>
-                    <strong>Data retention:</strong> I keep messages only as long as needed to
-                    correspond with you. Ask me and I will delete them.
-                </li>
-            </ul>
-
-            <p className="ed-privacy-note">
-                If you have any questions about this privacy notice, please{' '}
-                <a href={`mailto:${PROFILE.email}`}>reach out</a> to me.
+            <p>I respect your privacy and collect as little personal information as I can.</p>
+            <p>
+                This site uses Plausible Analytics, which counts visits without cookies and without
+                identifying you. It shows me general traffic and which projects people read.
+            </p>
+            <p>
+                Netlify hosts the site. Like any web host, it processes your IP address and browser
+                details to deliver pages and keep the site secure. The Merriweather typeface is
+                served from this domain, so no font requests go to a third party.
+            </p>
+            <p>
+                Messages from the contact form go through Formspree, which stores them and forwards
+                them to my email. I use your name and email address only to reply to you.
+            </p>
+            <p>
+                I never sell or rent your personal information, and I share it with no one beyond
+                the services named above. I keep messages only as long as I need them to reply. Ask
+                me and I will delete them.
+            </p>
+            <p>
+                If you have any questions about this policy,{' '}
+                <a href={`mailto:${PROFILE.email}`}>email me</a>.
             </p>
         </article>
     );

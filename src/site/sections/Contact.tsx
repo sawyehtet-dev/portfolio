@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
+import { PROFILE } from '../../config/profile';
 
 const MESSAGE_MAX = 2000;
 const MESSAGE_MIN = 10;
@@ -149,40 +149,23 @@ export function Contact() {
 
     return (
         <div className="ed-contact-grid">
-            <div>
-                <p className="ed-contact-lead">
-                    Email is the best way to reach me:{' '}
-                    <span className="ed-contact-target">
-                        <a className="ed-contact-email" href={`mailto:${PROFILE.email}`}>
-                            {PROFILE.email}
-                        </a>
-                        <button
-                            type="button"
-                            className={`ed-copy-btn${copied ? ' is-copied' : ''}`}
-                            onClick={copyEmail}
-                            aria-label={copyLabel}
-                            title={copyLabel}
-                        >
-                            {copyText}
-                        </button>
-                    </span>
-                </p>
-                <p className="ed-contact-socials">
-                    You can also find me on{' '}
-                    {SOCIAL_LINKS.map((link, idx) => (
-                        <span key={link.label}>
-                            <a href={link.href} target="_blank" rel="noopener noreferrer">
-                                {link.label}
-                            </a>
-                            {idx < SOCIAL_LINKS.length - 2
-                                ? ', '
-                                : idx === SOCIAL_LINKS.length - 2
-                                  ? ', and '
-                                  : '.'}
-                        </span>
-                    ))}
-                </p>
-            </div>
+            <p className="ed-contact-lead">
+                Write to me here, or email me at{' '}
+                <span className="ed-contact-target">
+                    <a className="ed-contact-email" href={`mailto:${PROFILE.email}`}>
+                        {PROFILE.email}
+                    </a>
+                    <button
+                        type="button"
+                        className={`ed-copy-btn${copied ? ' is-copied' : ''}`}
+                        onClick={copyEmail}
+                        aria-label={copyLabel}
+                        title={copyLabel}
+                    >
+                        {copyText}
+                    </button>
+                </span>
+            </p>
 
             <form className="ed-form" onSubmit={onSubmit} noValidate>
                 <input

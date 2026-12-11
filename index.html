@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta
             name="description"
-            content="Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems. Case studies, résumé, and contact."
+            content="Software Engineer in Singapore building full-stack web applications, developer tooling and interactive systems. Projects, résumé and contact."
         />
         <meta name="robots" content="index, follow" />
         <meta name="application-name" content="Saw Ye Htet" />
@@ -19,7 +19,7 @@
         <meta property="og:title" content="Saw Ye Htet - Software Engineer, Singapore" />
         <meta
             property="og:description"
-            content="Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems. Case studies, résumé, and contact."
+            content="Software Engineer in Singapore building full-stack web applications, developer tooling and interactive systems. Projects, résumé and contact."
         />
         <meta property="og:image" content="https://sawyehtet.com/images/og-preview.png" />
         <meta property="og:image:width" content="2400" />
@@ -31,7 +31,7 @@
         <meta name="twitter:title" content="Saw Ye Htet - Software Engineer, Singapore" />
         <meta
             name="twitter:description"
-            content="Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems. Case studies, résumé, and contact."
+            content="Software Engineer in Singapore building full-stack web applications, developer tooling and interactive systems. Projects, résumé and contact."
         />
         <meta name="twitter:url" content="https://sawyehtet.com/" />
         <meta name="twitter:image" content="https://sawyehtet.com/images/og-preview.png" />
@@ -41,10 +41,10 @@
 
         <link rel="canonical" href="https://sawyehtet.com/" />
         <title>Saw Ye Htet - Software Engineer, Singapore</title>
-        <!-- Preload self-hosted Newsreader roman variable font (Latin subset, opsz 24) -->
+        <!-- Preload self-hosted Merriweather roman variable font (Latin subset, 18pt design) -->
         <link
             rel="preload"
-            href="/fonts/Newsreader24pt-Variable.woff2"
+            href="/fonts/Merriweather18pt-Variable.woff2"
             as="font"
             type="font/woff2"
             crossorigin
@@ -54,25 +54,9 @@
         <link rel="icon" href="/assets/favicon-32.png?v=4" sizes="32x32" type="image/png" />
         <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4" sizes="180x180" />
         <link rel="manifest" href="/manifest.json" />
-        <!-- Theme Initialization (prevents flash on load) -->
-        <script>
-            (function () {
-                try {
-                    var theme = localStorage.getItem('theme');
-                    if (
-                        theme === 'dark' ||
-                        (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
-                    ) {
-                        document.documentElement.setAttribute('data-theme', 'dark');
-                    } else {
-                        document.documentElement.setAttribute('data-theme', 'light');
-                    }
-                } catch (e) {}
-            })();
-        </script>
 
-        <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#171716" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#f5f4ee" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -91,8 +75,8 @@
                 box-sizing: border-box;
                 display: inline-flex;
                 align-items: center;
-                background: #191918;
-                color: #f4f1ea;
+                background: #141413;
+                color: #f5f4ee;
                 font-family: system-ui, sans-serif;
                 font-size: 14px;
                 font-weight: 700;
@@ -119,7 +103,7 @@
                 "image": "https://sawyehtet.com/images/profile-picture.webp",
                 "email": "sawyehtet.dev@gmail.com",
                 "jobTitle": "Software Engineer",
-                "description": "Singapore Polytechnic IT graduate (2026) and Full-Stack Software Engineer specialising in modern web applications, developer tooling, and modular interactive systems, with a focus on architecture and test-driven engineering.",
+                "description": "Singapore Polytechnic IT graduate (2026) and Full-Stack Software Engineer specialising in modern web applications, developer tooling and modular interactive systems, with a focus on architecture and test-driven engineering.",
                 "address": {
                     "@type": "PostalAddress",
                     "addressCountry": "SG"
@@ -174,8 +158,7 @@
                 ],
                 "sameAs": [
                     "https://github.com/sawyehtet-dev",
-                    "https://www.linkedin.com/in/sawyehtet/",
-                    "https://x.com/sawyehtet_"
+                    "https://www.linkedin.com/in/sawyehtet/"
                 ]
             }
         </script>

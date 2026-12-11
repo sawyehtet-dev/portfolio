@@ -1,20 +1,23 @@
 import { PROJECTS } from '../../config/editorial-data';
 import type { Project } from '../../types';
 import { LazyVideo } from '../../components/LazyVideo';
-import { ArrowUpRightIcon } from '../../components/Icons';
 import { projectPath } from '../routes';
 
 const isExternal = (href: string) => href.startsWith('http');
 
+/** "React, TypeScript and Node.js": British English, no comma before "and". */
+const toolList = new Intl.ListFormat('en-GB');
+
 /**
- * One project, set like an essay page on darioamodei.com: big title, italic
- * dek, a muted meta line, then prose under plain section headings with an
- * aligned demo figure.
+ * One project, set like a short essay on darioamodei.com: big title, italic
+ * dek, a muted meta line and the project's own links, the demo, then two
+ * plain sections and a quiet line naming the stack. Pages are two screens
+ * long, so there is no Contents list.
  */
 export function ProjectPage({ project }: { project: Project }) {
     const index = PROJECTS.indexOf(project);
-    const previous = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
-    const next = PROJECTS[(index + 1) % PROJECTS.length];
+    const previous = PROJECTS[index - 1];
+    const next = PROJECTS[index + 1];
 
     return (
         <article className="ed-container ed-post">
@@ -22,22 +25,20 @@ export function ProjectPage({ project }: { project: Project }) {
                 <h1 className="ed-post-title">{project.title}</h1>
                 <p className="ed-post-subtitle">{project.subtitle}</p>
                 <p className="ed-post-meta">{project.context}</p>
-                {project.links.length > 0 ? (
+                {project.links.length > 0 && (
                     <p className="ed-post-links">
                         {project.links.map(link => (
                             <a
                                 key={link.href}
+                                className={link.secondary ? 'ed-link-quiet' : 'ed-btn'}
                                 href={link.href}
                                 target={isExternal(link.href) ? '_blank' : undefined}
                                 rel={isExternal(link.href) ? 'noopener noreferrer' : undefined}
                             >
                                 {link.label}
-                                {isExternal(link.href) && <ArrowUpRightIcon />}
                             </a>
                         ))}
                     </p>
-                ) : (
-                    project.linkNote && <p className="ed-post-note">{project.linkNote}</p>
                 )}
             </header>
 
@@ -73,20 +74,21 @@ export function ProjectPage({ project }: { project: Project }) {
             </h2>
             <p>{project.outcome}</p>
 
-            <h2 id="built-with" className="ed-post-h2">
-                Built with
-            </h2>
-            <p>{project.tools.join(', ')}</p>
+            <p className="ed-tools">Built with {toolList.format(project.tools)}.</p>
 
             <footer id="next-project" className="ed-post-foot">
-                <p>
-                    <span className="ed-foot-label">Previous project:</span>{' '}
-                    <a href={projectPath(previous)}>{previous.title}</a>
-                </p>
-                <p>
-                    <span className="ed-foot-label">Next project:</span>{' '}
-                    <a href={projectPath(next)}>{next.title}</a>
-                </p>
+                {previous && (
+                    <p>
+                        <span className="ed-foot-label">Previous project:</span>{' '}
+                        <a href={projectPath(previous)}>{previous.title}</a>
+                    </p>
+                )}
+                {next && (
+                    <p>
+                        <span className="ed-foot-label">Next project:</span>{' '}
+                        <a href={projectPath(next)}>{next.title}</a>
+                    </p>
+                )}
                 <p>
                     <a href="/">All projects</a>
                 </p>

@@ -41,8 +41,7 @@ describe('ErrorBoundary', () => {
         );
     });
 
-    it('renders the crash screen with dark theme palette when data-theme is dark', () => {
-        document.documentElement.setAttribute('data-theme', 'dark');
+    it('colours the crash screen with the site tokens, so it follows light and dark', () => {
         const { container } = render(
             <ErrorBoundary>
                 <ThrowOnce shouldThrow={true} />
@@ -50,9 +49,9 @@ describe('ErrorBoundary', () => {
         );
 
         const overlay = container.firstChild as HTMLElement;
-        expect(overlay).toHaveStyle({ background: '#171716', color: '#efece4' });
+        expect(overlay.getAttribute('style')).toContain('var(--paper, #f5f4ee)');
+        expect(overlay.getAttribute('style')).toContain('var(--ink, #141413)');
         expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
-        document.documentElement.removeAttribute('data-theme');
     });
 
     it('passes children through when no error occurs', () => {

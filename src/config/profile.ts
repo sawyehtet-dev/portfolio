@@ -16,8 +16,4 @@ export const SOCIAL_LINKS = [
         href: 'https://www.linkedin.com/in/sawyehtet/',
         label: 'LinkedIn',
     },
-    {
-        href: 'https://x.com/sawyehtet_',
-        label: 'X',
-    },
 ] as const;

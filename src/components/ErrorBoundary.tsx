@@ -8,38 +8,16 @@ interface State {
     hasError: boolean;
 }
 
-// Editorial palette (mirrors src/site/editorial.css), inlined so the boundary
-// has no stylesheet dependency and renders correctly even if CSS failed to load.
-const LIGHT_PALETTE = {
-    paper: '#f4f1ea',
-    ink: '#191918',
-    ink3: '#5c5a54',
+// The site's colour tokens from editorial.css, which follow the OS light or
+// dark setting. The fallbacks (the light values) keep the screen readable even
+// if the stylesheet failed to load.
+const palette = {
+    paper: 'var(--paper, #f5f4ee)',
+    ink: 'var(--ink, #141413)',
+    ink3: 'var(--ink-3, #5e5d59)',
 };
 
-const DARK_PALETTE = {
-    paper: '#171716',
-    ink: '#efece4',
-    ink3: '#aba89e',
-};
-
-const SERIF =
-    "'Newsreader', 'Newsreader 24 Pt', Charter, 'Iowan Old Style', 'Times New Roman', Georgia, serif";
-
-function isDarkMode(): boolean {
-    if (typeof document !== 'undefined') {
-        const attr = document.documentElement.getAttribute('data-theme');
-        if (attr === 'dark') return true;
-        if (attr === 'light') return false;
-    }
-    if (
-        typeof window !== 'undefined' &&
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches
-    ) {
-        return true;
-    }
-    return false;
-}
+const SERIF = "'Merriweather', Georgia, 'Times New Roman', serif";
 
 // Wraps the whole router, so anything it catches has taken the page down and a
 // reload is the only honest recovery. Don't add a Retry button - it re-throws.
@@ -57,9 +35,6 @@ export class ErrorBoundary extends Component<Props, State> {
     render() {
         if (!this.state.hasError) return this.props.children;
 
-        const dark = isDarkMode();
-        const palette = dark ? DARK_PALETTE : LIGHT_PALETTE;
-
         return (
             <div
                 style={{
@@ -69,9 +44,9 @@ export class ErrorBoundary extends Component<Props, State> {
                     background: palette.paper,
                     color: palette.ink,
                     fontFamily: SERIF,
-                    fontSize: '1.25rem',
-                    fontVariationSettings: "'opsz' 24",
-                    lineHeight: 1.6,
+                    fontSize: '1.125rem',
+                    fontWeight: 'var(--weight-regular, 360)',
+                    lineHeight: 1.8,
                     padding: '0 20px',
                     boxSizing: 'border-box',
                 }}
@@ -88,7 +63,7 @@ export class ErrorBoundary extends Component<Props, State> {
                             href="/"
                             style={{
                                 fontSize: '1.44em',
-                                fontWeight: 600,
+                                fontWeight: 'var(--weight-semibold, 700)',
                                 lineHeight: 1,
                                 textDecoration: 'none',
                                 color: palette.ink,
@@ -101,7 +76,7 @@ export class ErrorBoundary extends Component<Props, State> {
                         <h1
                             style={{
                                 fontSize: '3.1em',
-                                fontWeight: 700,
+                                fontWeight: 'var(--weight-semibold, 700)',
                                 lineHeight: 1.1,
                                 margin: '1.5rem 0 1.5rem',
                             }}
@@ -124,7 +99,7 @@ export class ErrorBoundary extends Component<Props, State> {
                                     background: palette.ink,
                                     color: palette.paper,
                                     border: `1px solid ${palette.ink}`,
-                                    borderRadius: 4,
+                                    borderRadius: 8,
                                     cursor: 'pointer',
                                     fontFamily: 'inherit',
                                     fontSize: '1rem',

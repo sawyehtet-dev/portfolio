@@ -1,67 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { fireEvent } from '@testing-library/react';
-import { enhanceLazyVideos, enhanceThemeToggle } from '../site/enhance';
-
-describe('enhanceThemeToggle', () => {
-    let mediaListeners: Array<(e: MediaQueryListEvent) => void> = [];
-    let prefersDark = false;
-
-    beforeEach(() => {
-        mediaListeners = [];
-        prefersDark = false;
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.clear();
-        document.body.innerHTML =
-            '<button type="button" class="ed-theme-toggle" aria-label="Switch colour theme"></button>';
-        vi.stubGlobal(
-            'matchMedia',
-            vi.fn((query: string) => ({
-                matches: prefersDark && query === '(prefers-color-scheme: dark)',
-                media: query,
-                addEventListener: (_type: string, cb: (e: MediaQueryListEvent) => void) => {
-                    mediaListeners.push(cb);
-                },
-                removeEventListener: (_type: string, cb: (e: MediaQueryListEvent) => void) => {
-                    mediaListeners = mediaListeners.filter(item => item !== cb);
-                },
-            }))
-        );
-    });
-
-    afterEach(() => {
-        vi.unstubAllGlobals();
-        document.body.innerHTML = '';
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.clear();
-    });
-
-    it('toggles theme on click and persists the choice', () => {
-        const cleanup = enhanceThemeToggle();
-        const button = document.querySelector<HTMLButtonElement>('.ed-theme-toggle')!;
-
-        expect(button).toHaveAttribute('aria-label', 'Switch to dark mode');
-        fireEvent.click(button);
-
-        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-        expect(localStorage.getItem('theme')).toBe('dark');
-        expect(button).toHaveAttribute('aria-label', 'Switch to light mode');
-
-        cleanup();
-    });
-
-    it('follows live OS colour-scheme changes while no choice is stored', () => {
-        const cleanup = enhanceThemeToggle();
-
-        mediaListeners.forEach(cb => cb({ matches: true } as MediaQueryListEvent));
-        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-
-        localStorage.setItem('theme', 'dark');
-        mediaListeners.forEach(cb => cb({ matches: false } as MediaQueryListEvent));
-        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-
-        cleanup();
-    });
-});
+import { enhanceLazyVideos } from '../site/enhance';
 
 describe('enhanceLazyVideos', () => {
     beforeEach(() => {

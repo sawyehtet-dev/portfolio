@@ -1,11 +1,11 @@
 {
     "name": "Saw Ye Htet",
     "short_name": "Saw Ye Htet",
-    "description": "Portfolio of Saw Ye Htet, Software Engineer in Singapore building full-stack web applications, developer tooling, and interactive systems.",
+    "description": "Portfolio of Saw Ye Htet, Software Engineer in Singapore building full-stack web applications, developer tooling and interactive systems.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#f4f1ea",
-    "theme_color": "#f4f1ea",
+    "background_color": "#f5f4ee",
+    "theme_color": "#f5f4ee",
     "orientation": "any",
     "icons": [
         {

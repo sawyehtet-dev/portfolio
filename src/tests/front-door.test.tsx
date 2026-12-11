@@ -38,17 +38,22 @@ describe('Pages', () => {
         expect(screen.queryByRole('link', { name: 'darioamodei.com' })).not.toBeInTheDocument();
     });
 
-    it('wraps the previous and next project links around the ends of the list', () => {
+    it('stops the previous and next project links at the ends of the list', () => {
         visit('/projects/mood-palette/');
 
-        expect(screen.getByRole('link', { name: 'Jewelry Shop Robbery VR' })).toHaveAttribute(
-            'href',
-            '/projects/jewelry-robbery-vr/'
-        );
+        expect(screen.queryByText('Previous project:')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Job Helper for LinkedIn' })).toHaveAttribute(
             'href',
             '/projects/job-helper/'
         );
+    });
+
+    it('lists the stack as one quiet line, not a section, and has no Contents', () => {
+        visit('/projects/tokey/');
+
+        expect(screen.getByText('Built with Python, SQLite, Rich and pytest.')).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: 'Built with' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('navigation', { name: 'Contents' })).not.toBeInTheDocument();
     });
 
     it('maps every prerendered path to a real page', () => {
@@ -83,17 +88,22 @@ describe('Pages', () => {
         }
     });
 
-    it('renders the streamlined contact section linking to the contact page', () => {
+    it('ends home with one list of links for experience and contact', () => {
         visit('/');
 
+        const list = screen.getByRole('heading', { name: 'Experience and contact' })
+            .nextElementSibling as HTMLElement;
+        // Every bullet on it is a link, like every other list on the page.
+        list.querySelectorAll('li').forEach(item => expect(item.querySelector('a')).not.toBeNull());
         expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute(
             'href',
             'mailto:sawyehtet.dev@gmail.com'
         );
-        expect(screen.getByRole('link', { name: 'Contact form and socials' })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: 'Send me a message' })).toHaveAttribute(
             'href',
             '/contact/'
         );
+        expect(screen.queryByText(/available immediately/i)).not.toBeInTheDocument();
     });
 });
 

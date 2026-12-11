@@ -47,11 +47,14 @@ export function Site({ route }: { route: Route }) {
             {isHome ? (
                 <Footer />
             ) : (
-                <footer className="ed-footer ed-footer-center">
-                    <p>
-                        <a href="/privacy-policy/">Privacy policy</a>
-                    </p>
-                </footer>
+                // The privacy page carries no footer: it would only link to itself.
+                route.page !== 'privacy-policy' && (
+                    <footer className="ed-footer ed-footer-center">
+                        <p>
+                            <a href="/privacy-policy/">Privacy policy</a>
+                        </p>
+                    </footer>
+                )
             )}
         </div>
     );

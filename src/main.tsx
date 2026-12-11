@@ -1,18 +1,19 @@
 import './site/editorial.css';
-import { enhancePage } from './site/enhance';
+import { enhanceLazyVideos } from './site/enhance';
 
 const rootEl = document.getElementById('root')!;
 const path = window.location.pathname.replace(/\/*$/, '/');
 
-// Static prerendered pages only need the theme switch and click-to-play video
-// handlers (~2 KB). React is loaded only for the interactive /contact/ form
+// Static prerendered pages only need the click-to-play video handler (~1 KB). React is loaded only for the interactive /contact/ form
 // and in dev / un-prerendered contexts.
 const needsReact = import.meta.env.DEV || !rootEl.hasChildNodes() || path === '/contact/';
 
 if (needsReact) {
-    import('./client-app').then(({ mountApp }) => mountApp(rootEl)).catch(() => enhancePage());
+    import('./client-app')
+        .then(({ mountApp }) => mountApp(rootEl))
+        .catch(() => enhanceLazyVideos());
 } else {
-    enhancePage();
+    enhanceLazyVideos();
 }
 
 // Service worker: register in production for offline support (public/sw.js,

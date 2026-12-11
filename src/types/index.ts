@@ -1,6 +1,9 @@
 export interface ProjectLink {
+    /** Says what happens: 'Open the live app', 'Add to Chrome', 'View on GitHub'. */
     label: string;
     href: string;
+    /** A plain link beside the buttons, for a write-up rather than the project itself. */
+    secondary?: boolean;
 }
 
 export interface Project {
@@ -23,8 +26,6 @@ export interface Project {
     /** Box shape for a recording that is not 16:9, as CSS aspect-ratio (e.g. '16 / 10'). */
     videoAspect?: string;
     links: ProjectLink[];
-    /** Shown in place of links when there is no public URL to give. */
-    linkNote?: string;
 }
 
 // Defined beside the parser that produces it (a build-time file that must not
@@ -35,17 +36,16 @@ export interface ExperienceItem {
     org: string;
     role: string;
     period: string;
-    location?: string;
-    bullets: string[];
-    stack?: string[];
+    /** First-person prose; a blank line (\n\n) starts a new paragraph. */
+    about: string;
 }
 
 export interface EducationItem {
     institution: string;
     degree: string;
     period: string;
-    location?: string;
-    bullets: string[];
+    /** First-person prose; a blank line (\n\n) starts a new paragraph. */
+    about: string;
 }
 
 export interface SkillGroup {

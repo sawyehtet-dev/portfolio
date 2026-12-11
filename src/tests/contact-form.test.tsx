@@ -232,17 +232,13 @@ describe('Contact form', () => {
         );
     });
 
-    it('renders links to external social profiles', () => {
+    it('offers the email address beside the form and leaves socials to the home page', () => {
         render(<Contact />);
 
-        const github = screen.getByRole('link', { name: 'GitHub' });
-        expect(github).toHaveAttribute('href', 'https://github.com/sawyehtet-dev');
-        expect(github).toHaveAttribute('target', '_blank');
-
-        const linkedin = screen.getByRole('link', { name: 'LinkedIn' });
-        expect(linkedin).toHaveAttribute('href', 'https://www.linkedin.com/in/sawyehtet/');
-
-        const x = screen.getByRole('link', { name: 'X' });
-        expect(x).toHaveAttribute('href', 'https://x.com/sawyehtet_');
+        expect(screen.getByRole('link', { name: 'sawyehtet.dev@gmail.com' })).toHaveAttribute(
+            'href',
+            'mailto:sawyehtet.dev@gmail.com'
+        );
+        expect(screen.queryByRole('link', { name: 'GitHub' })).not.toBeInTheDocument();
     });
 });

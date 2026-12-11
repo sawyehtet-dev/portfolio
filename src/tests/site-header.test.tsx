@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import App from '../App';
 
@@ -9,59 +9,23 @@ const visit = (path: string) => {
 
 afterEach(() => window.history.pushState({}, '', '/'));
 
-describe('Editorial Header & Clean Reading Layout', () => {
-    it('renders the wordmark link home and theme toggle on the home page', () => {
+describe('Header', () => {
+    it('renders the name as the home h1 linking home, with no theme switch', () => {
         visit('/');
 
-        const heading = screen.getByRole('heading', { level: 1, name: 'Saw Ye Htet' });
-        expect(heading).toBeInTheDocument();
-        const homeLink = screen.getByRole('link', { name: 'Saw Ye Htet' });
-        expect(homeLink).toHaveAttribute('href', '/');
+        expect(screen.getByRole('heading', { level: 1, name: 'Saw Ye Htet' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Saw Ye Htet' })).toHaveAttribute('href', '/');
 
-        const themeToggle = screen.getByRole('button', { name: /switch/i });
-        expect(themeToggle).toBeInTheDocument();
-
-        // Option 1 minimalism: no extra header nav links or TOC
-        expect(
-            screen.queryByRole('button', { name: /table of contents/i })
-        ).not.toBeInTheDocument();
+        // Light and dark follow the OS, as on darioamodei.com: no switch.
+        expect(screen.queryByRole('button', { name: /switch/i })).not.toBeInTheDocument();
     });
 
-    it('renders the wordmark link home and theme toggle on project pages without TOC or margin notes', () => {
-        visit('/projects/tokey/');
-
-        const homeLink = screen.getByRole('link', { name: 'Saw Ye Htet' });
-        expect(homeLink).toHaveAttribute('href', '/');
-
-        const themeToggle = screen.getByRole('button', { name: /switch/i });
-        expect(themeToggle).toBeInTheDocument();
-
-        // Ensure TOC toggle and sidenote buttons are absent for a distraction-free layout
-        expect(
-            screen.queryByRole('button', { name: /table of contents/i })
-        ).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /note/i })).not.toBeInTheDocument();
-    });
-
-    it('toggles dark and light mode on theme button click', () => {
-        visit('/');
-
-        const themeToggle = screen.getByRole('button', { name: /switch/i });
-        fireEvent.click(themeToggle);
-
-        // Document element reflects theme update
-        expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    });
-
-    it('saves a theme only once the visitor picks one, so the OS setting keeps applying until then', () => {
-        localStorage.clear();
-        document.documentElement.setAttribute('data-theme', 'light');
-        visit('/');
-
-        expect(localStorage.getItem('theme')).toBeNull();
-
-        fireEvent.click(screen.getByRole('button', { name: /switch/i }));
-        expect(localStorage.getItem('theme')).toBe('dark');
+    it('has no Contents list on any page: none is long enough to need one', () => {
+        for (const path of ['/', '/projects/tokey/', '/experience/']) {
+            const { unmount } = visit(path);
+            expect(screen.queryByRole('navigation', { name: 'Contents' })).not.toBeInTheDocument();
+            unmount();
+        }
     });
 });
 
@@ -84,9 +48,11 @@ describe('Privacy Policy', () => {
             screen.getByRole('heading', { level: 1, name: 'Privacy policy' })
         ).toBeInTheDocument();
         expect(screen.getByText(/respect your privacy/i)).toBeInTheDocument();
-        expect(screen.getByText(/analytics:/i)).toBeInTheDocument();
-        expect(screen.getByText(/contact:/i)).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'reach out' })).toHaveAttribute(
+        expect(screen.getByText(/plausible analytics/i)).toBeInTheDocument();
+        expect(screen.getByText(/formspree/i)).toBeInTheDocument();
+        // No footer here: it would only link back to this page.
+        expect(screen.queryByRole('link', { name: 'Privacy policy' })).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'email me' })).toHaveAttribute(
             'href',
             'mailto:sawyehtet.dev@gmail.com'
         );

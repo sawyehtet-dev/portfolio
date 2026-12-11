@@ -1,12 +1,12 @@
 import { PROFILE, SOCIAL_LINKS } from '../../config/profile';
-import { PROJECTS, EXPERIENCE, EDUCATION } from '../../config/editorial-data';
+import { PROJECTS } from '../../config/editorial-data';
 import { POSTS, postMonth } from '../../config/posts';
 import type { Project } from '../../types';
 import { postPath, projectPath } from '../routes';
 
 function ProjectList({ projects }: { projects: Project[] }) {
     return (
-        <ul className="ed-list">
+        <ul className="ed-index-list">
             {projects.map(project => (
                 <li key={project.id}>
                     <a href={projectPath(project)}>{project.title}</a>{' '}
@@ -19,34 +19,24 @@ function ProjectList({ projects }: { projects: Project[] }) {
 }
 
 /**
- * The front door, laid out like darioamodei.com's: a short bio, then plain
- * lists of links. Every project, the full experience, and the contact form are
- * their own pages, so this stays one screen or so instead of a long scroll.
- * Full-stack work leads; the Unity VR projects sit below as earlier work.
+ * The front door, laid out like darioamodei.com's: a short bio about who I am,
+ * then plain lists where every bullet is a link. The work is named once, in
+ * the lists, not again in the bio. Full-stack work leads; the Unity VR
+ * projects sit below as earlier work.
  */
 export function HomePage() {
     return (
         <div className="ed-container">
             <div className="ed-bio">
-                <p className="ed-bio-lead">
+                <p>
                     I&apos;m {PROFILE.name}, a {PROFILE.role.toLowerCase()} in Singapore. I build
-                    web apps and developer tools.
-                </p>
-                <p>
-                    I built Mood Palette, which turns how you feel into colours and music. I also
-                    built Job Helper, a browser extension that tells job seekers in Singapore if
-                    they can get a LinkedIn job before they apply, and Tokey, which shows what each
-                    Claude Code prompt costs while it runs.
-                </p>
-                <p>
-                    Before that, I interned at Singapore Polytechnic&apos;s Centre of Excellence in
-                    Maritime Safety. I was the main developer of a VR safety simulation for
-                    refuelling ships with methanol, and it ran in 12 lab sessions over 11 months.
+                    web apps end to end, from React front ends to Node.js APIs, and small tools for
+                    other developers.
                 </p>
                 <p>
                     I graduated from Singapore Polytechnic in 2026 with a Diploma in Information
-                    Technology. I&apos;m available immediately for full-stack or backend software
-                    engineering roles in Singapore (S Pass eligible).
+                    Technology. While studying, I spent 11 months as a research intern, building VR
+                    safety training in Unity.
                 </p>
             </div>
 
@@ -64,7 +54,7 @@ export function HomePage() {
             {POSTS.length > 0 && (
                 <section className="ed-index-section">
                     <h2 className="ed-index-heading">Blog</h2>
-                    <ul className="ed-list">
+                    <ul className="ed-index-list">
                         {POSTS.map(post => (
                             <li key={post.slug}>
                                 <a href={postPath(post)}>{post.title}</a>{' '}
@@ -76,22 +66,10 @@ export function HomePage() {
             )}
 
             <section className="ed-index-section">
-                <h2 className="ed-index-heading">Experience</h2>
-                <ul className="ed-list">
-                    {EXPERIENCE.map(item => (
-                        <li key={`${item.org}-${item.period}`}>
-                            {item.role} at {item.org},{' '}
-                            <span className="ed-nowrap">{item.period}</span>
-                        </li>
-                    ))}
-                    {EDUCATION.map(item => (
-                        <li key={`${item.institution}-${item.period}`}>
-                            {item.degree} at {item.institution},{' '}
-                            <span className="ed-nowrap">{item.period}</span>
-                        </li>
-                    ))}
+                <h2 className="ed-index-heading">Experience and contact</h2>
+                <ul className="ed-index-list">
                     <li>
-                        <a href="/experience/">Experience, education, and skills</a>
+                        <a href="/experience/">Work, education and skills</a>
                     </li>
                     <li>
                         <a href={PROFILE.resumePath} target="_blank" rel="noopener noreferrer">
@@ -99,16 +77,10 @@ export function HomePage() {
                         </a>{' '}
                         (PDF)
                     </li>
-                </ul>
-            </section>
-
-            <section className="ed-index-section">
-                <h2 className="ed-index-heading">Contact</h2>
-                <ul className="ed-list">
                     <li>
                         <a href={`mailto:${PROFILE.email}`}>Email</a> ({PROFILE.email})
                     </li>
-                    {SOCIAL_LINKS.filter(link => link.label !== 'X').map(link => (
+                    {SOCIAL_LINKS.map(link => (
                         <li key={link.href}>
                             <a href={link.href} target="_blank" rel="noopener noreferrer">
                                 {link.label}
@@ -116,7 +88,7 @@ export function HomePage() {
                         </li>
                     ))}
                     <li>
-                        <a href="/contact/">Contact form and socials</a>
+                        <a href="/contact/">Send me a message</a>
                     </li>
                 </ul>
             </section>
